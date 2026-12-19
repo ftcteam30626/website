@@ -35,7 +35,7 @@
   var seen = new Set(), pending = [];
   groups.forEach(function (g) {
     document.querySelectorAll('main ' + g[0]).forEach(function (el) {
-      if (seen.has(el) || el.closest('.lightbox') || (el.matches('.frame') && el.closest('.hero-photo'))) return;
+      if (seen.has(el) || (el.matches('.frame') && el.closest('.hero-photo'))) return;
       seen.add(el);
       var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(g[0].split(',')[0].replace('main ', '').trim()) || c.className === el.className; }) : [el];
       var i = Math.max(0, sibs.indexOf(el));
@@ -66,7 +66,7 @@
 
   // Photos fade in as they load
   document.querySelectorAll('main img').forEach(function (im) {
-    if (im.closest('.lightbox') || im.complete) return;
+    if (im.complete) return;
     im.classList.add('fade');
     im.addEventListener('load', function () { im.classList.add('loaded'); });
     im.addEventListener('error', function () { im.classList.add('loaded'); });
@@ -123,20 +123,6 @@
       for (var k in v) cd.querySelector('[data-u="' + k + '"]').textContent = pad(v[k]);
     };
     setInterval(tick, 1000); tick();
-  }
-
-  // Gallery lightbox
-  var grid = document.querySelector('[data-lightbox]'), box = document.getElementById('lightbox');
-  if (grid && box) {
-    var img = box.querySelector('img');
-    var close = function () { box.style.display = 'none'; img.src = ''; document.body.style.overflow = ''; };
-    grid.addEventListener('click', function (e) {
-      var f = e.target.closest('.polaroid'); if (!f) return;
-      var s = f.querySelector('img'); img.src = s.src; img.alt = s.alt;
-      box.style.display = 'flex'; document.body.style.overflow = 'hidden';
-    });
-    box.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
   // Page transitions between our own pages
