@@ -28,7 +28,7 @@
   var groups = [
     ['.hero-grid > div:first-child', 'left'], ['.hero-grid > .hero-photo', 'right'],
     ['.sec-h, .phead h1, .phead .lead', ''], ['.keyrow > div', 'up'], ['.scorecard', 'zoom'],
-    ['.ev', 'up'], ['.spec', 'up'], ['.tcard', 'up'], ['.person', 'up'], ['.face', 'zoom'],
+    ['.ev', 'up'], ['.spec', 'up'], ['.pk', 'up'], ['.pbar', 'up'], ['.info', 'up'], ['.person', 'up'], ['.face', 'zoom'],
     ['.polaroid', 'zoom'], ['.frame', 'zoom'], ['.soc', 'up'], ['.thanks > div', 'zoom'],
     ['.tl-item', 'left'], ['.cd > div', 'zoom'], ['.two > div > p, .wrap > p, .grid-2 > div > p', 'up'], ['table.t', 'up'], ['.sec .btn-row', 'up']
   ];
@@ -150,3 +150,12 @@
   });
   window.addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
 })();
+
+// Team cards and mentor bars flip to show facts
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.pk-in, .pbar-in'); if (!b) return;
+  var card = b.parentElement, on = card.classList.toggle('flipped'); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  var nm = b.dataset.name || b.querySelector('.pk-name').textContent;
+  b.setAttribute('aria-label', nm + (on ? '. Select to flip back.' : '. Select to show facts.'));
+});
+if (location.hash) { var t = document.querySelector('.pk' + location.hash + ', .pbar' + location.hash); if (t) setTimeout(function () { t.classList.add('flipped'); }, 400); }
