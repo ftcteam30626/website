@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BioBuzz Simulator — Fear Of Bot FTC 30626</title>
-<meta name="description" content="Play a 3D BioBuzz match simulator on the official field layout, build your own robot and track your scores. Made by Fear Of Bot FTC 30626.">
+<title>Games — Fear Of Bot FTC 30626</title>
+<meta name="description" content="Play the Fear Of Bot BioBuzz match simulator and the Parts Catch mini game, built by FTC Team 30626.">
 <link rel="canonical" href="https://fearofbot.com/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fear Of Bot · FTC 30626">
-<meta property="og:title" content="BioBuzz Simulator — Fear Of Bot FTC 30626">
-<meta property="og:description" content="Play a 3D BioBuzz match simulator on the official field layout, build your own robot and track your scores. Made by Fear Of Bot FTC 30626.">
+<meta property="og:title" content="Games — Fear Of Bot FTC 30626">
+<meta property="og:description" content="Play the Fear Of Bot BioBuzz match simulator and the Parts Catch mini game, built by FTC Team 30626.">
 <meta property="og:url" content="https://fearofbot.com/game.html">
 <meta property="og:image" content="https://fearofbot.com/logo.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
       <a href="outreach.html" class="nav-link">Outreach</a>
       <a href="gallery.html" class="nav-link">Gallery</a>
       <a href="sponsors.html" class="nav-link">Sponsors</a>
-      <a href="game.html" class="nav-link active">Game</a>
+      <a href="game.html" class="nav-link active">Games</a>
       <a href="socials.html" class="nav-link">Socials</a>
     </div>
     <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -45,92 +45,29 @@
 </nav>
 <main>
 
-<section class="sec dsim-sec" style="padding:1.6rem 0 2rem">
+<section class="phead"><div class="wrap"><div class="phead-mark" aria-hidden="true"><i class="pm-a"></i><i class="pm-b"></i><i class="pm-c"></i><img src="FOB_Logo_Transparent_Background.png" alt=""><span class="pm-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(-25 9 6.5)"/><ellipse cx="15" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(25 15 6.5)"/><ellipse cx="12" cy="14" rx="6" ry="5.2" fill="#f3b94a"/><path d="M8.2 11.6h7.6M7.3 14.2h9.4M8 16.6h8" stroke="#4a0000" stroke-width="1.7" fill="none"/><circle cx="12" cy="8.8" r="2" fill="#4a0000"/></svg>BioBuzz 2026–27</span></div><h1>Games</h1><p class="lead" style="margin-top:.8rem">Built by the team. Pick a game and play in your browser.</p></div></section>
+<section class="sec" style="padding-top:1.4rem">
   <div class="wrap">
-    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Drive your own robot on the official field, with referees, AI opponents and a robot workshop.</p></div>
-    <div class="dsim" id="app">
-      
-      <div class="d-body">
-        <nav class="d-nav" aria-label="Simulator menu">
-          <button type="button" data-view="play" class="on">Play</button>
-          <button type="button" data-view="config">Build robot</button>
-          <button type="button" data-view="records">Records</button>
-          <button type="button" data-view="help">Guide</button>
-        </nav>
-        <div class="d-main">
-          <div data-pane="play">
-            <h3 class="d-h">Pick a mode</h3>
-            <p class="d-sub">A top-down and 3D recreation of the 2026–27 FIRST Tech Challenge game on the official field layout.</p>
-            <div class="d-lab">Practice · offline</div>
-            <div class="d-cards">
-              <button type="button" class="d-card main" data-start="full"><b>Solo practice</b><span>Full 2:38 match with an AI partner against two opponents</span></button>
-              <button type="button" class="d-card" data-start="quick"><b>Quick match</b><span>A shorter 1:18 match</span></button>
-              <button type="button" class="d-card" data-start="free"><b>Free drive</b><span>No clock, no opponents. Learn the robot and the field.</span></button>
-            </div>
-            <div class="d-lab">Match setup</div>
-            <div class="d-set">
-              <div><span>Your alliance</span><div class="seg"><button type="button" data-side="red" class="on">Red</button><button type="button" data-side="blue">Blue</button></div></div>
-              <div><span>AI difficulty</span><div class="seg"><button type="button" data-diff="easy">Easy</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hard">Hard</button></div></div>
-              <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option></select></div>
-              <label><input type="checkbox" id="g-assist" checked> Aim assist (Limelight or turret)</label>
-              <label><input type="checkbox" id="g-3d" checked> 3D graphics</label>
-            </div>
-            <p class="d-note">Design your robot under <b>Build robot</b> before you play.</p>
-          </div>
-          <div data-pane="config" style="display:none">
-            <h1 class="d-h">Configure</h1>
-            <p class="d-sub">Design your own robot. Every choice changes how it drives and scores, and your build is saved in this browser.</p>
-            <div class="wk">
-              <div class="wk-l"><h3 id="wk-name">Fear Of Bot</h3><div class="wk-id"><label>Robot name<input type="text" id="wk-in-name" maxlength="18" placeholder="Name your robot"></label><label>Number<input type="text" id="wk-in-num" maxlength="5" placeholder="30626"></label></div><canvas id="pv" width="320" height="320" aria-label="Robot preview"></canvas><div id="wk-stats"></div></div>
-              <div id="shop" class="wk-r"></div>
-            </div>
-          </div>
-          <div data-pane="records" style="display:none">
-            <h1 class="d-h">Records</h1>
-            <p class="d-sub">Your matches are stored in this browser only.</p>
-            <div class="rec-sum" id="rec-sum"></div>
-            <div style="overflow-x:auto"><table class="bk rec"><thead><tr><th>Date</th><th>Mode</th><th>Robot</th><th>AI</th><th>Red</th><th>Blue</th><th>Result</th></tr></thead><tbody id="rec-body"></tbody></table></div>
-            <button type="button" class="d-btn" id="rec-clear">Clear records</button>
-          </div>
-          <div data-pane="help" style="display:none">
-            <h1 class="d-h">Guide</h1>
-            <div class="d-guide">
-              <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Hold Space to shoot. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing.</p></div>
-              <div><h3>Scoring</h3><p>LEAVE 3, PARK 5 in autonomous and 5 at the end. Tipping the HIVE is worth 20, and each element left in the upward CELL is worth 2. In the last minute, NECTAR can be shot into FLOWERS: the alliance with the most NECTAR owns a flower and earns 2 per element, and the alliance with the least earns 5. Each element in your GARDEN is worth 1.</p></div>
-              <div><h3>Match</h3><p>Thirty seconds of autonomous, an eight-second transition and two minutes of TELEOP. The highest total score after penalties wins.</p><p class="muted">The field follows Section 9 of the 2026–27 Competition Manual.</p></div>
-              <div><h3>Refereeing</h3><p>Fouls follow the Competition Manual. A MINOR foul credits the opponents 5 points and a MAJOR foul credits them 20. G421: pinning a robot, directly or against a field element, for more than 3 seconds is a MAJOR foul, plus another for every further 3 seconds. G402: during AUTO, columns A to C are the red side and D to F the blue side, and controlling elements or contacting an opposing robot on their side is a MAJOR foul. G410: NECTAR may not go into a FLOWER before the last minute. G408: controlling opponent NECTAR draws a verbal warning. Fouls and warnings show in the log and results.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="d-game" id="d-game">
-        <div id="view3d"></div>
-        <div id="minimap"><canvas id="game" width="860" height="860" aria-label="Top-down field map"></canvas></div>
-        <div id="g-pops"></div>
-        <div class="g-top"><button type="button" id="g-menu" class="d-btn">◄ MENU</button><button type="button" id="g-reset" class="d-btn">⟲ RESET</button>
-          
-          <div class="g-slotbox"><div id="g-slots" class="slots"></div><div class="wtbar"><i id="g-wt"></i></div><small id="g-wtl">HIVE</small></div>
-        </div>
-        <div class="g-cams"><button type="button" class="d-btn" data-cam="overview">Overview</button><button type="button" class="d-btn" data-cam="follow">Follow</button><button type="button" class="d-btn" data-cam="top">Top</button></div>
-        <ol class="glog" id="g-log"></ol>
-        <div class="bcast" id="bcast">
-          <div class="bc-top"><span class="bc-wm">FEAR OF BOT</span><span>BioBuzz Simulator</span><span id="bc-match">Practice match</span><span class="bc-game">BIOBUZZ</span></div>
-          <div class="bc-main">
-            <div class="bc-side red"><div class="bc-rob" id="bc-rrob"></div><div class="bc-tip" id="bc-rtip"></div><div class="bc-aux" id="bc-raux"></div><div class="bc-teams" id="bc-rteams"></div><div class="bc-score"><small>Red</small><b id="sr">0</b></div></div>
-            <div class="bc-mid"><span class="bc-mode" id="ph">READY</span><b id="clk">2:38</b></div>
-            <div class="bc-side blue"><div class="bc-score"><small>Blue</small><b id="sb">0</b></div><div class="bc-teams" id="bc-bteams"></div><div class="bc-aux" id="bc-baux"></div><div class="bc-tip" id="bc-btip"></div><div class="bc-rob" id="bc-brob"></div></div>
-          </div>
-        </div>
-        <div class="g-ref" id="g-ref"></div><div class="g-pin" id="g-pin"></div>
-        <div class="g-bot"><span class="g-chip" id="g-chip">SOLO PRACTICE</span><span class="g-tgt" id="g-tgt">HIVE</span></div>
-        <div class="pad" aria-hidden="true"><button data-k="a">Left</button><button data-k="w">Fwd</button><button data-k="s">Back</button><button data-k="d">Right</button><button data-k="q">↺</button><button data-k="e">↻</button><button data-k="c">Target</button><button data-k=" " class="fire">Shoot</button></div>
-        <div class="g-result" id="g-result"><div><h2 id="g-rtitle">Match Complete</h2><div id="g-rbody"></div><div class="g-rbtn"><button type="button" class="d-btn main" id="g-again">Play again</button><button type="button" class="d-btn" id="g-cfg">Configure robot</button><button type="button" class="d-btn" id="g-tomenu">Menu</button></div></div></div>
+    <div class="gcards">
+      <a class="gcard" href="simulator.html">
+        <div class="gc-art gc-sim" aria-hidden="true"><svg viewBox="0 0 120 80"><rect x="6" y="6" width="108" height="68" rx="3" fill="#3c4046"/><path d="M6 30h108M6 52h108M42 6v68M78 6v68" stroke="#2a2d31" stroke-width="1.2"/><rect x="48" y="28" width="24" height="24" fill="#c8312c" opacity=".55"/><rect x="50" y="30" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="26" cy="58" r="3.4" fill="#f2cb2e"/><circle cx="34" cy="62" r="3.4" fill="#f2cb2e"/><circle cx="92" cy="20" r="3.4" fill="#2f6fdc"/><rect x="14" y="40" width="14" height="14" rx="2" fill="#e2a826" transform="rotate(-18 21 47)"/></svg></div>
+        <div class="gc-b"><h3>BioBuzz Simulator</h3><p>Drive your own robot on a realistic recreation of the field. Balls bounce, roll and collide, referees call fouls and AI opponents play to real match data. Customize your robot in the workshop.</p><span class="gc-tags"><i>Simulator</i><i>3D</i><i>Solo or practice</i></span><span class="btn">Play simulator</span></div>
+      </a>
+      <a class="gcard" href="catch.html">
+        <div class="gc-art gc-catch" aria-hidden="true"><svg viewBox="0 0 120 80"><rect x="6" y="6" width="108" height="68" rx="3" fill="#1f1b1b"/><g fill="#e2a826"><circle cx="30" cy="20" r="5"/><rect x="58" y="14" width="10" height="14" rx="2"/></g><circle cx="90" cy="26" r="8" fill="#0d0d0f" stroke="#c8302a" stroke-width="2"/><path d="M90 18c2-6 6-6 9-10" stroke="#ffb84a" stroke-width="2" fill="none"/><path d="M34 56h52l-6 16H40z" fill="#26272b"/><rect x="30" y="52" width="60" height="6" rx="2" fill="#e2a826"/></svg></div>
+        <div class="gc-b"><h3>Parts Catch</h3><p>Slide the bin with your mouse and catch the parts on your build list: motors, servos, screws, lock nuts, tools, lights and wires. Every list is random, and bombs cost a life.</p><span class="gc-tags"><i>Arcade</i><i>Mouse</i><i>Quick play</i></span><span class="btn">Play parts catch</span></div>
+      </a>
+      <a class="gcard" href="slice.html">
+        <div class="gc-art gc-slice" aria-hidden="true"><svg viewBox="0 0 120 80"><rect x="6" y="6" width="108" height="68" rx="3" fill="#1f2023"/><circle cx="40" cy="42" r="16" fill="none" stroke="#e9ebef" stroke-width="5"/><rect x="33" y="21" width="14" height="10" rx="2" fill="#e9ebef"/><rect x="74" y="30" width="26" height="22" rx="3" fill="#f2c12e"/><path d="M12 66L108 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M12 66L108 14" stroke="#e2a826" stroke-width="8" stroke-linecap="round" opacity=".25"/></svg></div>
+        <div class="gc-b"><h3>Zip Tie Slicer</h3><p>A fruit-ninja style game. Swipe to slice zip ties, cable bundles, tape and heat shrink as they fly up, and keep your blade away from the battery, motors and servos.</p><span class="gc-tags"><i>Arcade</i><i>Swipe</i><i>Quick play</i></span><span class="btn">Play zip tie slicer</span></div>
+      </a>
+      <div class="gcard soon" aria-disabled="true">
+        <div class="gc-art gc-soon" aria-hidden="true"><svg viewBox="0 0 120 80"><rect x="6" y="6" width="108" height="68" rx="3" fill="none" stroke="#c9962f" stroke-width="2" stroke-dasharray="5 4"/><path d="M60 22l13 7.5v15L60 52 47 44.500v-15z" fill="none" stroke="#c9962f" stroke-width="2"/><text x="60" y="43" text-anchor="middle" font-size="16" font-weight="800" fill="#c9962f" font-family="sans-serif">?</text></svg></div>
+        <div class="gc-b"><h3>Coming soon</h3><p>Another game is on the way. Check back after our next event.</p><span class="gc-tags"><i>In development</i></span></div>
       </div>
     </div>
   </div>
 </section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="game.js"></script>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -148,7 +85,7 @@
       <a href="outreach.html">Outreach</a>
       <a href="gallery.html">Gallery</a>
       <a href="sponsors.html">Sponsors</a>
-      <a href="game.html">Game</a>
+      <a href="game.html">Games</a>
       <a href="socials.html">Socials</a>
     </div>
     <div><h4>Contact</h4>

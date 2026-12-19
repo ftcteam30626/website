@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioBuzz Simulator — Fear Of Bot FTC 30626</title>
+<meta name="description" content="Play a 3D BioBuzz match simulator on the official field layout, build your own robot and track your scores. Made by Fear Of Bot FTC 30626.">
+<link rel="canonical" href="https://fearofbot.com/simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fear Of Bot · FTC 30626">
+<meta property="og:title" content="BioBuzz Simulator — Fear Of Bot FTC 30626">
+<meta property="og:description" content="Play a 3D BioBuzz match simulator on the official field layout, build your own robot and track your scores. Made by Fear Of Bot FTC 30626.">
+<meta property="og:url" content="https://fearofbot.com/simulator.html">
+<meta property="og:image" content="https://fearofbot.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="FOB_Logo_White_Background.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+<div class="progress"></div>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="logo.png" alt="Fear Of Bot logo">
+      <div><div class="nav-team-name">FEAR OF BOT</div><div class="nav-team-num">team #30626</div></div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="ftc.html" class="nav-link">What is FTC</a>
+      <a href="events.html" class="nav-link">Season</a>
+      <a href="robot.html" class="nav-link">Robot</a>
+      <a href="team.html" class="nav-link">Team</a>
+      <a href="outreach.html" class="nav-link">Outreach</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="sponsors.html" class="nav-link">Sponsors</a>
+      <a href="game.html" class="nav-link active">Games</a>
+      <a href="socials.html" class="nav-link">Socials</a>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<main>
+
+<section class="sec dsim-sec" style="padding:1.6rem 0 2rem">
+  <div class="wrap">
+    <a class="backlink" href="game.html">← All games</a>
+    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Drive your own robot on the official field, with referees, AI opponents and a robot workshop.</p></div>
+    <div class="dsim" id="app">
+      
+      <div class="d-body">
+        <nav class="d-nav" aria-label="Simulator menu">
+          <button type="button" data-view="play" class="on">Play</button>
+          <button type="button" data-view="config">Build robot</button>
+          <button type="button" data-view="records">Records</button>
+          <button type="button" data-view="help">Guide</button>
+        </nav>
+        <div class="d-main">
+          <div data-pane="play">
+            <h3 class="d-h">Pick a mode</h3>
+            <p class="d-sub">A top-down and 3D recreation of the 2026–27 FIRST Tech Challenge game on the official field layout.</p>
+            <div class="d-lab">Practice · offline</div>
+            <div class="d-cards">
+              <button type="button" class="d-card main" data-start="full"><b>Solo practice</b><span>Full 2:38 match with an AI partner against two opponents</span></button>
+              <button type="button" class="d-card" data-start="quick"><b>Quick match</b><span>A shorter 1:18 match</span></button>
+              <button type="button" class="d-card" data-start="free"><b>Free drive</b><span>No clock, no opponents. Learn the robot and the field.</span></button>
+            </div>
+            <div class="d-lab">Match setup</div>
+            <div class="d-set">
+              <div><span>Your alliance</span><div class="seg"><button type="button" data-side="red" class="on">Red</button><button type="button" data-side="blue">Blue</button></div></div>
+              <div><span>AI difficulty</span><div class="seg"><button type="button" data-diff="easy">Easy</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hard">Hard</button></div></div>
+              <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option></select></div>
+              <label><input type="checkbox" id="g-assist" checked> Aim assist (Limelight or turret)</label>
+              <label><input type="checkbox" id="g-3d" checked> 3D graphics</label>
+            </div>
+            <p class="d-note">Design your robot under <b>Build robot</b> before you play.</p>
+          </div>
+          <div data-pane="config" style="display:none">
+            <h1 class="d-h">Configure</h1>
+            <p class="d-sub">Design your own robot. Every choice changes how it drives and scores, and your build is saved in this browser.</p>
+            <div class="wk">
+              <div class="wk-l"><h3 id="wk-name">Fear Of Bot</h3><div class="wk-id"><label>Robot name<input type="text" id="wk-in-name" maxlength="18" placeholder="Name your robot"></label><label>Number<input type="text" id="wk-in-num" maxlength="5" placeholder="30626"></label></div><canvas id="pv" width="320" height="320" aria-label="Robot preview"></canvas><div id="wk-stats"></div></div>
+              <div id="shop" class="wk-r"></div>
+            </div>
+          </div>
+          <div data-pane="records" style="display:none">
+            <h1 class="d-h">Records</h1>
+            <p class="d-sub">Your matches are stored in this browser only.</p>
+            <div class="rec-sum" id="rec-sum"></div>
+            <div style="overflow-x:auto"><table class="bk rec"><thead><tr><th>Date</th><th>Mode</th><th>Robot</th><th>AI</th><th>Red</th><th>Blue</th><th>Result</th></tr></thead><tbody id="rec-body"></tbody></table></div>
+            <button type="button" class="d-btn" id="rec-clear">Clear records</button>
+          </div>
+          <div data-pane="help" style="display:none">
+            <h1 class="d-h">Guide</h1>
+            <div class="d-guide">
+              <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Hold Space to shoot. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing.</p></div>
+              <div><h3>Scoring</h3><p>LEAVE 3, PARK 5 in autonomous and 5 at the end. Tipping the HIVE is worth 20, and each element left in the upward CELL is worth 2. In the last minute, NECTAR can be shot into FLOWERS: the alliance with the most NECTAR owns a flower and earns 2 per element, and the alliance with the least earns 5. Each element in your GARDEN is worth 1.</p></div>
+              <div><h3>Match</h3><p>Thirty seconds of autonomous, an eight-second transition and two minutes of TELEOP. The highest total score after penalties wins.</p><p class="muted">The field follows Section 9 of the 2026–27 Competition Manual.</p></div>
+              <div><h3>Refereeing</h3><p>Fouls follow the Competition Manual. A MINOR foul credits the opponents 5 points and a MAJOR foul credits them 20. G421: pinning a robot, directly or against a field element, for more than 3 seconds is a MAJOR foul, plus another for every further 3 seconds. G402: during AUTO, columns A to C are the red side and D to F the blue side, and controlling elements or contacting an opposing robot on their side is a MAJOR foul. G410: NECTAR may not go into a FLOWER before the last minute. G408: controlling opponent NECTAR draws a verbal warning. Fouls and warnings show in the log and results.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-game" id="d-game">
+        <div id="view3d"></div>
+        <div id="minimap"><canvas id="game" width="860" height="860" aria-label="Top-down field map"></canvas></div>
+        <div id="g-pops"></div>
+        <div class="g-top"><button type="button" id="g-menu" class="d-btn">◄ MENU</button><button type="button" id="g-reset" class="d-btn">⟲ RESET</button>
+          
+          <div class="g-slotbox"><div id="g-slots" class="slots"></div><div class="wtbar"><i id="g-wt"></i></div><small id="g-wtl">HIVE</small></div>
+        </div>
+        <div class="g-cams"><button type="button" class="d-btn" data-cam="overview">Overview</button><button type="button" class="d-btn" data-cam="follow">Follow</button><button type="button" class="d-btn" data-cam="top">Top</button></div>
+        <ol class="glog" id="g-log"></ol>
+        <div class="bcast" id="bcast">
+          <div class="bc-top"><span class="bc-wm">FEAR OF BOT</span><span>BioBuzz Simulator</span><span id="bc-match">Practice match</span><span class="bc-game">BIOBUZZ</span></div>
+          <div class="bc-main">
+            <div class="bc-side red"><div class="bc-rob" id="bc-rrob"></div><div class="bc-tip" id="bc-rtip"></div><div class="bc-aux" id="bc-raux"></div><div class="bc-teams" id="bc-rteams"></div><div class="bc-score"><small>Red</small><b id="sr">0</b></div></div>
+            <div class="bc-mid"><span class="bc-mode" id="ph">READY</span><b id="clk">2:38</b></div>
+            <div class="bc-side blue"><div class="bc-score"><small>Blue</small><b id="sb">0</b></div><div class="bc-teams" id="bc-bteams"></div><div class="bc-aux" id="bc-baux"></div><div class="bc-tip" id="bc-btip"></div><div class="bc-rob" id="bc-brob"></div></div>
+          </div>
+        </div>
+        <div class="g-ref" id="g-ref"></div><div class="g-pin" id="g-pin"></div>
+        <div class="g-bot"><span class="g-chip" id="g-chip">SOLO PRACTICE</span><span class="g-tgt" id="g-tgt">HIVE</span></div>
+        <div class="pad" aria-hidden="true"><button data-k="a">Left</button><button data-k="w">Fwd</button><button data-k="s">Back</button><button data-k="d">Right</button><button data-k="q">↺</button><button data-k="e">↻</button><button data-k="c">Target</button><button data-k=" " class="fire">Shoot</button></div>
+        <div class="g-result" id="g-result"><div><h2 id="g-rtitle">Match Complete</h2><div id="g-rbody"></div><div class="g-rbtn"><button type="button" class="d-btn main" id="g-again">Play again</button><button type="button" class="d-btn" id="g-cfg">Configure robot</button><button type="button" class="d-btn" id="g-tomenu">Menu</button></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><img src="FOB_Logo_Transparent_Background.png" alt=""><div class="footer-name">FEAR OF BOT</div></div>
+      <div class="footer-note">Built different. Wired to win.</div>
+      <p style="margin-top:.6rem;font-size:.9rem;color:#9a8f80">FTC Team 30626 · Frederick, Maryland</p>
+    </div>
+    <div><h4>Look around</h4>
+      <a href="index.html">Home</a>
+      <a href="ftc.html">What is FTC</a>
+      <a href="events.html">Season</a>
+      <a href="robot.html">Robot</a>
+      <a href="team.html">Team</a>
+      <a href="outreach.html">Outreach</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="game.html">Games</a>
+      <a href="socials.html">Socials</a>
+    </div>
+    <div><h4>Contact</h4>
+      <a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a>
+      <a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Fear Of Bot · FIRST Tech Challenge team 30626 · BioBuzz season</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
