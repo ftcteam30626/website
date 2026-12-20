@@ -125,16 +125,25 @@
     setInterval(tick, 1000); tick();
   }
 
-  // Page transitions between our own pages
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
-    var u = new URL(a.href, location.href);
-    if (u.origin !== location.origin || u.pathname === location.pathname || !/\.html$|\/$/.test(u.pathname)) return;
-    e.preventDefault(); document.body.classList.add('leaving');
-    setTimeout(function () { location.href = a.href; }, 220);
-  });
-  window.addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
+  // Logo cursor: the pointer becomes the team logo on mouse and trackpad devices
+  if (window.matchMedia('(pointer:fine)').matches && window.matchMedia('(hover:hover)').matches) {
+    var cur = document.createElement('div'); cur.className = 'fobc'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<img src="img/cursor.png" alt="">'; document.documentElement.appendChild(cur);
+    var de = document.documentElement, cx = -100, cy = -100, raf = 0, HOT = 'a,button,[role=button],summary,label,.pk-in,.pbar-in,select,.d-card,.gcard';
+    var TXT = 'input,textarea,select,[contenteditable=""],[contenteditable="true"]';
+    function paint() { raf = 0; cur.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)'; }
+    document.addEventListener('mousemove', function (e) {
+      cx = e.clientX; cy = e.clientY; if (!raf) raf = requestAnimationFrame(paint);
+      if (!de.classList.contains('fobc-on')) de.classList.add('fobc-on');
+      var t = e.target.closest ? e.target : null;
+      de.classList.toggle('fobc-native', !!(t && t.closest(TXT)));
+      cur.classList.toggle('hot', !!(t && t.closest(HOT)));
+    }, { passive: true });
+    document.addEventListener('mousedown', function () { cur.classList.add('down'); });
+    document.addEventListener('mouseup', function () { cur.classList.remove('down'); });
+    document.addEventListener('mouseleave', function () { de.classList.remove('fobc-on'); });
+    document.addEventListener('mouseenter', function () { de.classList.add('fobc-on'); });
+  }
 })();
 
 // Team cards and mentor bars flip to show facts
