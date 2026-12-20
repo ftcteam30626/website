@@ -139,6 +139,37 @@
       de.classList.toggle('fobc-native', !!(t && t.closest(TXT)));
       cur.classList.toggle('hot', !!(t && t.closest(HOT)));
     }, { passive: true });
+    // short fiery trail behind the pointer
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var cv = document.createElement('canvas'), g = cv.getContext('2d'), P = [], px = null, py = null, run = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.className = 'fobf'; cv.setAttribute('aria-hidden', 'true'); de.appendChild(cv);
+      var fit = function () { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      fit(); addEventListener('resize', fit);
+      var spawn = function (x, y) {
+        P.push({ x: x + (Math.random() - .5) * 5, y: y + (Math.random() - .5) * 5, vx: (Math.random() - .5) * .7, vy: -.5 - Math.random() * .9, r: 5 + Math.random() * 5, t: 0, life: 380 + Math.random() * 220 });
+      };
+      var step = function (now) {
+        var dt = Math.min(now - (step.l || now), 40); step.l = now;
+        g.clearRect(0, 0, innerWidth, innerHeight); g.globalCompositeOperation = 'source-over';
+        for (var i = P.length - 1; i >= 0; i--) {
+          var q = P[i]; q.t += dt; if (q.t >= q.life) { P.splice(i, 1); continue; }
+          var k = q.t / q.life; q.x += q.vx * dt / 16; q.y += q.vy * dt / 16; q.vy -= .004 * dt / 16;
+          var r = q.r * (1 - k * .85), a = (1 - k) * .9;
+          var col = k < .25 ? '255,214,80' : k < .6 ? '255,122,24' : '205,40,12';
+          var gr = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, r * 2);
+          gr.addColorStop(0, 'rgba(' + col + ',' + a + ')'); gr.addColorStop(1, 'rgba(' + col + ',0)');
+          g.fillStyle = gr; g.beginPath(); g.arc(q.x, q.y, r * 2, 0, 6.2832); g.fill();
+        }
+        if (P.length) requestAnimationFrame(step); else { run = 0; step.l = 0; g.clearRect(0, 0, innerWidth, innerHeight); }
+      };
+      document.addEventListener('mousemove', function (e) {
+        var x = e.clientX, y = e.clientY;
+        if (px !== null) { var dx = x - px, dy = y - py, n = Math.min(6, Math.ceil(Math.hypot(dx, dy) / 6)); for (var j = 1; j <= n; j++) spawn(px + dx * j / n, py + dy * j / n); }
+        px = x; py = y; if (P.length > 140) P.splice(0, P.length - 140);
+        if (!run) { run = 1; requestAnimationFrame(step); }
+      }, { passive: true });
+      document.addEventListener('mouseleave', function () { px = null; });
+    }
     document.addEventListener('mousedown', function () { cur.classList.add('down'); });
     document.addEventListener('mouseup', function () { cur.classList.remove('down'); });
     document.addEventListener('mouseleave', function () { de.classList.remove('fobc-on'); });
