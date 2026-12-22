@@ -14,7 +14,17 @@
   var FL = [{ x: 48, y: 3 }, { x: 141, y: 48 }, { x: 3, y: 96 }, { x: 96, y: 141 }];
   var RAILS = [[47, 51, 2, 40], [71, 51, 2, 40], [95, 51, 2, 40]];
   var keys = {}, G = null, raf = 0, last = 0, mode = 'full', diff = 'normal', side = localStorage.getItem('bb-side') === 'blue' ? 'blue' : 'red', best = +localStorage.getItem('bb-best2') || 0;
-  var opts = { assist: true };
+  var opts = { assist: true }, matchCfg = null, lastCfg = null, AC = null;
+  /* ---- match sounds (Web Audio, no files) ---- */
+  function tone(f, d, t0, type, vol) { var o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.value = f; g.gain.setValueAtTime(vol || .06, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + .02); }
+  function snd(k) {
+    var el = document.getElementById('g-snd'); if (el && !el.checked) return;
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return; }
+    var t = AC.currentTime;
+    if (k === 'tick') tone(660, .14, t); else if (k === 'go') { tone(990, .7, t, 'square', .08); tone(1320, .5, t, 'sine', .05); }
+    else if (k === 'autoend') { [0, .22, .44].forEach(function (d) { tone(880, .16, t + d); }); } else if (k === 'chime') { tone(784, .25, t, 'sine', .08); tone(1047, .4, t + .18, 'sine', .08); }
+    else if (k === 'end') { tone(330, 1.3, t, 'sawtooth', .07); tone(220, 1.3, t, 'square', .05); } else if (k === 'tip') { tone(523, .12, t, 'triangle', .1); tone(784, .12, t + .1, 'triangle', .1); tone(1047, .3, t + .2, 'triangle', .1); }
+  }
   var PEN = { minor: 5, major: 20 };
   var AIP = { easy: { spd: .5, sig: 2.6, cdm: 5, park: .5, leave: .6, flower: 0, wait: 4.5, clean: .8 }, normal: { spd: .65, sig: 1.8, cdm: 3.6, park: .88, leave: .9, flower: .04, wait: 3, clean: .92 }, hard: { spd: .8, sig: 1.3, cdm: 2.8, park: 1, leave: 1, flower: .4, wait: 1.9, clean: .98 } };
   var $ = function (i) { return document.getElementById(i); };
@@ -35,7 +45,8 @@
     intakeType: 'roller', guards: false, hood: 45, dual: false, flySize: 2.7, flyAuto: true, flyCol: '#e8c14b', barrel: 'std',
     camCol: '#1d4ed8', ledRing: false, sensor: false, odo: false, hubCol: '#9b1c1c', batCol: '#1a1b1d', wireCol: '#ffd23f', wires: true,
     light: true, lightMode: 'count', lightStyle: 'bar', lightPos: 'top', lightOn: '#3cdc7a', lightOff: '#2a2d33', lightFull: '#ffd23f', lightFlash: 'blink', lightBright: 7,
-    decalAuto: true, decalCol: '#e8c14b', decalSize: 1, decalPos: 'rear', glowColor: '#ff7a1a', tagText: 'number', trailAuto: true, trailCol: '#ff7a1a', celebrate: 'sparks', shotFx: 'none', shotCol: '#f4d03f' };
+    decalAuto: true, decalCol: '#e8c14b', decalSize: 1, decalPos: 'rear', glowColor: '#ff7a1a', tagText: 'number', trailAuto: true, trailCol: '#ff7a1a', celebrate: 'sparks', shotFx: 'none', shotCol: '#f4d03f',
+    my: null, accMul: 1, turnMul: 1, push: 1, strafe: .82, endure: .5, idleSpin: .5, hoodAuto: 0, ext: 0, hgt: 16, limeSig: .65, odoSig: .94, soc: 1 };
   var PRESETS = {
     'Fear Of Bot': {},
     'Speedster': { w: 15, l: 15, dt: 'swerve', gear: 1.3, cap: 3, iw: 11, ispd: 3, power: 5, acc: 6, rate: 7, body: '#d9d9de', accent: '#2a63c7', roller: '#2a63c7', decal: 'bolt', trail: 'sparks', num: '2077' },
@@ -51,10 +62,10 @@
   function mkBuild(p) { var b = {}, k; for (k in DEF) b[k] = DEF[k]; var o = PRESETS[p] || {}; for (k in o) b[k] = o[k]; if (o.iw === undefined) b.iw = Math.min(b.iw, b.w - 2); return b; }
   function stats(b) {
     var d = DT[b.dt], fm = { aluminum: 0, carbon: -1.6, steel: 3.2, polycarbonate: .8 }[b.frameMat || 'aluminum'] || 0, raw = 14 + d.m + b.w * b.l / 300 * 6 + b.cap * .8 + b.ballast + b.power * .5 + b.rate * .25 + (b.lh - 14) * .15 + (b.turret ? 1.5 : 0) + (b.lime ? .5 : 0) + fm + (b.dual ? 1.6 : 0) + (b.odo ? .6 : 0) + (b.spoiler ? .5 : 0) + (b.guards ? .4 : 0) + (b.skirts ? .3 : 0) + (b.antenna ? .2 : 0) + ((b.wheelSize || 3.5) - 3.5) * 1.2;
-    var mass = Math.min(42, raw);
-    var sig = (1.75 - .135 * b.acc) * (1 + (b.power - 5) * .04) * (1 + (b.rate - 5) * .04) * (b.lime ? .65 : 1) * (b.turret ? 1.05 : 1) * (b.dual ? .88 : 1) * (b.odo ? .94 : 1) * (1 + Math.abs((b.hood || 45) - 45) * .004);
-    return { raw: raw, mass: mass, over: raw > 42, speed: 48 * b.gear * d.sp * Math.pow(34 / mass, .2) * (1 - Math.max(0, b.iw - 12) * .004) * Math.pow((b.wheelSize || 3.5) / 3.5, .7) * (b.spoiler ? 1.01 : 1), accel: 7 * d.ac * Math.pow(34 / mass, .5) / Math.sqrt(b.gear) * Math.pow(3.5 / (b.wheelSize || 3.5), .4), turn: d.tn,
-      range: (50 + b.power * 8) * (1 + (45 - (b.hood || 45)) * .004), sig: Math.max(.25, sig), cd: (.95 - b.rate * .07) * (b.dual ? .9 : 1), reach: 4 + b.ispd * 2.2 + (b.sensor ? 1 : 0) + (b.intakeType === 'brush' ? .6 : b.intakeType === 'flap' ? .3 : 0), vel: 120 + b.power * 12 };
+    var mass = Math.max(8, raw); /* R104: there is no robot weight limit */
+    var sig = (1.75 - .135 * b.acc) * (1 + (b.power - 5) * .04) * (1 + (b.rate - 5) * .04) * (b.lime ? (b.limeSig || .65) : 1) * (b.turret ? 1.05 : 1) * (b.dual ? .88 : 1) * (b.odo ? (b.odoSig || .94) : 1) * (1 + Math.abs((b.hood || 45) - 45) * .004 * (1 - (b.hoodAuto || 0)));
+    return { raw: raw, mass: mass, over: false, speed: 48 * b.gear * d.sp * Math.pow(34 / mass, .2) * (1 - Math.max(0, b.iw - 12) * .004) * Math.pow((b.wheelSize || 3.5) / 3.5, .7) * (b.spoiler ? 1.01 : 1), accel: 7 * d.ac * Math.pow(34 / mass, .5) / Math.sqrt(b.gear) * Math.pow(3.5 / (b.wheelSize || 3.5), .4) * (b.accMul || 1), turn: d.tn * (b.turnMul || 1),
+      range: (50 + b.power * 8) * (1 + (45 - (b.hood || 45)) * .004), sig: Math.max(.25, sig), cd: (.95 - b.rate * .07) * (b.dual ? .9 : 1), reach: 4 + b.ispd * 2.2 + (b.sensor ? 1 : 0) + (b.intakeType === 'brush' ? .6 : b.intakeType === 'flap' ? .3 : 0), vel: 120 + b.power * 12, pm: mass * (b.push || 1), strafe: b.strafe || .82, endure: b.endure == null ? .5 : b.endure, idle: b.idleSpin || .5, spinT: Math.max(.35, 1.15 - b.power * .05 - (b.dual ? .15 : 0)) };
   }
   var build = (function () { try { var s = JSON.parse(localStorage.getItem('bb-build3')); if (s) { var b = mkBuild('Fear Of Bot'); for (var k in s) if (k in DEF) b[k] = s[k]; return b; } } catch (e) {} return mkBuild('Fear Of Bot'); })();
   function saveBuild() { try { localStorage.setItem('bb-build3', JSON.stringify(build)); } catch (e) {} }
@@ -62,11 +73,12 @@
   /* ================= SETUP ================= */
   function mkRobot(team, human, x, y, a, b, num) {
     var r = { team: team, human: human, x: x, y: y, a: a, vx: 0, vy: 0, b: b, s: stats(b), held: ['p', 'p', 'p', 'p'].slice(0, b.cap), cd: 0, tgt: 0, num: num || b.num, seed: Math.random(), skip: [], chk: { t: 0, d: 999 }, shooting: 0, hue: Math.random() * 360 };
+    r.batt = human ? (matchCfg && matchCfg.batt != null ? matchCfg.batt : 1) : .78 + Math.random() * .22; r.volt = 13; r.vf = 1; r.fw = human ? (b.idleSpin || .5) : 1; r.wantFire = false;
     r.hl = b.l / 2; r.hw = b.w / 2; r.rad = Math.hypot(r.hl, r.hw) * .82; return r;
   }
   function newMatch(m) {
-    var T = TL[m];
-    G = { mode: m, T: T, total: T.auto + T.trans + T.tele, t: 0, phase: 'auto', balls: [], robots: [], hives: {}, fl: [], shots: [], fx: [], log: [], tips: { red: 0, blue: 0 }, stock: { red: 5, blue: 5 }, nectarOn: false, snap: {}, over: false, fouls: { red: { minor: 0, major: 0, pts: 0, list: [] }, blue: { minor: 0, major: 0, pts: 0, list: [] } }, pin: {}, pinDec: {}, refMsg: null, refNote: '', flag: 0 };
+    var T = TL[m], mc = matchCfg;
+    G = { mode: m, T: T, total: T.auto + T.trans + T.tele, t: 0, phase: 'auto', balls: [], robots: [], hives: {}, fl: [], shots: [], fx: [], log: [], tips: { red: 0, blue: 0 }, stock: { red: 5, blue: 5 }, nectarOn: false, snap: {}, over: false, cdown: m === 'free' ? 0 : 3.2, cn: 4, fouls: { red: { minor: 0, major: 0, pts: 0, list: [] }, blue: { minor: 0, major: 0, pts: 0, list: [] } }, pin: {}, pinDec: {}, refMsg: null, refNote: '', flag: 0 };
     ['red', 'blue'].forEach(function (tm) {
       var h = { team: tm, x: HX[tm], up: tm === 'red' ? 'bottom' : 'top', cells: { top: [], bottom: [] }, tilt: 0, thr: 7.5 + rnd(-.35, .35) };
       for (var i = 0; i < 3; i++) h.cells[h.up].push(nectarOf(tm));
@@ -75,10 +87,11 @@
     });
     FL.forEach(function () { G.fl.push({ p: 4, r: 0, b: 0, cd: 0 }); }); G.flb = FL.map(function (f, i) { return { x: f.x, y: f.y, vx: 0, vy: 0, t: 'p', fi: i }; });
     var pick = function () { return mkBuild(AI_PRE[Math.floor(Math.random() * AI_PRE.length)]); };
+    var cpick = function (i) { return mc && mc.bots && mc.bots[i] ? mc.bots[i].build : pick(); };
     function slot(team, n, bb) { var l = bb.l / 2; if (team === 'red') return n ? [l, 70, 0] : [60, 144 - l, -Math.PI / 2]; return n ? [144 - l, 74, Math.PI] : [84, l, Math.PI / 2]; }
     var opp = side === 'red' ? 'blue' : 'red', me = (function () { var s = slot(side, 0, build); return mkRobot(side, true, s[0], s[1], s[2], build, build.num); })();
-    if (m === 'free') G.robots.push(me); else { var pb = [pick(), pick(), pick()], s1 = slot(side, 1, pb[0]), s2 = slot(opp, 0, pb[1]), s3 = slot(opp, 1, pb[2]); G.robots.push(me, mkRobot(side, false, s1[0], s1[1], s1[2], pb[0]), mkRobot(opp, false, s2[0], s2[1], s2[2], pb[1]), mkRobot(opp, false, s3[0], s3[1], s3[2], pb[2])); }
-    G.robots.forEach(function (r, i) { r.id = i; if (!r.human) { var pf = AIP[diff]; r.prof = pf; r.skill = pf.spd; r.doLeave = Math.random() < pf.leave; r.doPark = Math.random() < pf.park; r.useFlower = Math.random() < pf.flower; r.idle = 0; r.backT = 0; r.num = String(1000 + Math.floor(Math.random() * 18000)); } });
+    if (m === 'free') G.robots.push(me); else { var pb = [cpick(0), cpick(1), cpick(2)], s1 = slot(side, 1, pb[0]), s2 = slot(opp, 0, pb[1]), s3 = slot(opp, 1, pb[2]); G.robots.push(me, mkRobot(side, false, s1[0], s1[1], s1[2], pb[0]), mkRobot(opp, false, s2[0], s2[1], s2[2], pb[1]), mkRobot(opp, false, s3[0], s3[1], s3[2], pb[2])); }
+    G.robots.forEach(function (r, i) { r.id = i; if (!r.human) { var bo = mc && mc.bots && mc.bots[i - 1]; r.dn = bo ? bo.diff : diff; var pf = AIP[r.dn]; r.prof = pf; r.skill = pf.spd; r.doLeave = Math.random() < pf.leave; r.doPark = Math.random() < pf.park; r.useFlower = Math.random() < pf.flower; r.idle = 0; r.backT = 0; r.num = bo ? String(bo.num) : String(1000 + Math.floor(Math.random() * 18000)); } });
     G.me = me; say(m === 'free' ? 'Free drive. Practice as long as you like.' : 'Match started. Good luck, ' + (build.name || 'Fear Of Bot') + '.');
   }
   function say(msg) { G.log.unshift({ rem: G.total - G.t, m: msg }); if (G.log.length > 40) G.log.pop(); renderLog(); }
@@ -95,7 +108,7 @@
     h.cells[old] = []; h.up = old === 'top' ? 'bottom' : 'top'; h.thr = 7.5 + rnd(-.35, .35);
     if (G.stock[tm] > 0) { G.stock[tm]--; h.cells[h.up].push(nectarOf(tm)); }
     G.tips[tm]++; h.flip = 1;
-    floatText(h.x, 70, '+20 HIVE TIP', COL[tm]); burst(h.x, cp.y, '#f4b942', 16); celebrate(tm, h, cp);
+    snd('tip'); floatText(h.x, 70, '+20 HIVE TIP', COL[tm]); burst(h.x, cp.y, '#f4b942', 16); celebrate(tm, h, cp);
     say('<span class="c-' + tm + '">' + NAME[tm] + '</span> tipped the HIVE (+20).');
   }
   function celebrate(tm, h, cp) {
@@ -116,20 +129,22 @@
   }
   function fire(r) {
     if (r.cd > 0 || !r.held.length) return false;
+    if (r.human && r.fw < .9) return false;
     var j = pickElement(r); if (j < 0) return false;
     var t = r.held.splice(j, 1)[0], tp = targetPos(r), d = dist(r.x, r.y, tp.x, tp.y), err = aimErr(r, tp), speed = Math.hypot(r.vx, r.vy), tol, lo, hi, ok = true;
     var rng = r.s.range;
     if (r.tgt === 0) { lo = 18; hi = Math.min(105, rng); tol = Math.atan2(9, d); var cos = ((r.x - tp.x) * tp.nx + (r.y - tp.y) * tp.ny) / (d || 1); if (cos < Math.cos(1.15)) ok = false; }
     else if (r.tgt === 1) { lo = 14; hi = Math.min(80, rng); tol = Math.atan2(5.5, d); }
     else { lo = 10; hi = Math.min(70, rng); tol = Math.atan2(11, d); }
-    var sigma = (.012 + .0007 * d + speed * .0009) * r.s.sig * (r.prof ? r.prof.sig : 1);
+    var sigma = (.012 + .0007 * d + speed * .0009) * r.s.sig * (r.prof ? r.prof.sig : 1) * (matchCfg && matchCfg.tune && r.human ? .92 : 1);
     if (d < lo || d > hi) ok = false;
     if (Math.abs(err + gauss() * sigma) > tol) ok = false;
     var mz = muzzle(r), shot = { x0: mz.x, y0: mz.y, t: 0, type: t, team: r.team, kind: r.tgt, ok: ok, tpIdx: tp.i, vel: r.s.vel };
     if (ok) { shot.x1 = tp.x; shot.y1 = tp.y; shot.h = tp.h; }
     else { var m = Math.min(d * rnd(.7, 1.15), Math.min(95, rng)), ang = (r.b.turret ? Math.atan2(tp.y - r.y, tp.x - r.x) : shootDir(r)) + gauss() * .05; shot.x1 = clamp(r.x + Math.cos(ang) * m, 4, F - 4); shot.y1 = clamp(r.y + Math.sin(ang) * m, 4, F - 4); }
     shot.arc = 8 + dist(mz.x, mz.y, shot.x1, shot.y1) * .18; shot.dur = Math.max(.32, Math.sqrt(8 * shot.arc / GRAV));
-    G.shots.push(shot); r.cd = r.s.cd * (r.human ? Math.min(1, .16 / r.s.cd) : ((r.prof && r.prof.cdm) || 1.25) / (r.skill || 1)); if (!r.human && !r.held.length) r.idle = r.prof.wait * rnd(.5, 1.5); r.shooting = .2; burst(mz.x, mz.y, r.b.accent, 3); if (r.human && r.b.shotFx && r.b.shotFx !== 'none') { var sf = r.b.shotFx; for (var q = 0; q < (sf === 'streak' ? 8 : 5); q++) G.fx.push({ x: mz.x + Math.cos(shootDir(r)) * q * 2, y: mz.y + Math.sin(shootDir(r)) * q * 2, vx: rnd(-6, 6), vy: rnd(-6, 6), l: sf === 'streak' ? .35 : .55, col: sf === 'bees' ? (q % 2 ? '#ffd23f' : '#2b2d31') : r.b.shotCol }); }
+    G.shots.push(shot); if (r.human) { r.fw = Math.max(0, r.fw - (.1 + (10 - r.b.power) * .012)); bbInput.rumble(.3, 80); }
+    r.cd = r.s.cd * (r.human ? Math.min(1, .16 / r.s.cd) : ((r.prof && r.prof.cdm) || 1.25) / (r.skill || 1)); if (!r.human && !r.held.length) r.idle = r.prof.wait * rnd(.5, 1.5); r.shooting = .2; burst(mz.x, mz.y, r.b.accent, 3); if (r.human && r.b.shotFx && r.b.shotFx !== 'none') { var sf = r.b.shotFx; for (var q = 0; q < (sf === 'streak' ? 8 : 5); q++) G.fx.push({ x: mz.x + Math.cos(shootDir(r)) * q * 2, y: mz.y + Math.sin(shootDir(r)) * q * 2, vx: rnd(-6, 6), vy: rnd(-6, 6), l: sf === 'streak' ? .35 : .55, col: sf === 'bees' ? (q % 2 ? '#ffd23f' : '#2b2d31') : r.b.shotCol }); }
     return true;
   }
   function land(s) {
@@ -204,12 +219,12 @@
 
   /* ================= MOVEMENT ================= */
   function drive(r, fw, st, rt, dt, slow) {
-    var s = r.s, sp = s.speed * (slow ? .4 : 1) * (r.skill || 1), m = Math.hypot(fw, st); if (m > 1) { fw /= m; st /= m; }
-    if (r.b.dt === 'tank') st = 0;
-    var tx = (fw * Math.cos(r.a) - st * Math.sin(r.a)) * sp, ty = (fw * Math.sin(r.a) + st * Math.cos(r.a)) * sp, k = Math.min(1, dt * s.accel);
+    var s = r.s, sp = s.speed * (slow ? .4 : 1) * (r.skill || 1) * (r.vf || 1), m = Math.hypot(fw, st); if (m > 1) { fw /= m; st /= m; }
+    if (r.b.dt === 'tank') st = 0; else if (r.b.dt === 'mecanum') st *= s.strafe;
+    var tx = (fw * Math.cos(r.a) - st * Math.sin(r.a)) * sp, ty = (fw * Math.sin(r.a) + st * Math.cos(r.a)) * sp, k = Math.min(1, dt * s.accel * (r.vf || 1)), cur0 = Math.hypot(r.vx, r.vy); if (Math.hypot(tx, ty) < cur0) k = Math.min(1, k * 1.5);
     r.vx += (tx - r.vx) * k; r.vy += (ty - r.vy) * k;
     if (r.b.dt !== 'tank') { r.vx += (tx - r.vx) * 0; } else { var c = Math.cos(r.a), sn = Math.sin(r.a), vf = r.vx * c + r.vy * sn, vs = r.vx * -sn + r.vy * c; vs *= Math.max(0, 1 - dt * 14); r.vx = vf * c - vs * sn; r.vy = vf * sn + vs * c; }
-    r.a += rt * s.turn * dt * (slow ? .5 : 1);
+    r.a += rt * s.turn * dt * (slow ? .5 : 1) * (1 - .22 * Math.min(1, Math.hypot(r.vx, r.vy) / s.speed));
     r.x += r.vx * dt; r.y += r.vy * dt;
     if (r.b.trail !== 'none' && Math.hypot(r.vx, r.vy) > 15 && Math.random() < .5) trail(r);
   }
@@ -228,7 +243,9 @@
     RAILS.forEach(function (q) { var cx = clamp(r.x, q[0], q[0] + q[2]), cy = clamp(r.y, q[1], q[1] + q[3]); pushOut(r, cx, cy, r.rad * .9); });
     G.robots.forEach(function (o) {
       if (o === r || o.id < r.id) return; var d = dist(r.x, r.y, o.x, o.y), m = r.rad + o.rad;
-      if (d < m && d > 0) { var p = m - d, ux = (r.x - o.x) / d, uy = (r.y - o.y) / d, tm = r.s.mass + o.s.mass, a = o.s.mass / tm, b = r.s.mass / tm; r.x += ux * p * a; r.y += uy * p * a; o.x -= ux * p * b; o.y -= uy * p * b; r.vx *= .7; r.vy *= .7; o.vx *= .7; o.vy *= .7; }
+      if (d < m && d > 0) { var p = m - d, ux = (r.x - o.x) / d, uy = (r.y - o.y) / d, tm = r.s.pm + o.s.pm, a = o.s.pm / tm, b = r.s.pm / tm; r.x += ux * p * a; r.y += uy * p * a; o.x -= ux * p * b; o.y -= uy * p * b;
+        var vn = (r.vx - o.vx) * ux + (r.vy - o.vy) * uy;
+        if (vn < 0) { var jj = -(1.15) * vn / (1 / r.s.pm + 1 / o.s.pm); r.vx += jj * ux / r.s.pm; r.vy += jj * uy / r.s.pm; o.vx -= jj * ux / o.s.pm; o.vy -= jj * uy / o.s.pm; r.vx *= .94; r.vy *= .94; o.vx *= .94; o.vy *= .94; if ((r.human || o.human) && -vn > 22) bbInput.rumble(Math.min(.9, -vn / 90), 150); } }
     });
   }
   function allowed(r, b) { return b.t === 'p' || b.t === nectarOf(r.team); }
@@ -297,22 +314,33 @@
 
   /* ================= UPDATE ================= */
   function update(dt) {
+    if (G.cdown > 0) {
+      var cn = Math.ceil(G.cdown); G.cdown -= dt; var cn2 = Math.max(0, Math.ceil(G.cdown));
+      if (cn2 !== G.cn) { G.cn = cn2; var ce = $('g-count'); if (cn2 > 0) { ce.textContent = cn2; ce.className = 'g-count on'; snd('tick'); } else { ce.textContent = 'GO'; ce.className = 'g-count on go'; snd('go'); setTimeout(function () { ce.className = 'g-count'; }, 700); } }
+      if (G.cdown > 0) return;
+    }
     var T = G.T; G.t += dt; var prev = G.phase;
     G.phase = G.t < T.auto ? 'auto' : G.t < T.auto + T.trans ? 'trans' : G.t < G.total ? 'tele' : (G.mode !== 'free' && G.t < G.total + 2.6) ? 'settle' : 'end';
     if (prev === 'auto' && G.phase !== 'auto') {
       G.robots.forEach(function (r) { G.snap[r.id] = { leave: !touchingWall(r), park: overlapsLZ(r, LZ[r.team]) }; });
-      if (G.mode !== 'free') say('Autonomous period complete.');
+      if (G.mode !== 'free') { say('Autonomous period complete.'); snd('autoend'); }
     }
     if (!G.nectarOn && G.t >= G.total - T.nec) {
       G.nectarOn = true;
       ['red', 'blue'].forEach(function (tm) { for (var i = 0; i < G.stock[tm]; i++) G.balls.push({ x: tm === 'red' ? 4 : 140, y: tm === 'red' ? 62 + i * 5 : 82 - i * 5, vx: tm === 'red' ? 30 : -30, vy: 0, t: nectarOf(tm) }); G.stock[tm] = 0; });
-      say('NECTAR is now in play and FLOWERS can score.');
+      say('NECTAR is now in play and FLOWERS can score.'); snd('chime');
     }
-    if (G.phase === 'end') return finish();
+    if (G.phase === 'end') { snd('end'); return finish(); }
+    if (prev === 'trans' && G.phase === 'tele') snd('go');
     G.robots.forEach(function (r) {
       r.cd = Math.max(0, r.cd - dt); r.shooting = Math.max(0, r.shooting - dt);
       if (G.phase === 'trans' || G.phase === 'settle') { r.vx = r.vy = 0; return; }
       if (r.human) humanControl(r, dt); else ai(r, dt);
+      var spd0 = Math.hypot(r.vx, r.vy), load = Math.min(1, spd0 / (r.s.speed || 50)) * .8 + (r.shooting > 0 ? .15 : 0);
+      r.batt = Math.max(0, r.batt - dt * .00085 * (.6 + load * 1.4) * (1.25 - r.s.endure * .5));
+      r.volt = 13.1 - 2.5 * (1 - r.batt) - load * .9 * (1 - r.s.endure * .35);
+      r.vf = clamp(.72 + .28 * clamp((r.volt - 10.5) / 2.3, 0, 1.1), .6, 1.04);
+      if (r.human) { var want = r.wantFire ? 1 : (r.held.length ? r.s.idle : 0), rt2 = (want > r.fw ? 1 / r.s.spinT : .55) * r.vf; r.fw += clamp(want - r.fw, -rt2 * dt, rt2 * dt); }
     });
     for (var k = 0; k < 2; k++) G.robots.forEach(collide);
     G.robots.forEach(intake);
@@ -380,9 +408,14 @@
     var rv = (a.vx - r.vx) * nx + (a.vy - r.vy) * ny; if (rv < 0) { a.vx -= (1 + .3) * rv * nx; a.vy -= (1 + .3) * rv * ny; }
   }
   function humanControl(r, dt) {
-    var fw = (keys.w || keys.ArrowUp ? 1 : 0) - (keys.s || keys.ArrowDown ? 1 : 0), st = (keys.d ? 1 : 0) - (keys.a ? 1 : 0), rt = (keys.e || keys.ArrowRight ? 1 : 0) - (keys.q || keys.ArrowLeft ? 1 : 0);
+    var I = bbInput.read(), fw = I.fw, st = I.st, rt = I.rt;
+    if (I.fieldCentric && r.b.dt !== 'tank' && (fw || st)) {
+      var wx = st, wy = -fw; if (r.team === 'blue') { wx = -wx; wy = -wy; }
+      var c = Math.cos(r.a), sn = Math.sin(r.a); fw = wx * c + wy * sn; st = -wx * sn + wy * c;
+    }
     if (r.b.dt === 'tank') { rt += st; st = 0; rt = clamp(rt, -1, 1); }
-    var slow = keys.Shift, firing = keys[' '], can = opts.assist && (r.b.lime || r.b.turret);
+    var slow = I.slow, firing = I.fire, can = opts.assist && (r.b.lime || r.b.turret);
+    r.wantFire = firing && r.held.length > 0;
     if (firing && can && r.held.length) {
       var tp = targetPos(r), ad = angDiff(Math.atan2(tp.y - r.y, tp.x - r.x), shootDir(r)), tur = r.b.turret;
       if (!rt && (!tur || Math.abs(ad) > 1.6)) rt = clamp(ad * 5, -1.4, 1.4);
@@ -884,6 +917,7 @@
   /* ================= APP FLOW ================= */
   var records = (function () { try { return JSON.parse(localStorage.getItem('bb-rec3')) || []; } catch (e) { return []; } })();
   var MODE_LABEL = { full: 'Solo practice', quick: 'Quick match', free: 'Free drive' };
+  function modeLabel() { return (matchCfg && matchCfg.label) || MODE_LABEL[G.mode] || ''; }
   function hud() {
     if (!G) return;
     var rt = tally('red'), bt = tally('blue'); $('sr').textContent = rt.total; $('sb').textContent = bt.total;
@@ -894,8 +928,9 @@
     var me = G.me, cap = me.b.cap; $('g-slots').innerHTML = [0, 1, 2, 3].map(function (i) { var t = me.held[i]; return i >= cap ? '<i class="slot off"></i>' : '<i class="slot ' + (t || 'e') + '"></i>'; }).join('');
     var h = G.hives[G.me.team], w = wt(h.cells[h.up]); $('g-wt').style.width = clamp(w / h.thr * 100, 0, 100) + '%'; $('g-wt').className = w / h.thr > .8 ? 'hot' : ''; $('g-wtl').textContent = 'HIVE ' + w.toFixed(1) + ' / ' + h.thr.toFixed(1);
     var tp0 = targetPos(me), d0 = dist(me.x, me.y, tp0.x, tp0.y), lim = [[18, Math.min(105, me.s.range)], [14, Math.min(80, me.s.range)], [10, Math.min(70, me.s.range)]][me.tgt], st0 = d0 < lim[0] ? 'TOO CLOSE' : d0 > lim[1] ? 'TOO FAR' : Math.abs(aimErr(me, tp0)) > Math.atan2([9, 5.5, 11][me.tgt], d0) ? 'LINE UP' : 'IN RANGE';
-    var tg = $('g-tgt'); tg.innerHTML = '<b>' + ['1 HIVE', '2 FLOWER', '3 GARDEN'][me.tgt] + '</b> · ' + st0 + (opts.assist && (me.b.lime || me.b.turret) ? ' · AIM ASSIST' : '') + '<small>C or 1 / 2 / 3 / F to change target · hold SPACE to shoot</small>'; tg.className = 'g-tgt ' + (st0 === 'IN RANGE' ? 'good' : 'bad'); G.tgtState = st0;
-    $('g-chip').textContent = (MODE_LABEL[G.mode] || '').toUpperCase();
+    var tg = $('g-tgt'); tg.innerHTML = '<b>' + ['1 HIVE', '2 FLOWER', '3 GARDEN'][me.tgt] + '</b> · ' + st0 + (opts.assist && (me.b.lime || me.b.turret) ? ' · AIM ASSIST' : '') + '<small>' + bbInput.label('target') + ' cycles target · hold ' + bbInput.label('fire') + ' to shoot' + (bbInput.connected ? ' · gamepad: right trigger shoots, A changes target' : '') + '</small>'; tg.className = 'g-tgt ' + (st0 === 'IN RANGE' ? 'good' : 'bad'); G.tgtState = st0;
+    $('g-chip').textContent = modeLabel().toUpperCase();
+    var tl = $('g-tele'); if (tl) tl.innerHTML = '<div class="tl"><span>BATTERY</span><i><b class="' + (me.batt < .35 ? 'low' : '') + '" style="width:' + Math.round(me.batt * 100) + '%"></b></i><em>' + me.volt.toFixed(1) + ' V</em></div><div class="tl"><span>FLYWHEEL</span><i><b class="' + (me.fw >= .9 ? 'rdy' : '') + '" style="width:' + Math.round(me.fw * 100) + '%"></b></i><em>' + (me.fw >= .9 ? 'READY' : Math.round(me.fw * 5600) + ' rpm') + '</em></div><div class="tl"><span>SPEED</span><em>' + Math.round(Math.hypot(me.vx, me.vy)) + ' in/s</em></div>' + (bbInput.settings.fieldCentric && me.b.dt !== 'tank' ? '<div class="tl"><em>FIELD-CENTRIC</em></div>' : '');
     document.querySelectorAll('[data-cam]').forEach(function (b) { b.classList.toggle('on', b.dataset.cam === camMode); });
   }
   var IC_HIVE = '<svg viewBox="0 0 24 20" width="22" height="18"><path d="M2 10 L12 2 L22 10 V18 H2 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -911,7 +946,7 @@
       $('bc-' + p + 'aux').innerHTML = G.nectarOn ? '<b>' + (o.flowerOwn + o.nectarBonus) + '</b>' + IC_FLOWER + '<b>' + o.garden + '</b>' : IC_LOCK + '<b>' + G.stock[tm] + '</b>';
       $('bc-' + p + 'teams').innerHTML = rs.map(function (r) { return '<div class="' + (r.human ? 'me' : '') + '">' + r.num + (r.human ? '<small>YOU · ' + (build.name || 'Robot') + '</small>' : '') + '</div>'; }).join('');
     });
-    $('bc-match').textContent = G.mode === 'free' ? 'Free drive' : (MODE_LABEL[G.mode] || '') + ' · ' + ({ easy: 'Easy', normal: 'Normal', hard: 'Hard' }[diff] || '') + ' AI';
+    $('bc-match').textContent = G.mode === 'free' ? 'Free drive' : (matchCfg && matchCfg.label ? matchCfg.label : (MODE_LABEL[G.mode] || '') + ' · ' + ({ easy: 'Easy', normal: 'Normal', hard: 'Hard' }[diff] || '') + ' AI');
     $('bcast').className = 'bcast ' + (G.phase === 'auto' ? 'is-auto' : 'is-tele');
   }
   function saveRecord(o) { records.unshift(o); records = records.slice(0, 30); try { localStorage.setItem('bb-rec3', JSON.stringify(records)); } catch (e) {} renderRecords(); }
@@ -921,6 +956,7 @@
     el.innerHTML = n ? records.map(function (r) { return '<tr><td>' + new Date(r.t).toLocaleDateString() + '</td><td>' + r.mode + '</td><td>' + r.robot + '</td><td>' + r.diff + ' · ' + (r.side || 'red') + '</td><td class="c-red">' + r.red + '</td><td class="c-blue">' + r.blue + '</td><td>' + (r.res === 'tie' ? 'Tie' : r.res === (r.side || 'red') ? 'Win' : 'Loss') + '</td></tr>'; }).join('') : '<tr><td colspan="7" class="muted">No matches yet. Play one to see it here.</td></tr>';
   }
   function finish() {
+    if (G.over) return;
     G.over = true; draw(); hud();
     var r = tally('red'), b = tally('blue'), res = r.total > b.total ? 'red' : b.total > r.total ? 'blue' : 'tie';
     function row(l, a, c) { return '<tr><td>' + l + '</td><td>' + a + '</td><td>' + c + '</td></tr>'; }
@@ -928,7 +964,10 @@
     var tblHtml = '<table class="bk"><thead><tr><th></th><th class="c-red">Red' + (side === 'red' ? ' (you)' : '') + '</th><th class="c-blue">Blue' + (side === 'blue' ? ' (you)' : '') + '</th></tr></thead><tbody>' + row('LEAVE (auto)', r.leave, b.leave) + row('PARK (auto)', r.parkA, b.parkA) + row('PARK (end)', r.parkE, b.parkE) + row('HIVE tips (' + r.tips + ' / ' + b.tips + ')', r.tipPts, b.tipPts) + row('Elements in upward CELL', r.cell, b.cell) + row('Owned FLOWERS', r.flowerOwn, b.flowerOwn) + row('Lowest-NECTAR bonus', r.nectarBonus, b.nectarBonus) + row('GARDEN', r.garden, b.garden) + row('Fouls committed (minor / major)', G.fouls.red.minor + ' / ' + G.fouls.red.major, G.fouls.blue.minor + ' / ' + G.fouls.blue.major) + row('Penalty points awarded', r.pen, b.pen) + '<tr class="tt"><td>Total</td><td>' + r.total + '</td><td>' + b.total + '</td></tr>' + '</tbody></table>';
     $('g-rbody').innerHTML = '<div class="mrv"><div class="mrv-lab" id="mrv-lab">MATCH COMPLETE</div><div class="mrv-cols"><div class="mrv-col red"><small>RED' + (side === 'red' ? ' · YOU' : '') + '</small><b id="mrv-r">0</b><ul id="mrv-rl"></ul></div><div class="mrv-col blue"><small>BLUE' + (side === 'blue' ? ' · YOU' : '') + '</small><b id="mrv-b">0</b><ul id="mrv-bl"></ul></div></div><div class="mrv-win" id="mrv-win"></div></div><div class="mrv-det" id="mrv-det">' + tblHtml + '</div>';
     runReveal(r, b, res);
-    saveRecord({ t: Date.now(), mode: MODE_LABEL[G.mode], robot: build.name || 'Robot', diff: diff, red: r.total, blue: b.total, res: res, side: side });
+    var mine = side === 'red' ? r : b, theirs = side === 'red' ? b : r, myRes = res === 'tie' ? 'tie' : res === side ? 'win' : 'loss';
+    var xp = window.bbMy ? bbMy.matchDone({ mine: mine, theirs: theirs, res: myRes, comp: !!matchCfg, mode: G.mode }) : 0; var xe = $('g-xp'); if (xe) xe.textContent = xp ? '+' + xp + ' XP' : '';
+    if (matchCfg && matchCfg.onFinish) setTimeout(function () { matchCfg.onFinish({ red: r, blue: b, res: res, side: side, mine: mine, theirs: theirs, myRes: myRes, batt: G.me.batt }); }, 0);
+    saveRecord({ t: Date.now(), mode: modeLabel(), robot: build.name || 'Robot', diff: diff, red: r.total, blue: b.total, res: res, side: side });
     $('g-result').classList.add('show');
   }
   var revT = [];
@@ -973,7 +1012,9 @@
     if (now - lastHud > 90) { hud(); lastHud = now; renderLog(); }
     raf = requestAnimationFrame(loop);
   }
-  function start(m) {
+  function start(m, cfg) {
+    if (cfg !== undefined) lastCfg = cfg; matchCfg = lastCfg; if (matchCfg && matchCfg.side) side = matchCfg.side;
+    if (window.bbMy && !bbMy.gate()) { toMenu(); return; }
     lastMode = m || lastMode; var wasP = playing; playing = true; $('app').classList.add('playing'); $('g-result').classList.remove('show', 'revealing', 'revdone', 'final'); revClear();
     opts.view3d = !!(T3 && $('g-3d').checked); $('app').classList.toggle('no3d', !opts.view3d);
     newMatch(lastMode); clear3dRobots(); if (T3) { resize3d(); T3.camPos.set(0, 170, 190); }
@@ -986,20 +1027,21 @@
     document.querySelectorAll('[data-pane]').forEach(function (p) { p.style.display = p.dataset.pane === v ? 'block' : 'none'; });
     if (v === 'records') renderRecords();
   }
-  function key(e, v) {
-    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key, tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
-    var live = playing && G && !G.over;
-    if (live && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(k) > -1) e.preventDefault();
-    if (v && !keys[k] && live) { if (k === 'c') cycleTarget(); if (k === '1' || k === '2' || k === '3' || k === 'f') { G.me.tgt = k === 'f' ? 1 : +k - 1; hud(); } if (k === 'v') { camMode = CAMS[(CAMS.indexOf(camMode) + 1) % 3]; hud(); } if (k === 'r') start(lastMode); }
-    keys[k] = v; keys.Shift = e.shiftKey;
-  }
-  addEventListener('keydown', function (e) { key(e, true); }); addEventListener('keyup', function (e) { key(e, false); });
-  document.querySelectorAll('.pad button').forEach(function (b) {
-    var k = b.dataset.k; b.addEventListener('pointerdown', function (e) { e.preventDefault(); if (k === 'c') { if (G && !G.over) cycleTarget(); } else keys[k] = true; });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { keys[k] = false; }); });
+  addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (playing && G && !G.over && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) > -1) e.preventDefault();
   });
-  document.querySelectorAll('[data-start]').forEach(function (b) { b.addEventListener('click', function () { start(b.dataset.start); }); });
+  bbInput.on(function (name) {
+    if (!(playing && G && !G.over)) return;
+    if (name === 'target') cycleTarget(); else if (name === 't1' || name === 't2' || name === 't3') { G.me.tgt = +name[1] - 1; hud(); }
+    else if (name === 'cam') { camMode = CAMS[(CAMS.indexOf(camMode) + 1) % 3]; hud(); } else if (name === 'reset') start(lastMode);
+  });
+  var PADMAP = { a: 'left', w: 'fwd', s: 'back', d: 'right', q: 'rotL', e: 'rotR', ' ': 'fire' };
+  document.querySelectorAll('.pad button').forEach(function (b) {
+    var k = b.dataset.k; b.addEventListener('pointerdown', function (e) { e.preventDefault(); if (k === 'c') { if (G && !G.over) cycleTarget(); } else bbInput.virtual(PADMAP[k], true); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { if (PADMAP[k]) bbInput.virtual(PADMAP[k], false); }); });
+  });
+  document.querySelectorAll('[data-start]').forEach(function (b) { b.addEventListener('click', function () { start(b.dataset.start, null); }); });
   document.querySelectorAll('[data-side]').forEach(function (b) { b.classList.toggle('on', b.dataset.side === side); b.addEventListener('click', function () { side = b.dataset.side; try { localStorage.setItem('bb-side', side); } catch (e) {} document.querySelectorAll('[data-side]').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
   document.querySelectorAll('[data-diff]').forEach(function (b) { b.addEventListener('click', function () { diff = b.dataset.diff; document.querySelectorAll('[data-diff]').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
   document.querySelectorAll('[data-cam]').forEach(function (b) { b.addEventListener('click', function () { camMode = b.dataset.cam; $('g-cam').value = camMode; hud(); }); });
@@ -1014,10 +1056,7 @@
 /* ================= WORKSHOP ================= */
   var DECALS = ['none', 'bee', 'star', 'bolt', 'hex', 'flower', 'hive', 'gear', 'heart', 'crown', 'arrow', 'skull', 'flame', 'wave'];
   var SCHEMA = [
-    ['Chassis', [['w', 'Width (in)', 'range', 12, 18, .5], ['l', 'Length (in)', 'range', 12, 18, .5], ['dt', 'Drivetrain', 'select', ['mecanum', 'tank', 'swerve']], ['gear', 'Gear ratio (speed)', 'range', .7, 1.4, .05], ['wheelSize', 'Wheel diameter (in)', 'range', 2.5, 4.5, .25], ['ballast', 'Ballast (lb)', 'range', 0, 12, .5], ['frame', 'Frame shape', 'select', ['box', 'rounded', 'chamfer', 'hex']], ['frameMat', 'Frame material', 'select', ['aluminum', 'carbon', 'steel', 'polycarbonate']], ['skirts', 'Side skirts', 'toggle'], ['spoiler', 'Rear spoiler', 'toggle'], ['antenna', 'Antenna with flag', 'toggle'], ['flagColor', 'Flag colour', 'color']]],
-    ['Intake', [['cap', 'Capacity', 'range', 1, 4, 1], ['iw', 'Intake width (in)', 'range', 6, 17, .5], ['ispd', 'Intake speed', 'range', 1, 3, 1], ['intakeType', 'Intake type', 'select', ['roller', 'brush', 'flap', 'wheels']], ['guards', 'Side guards', 'toggle'], ['roller', 'Intake colour', 'color']]],
-    ['Shooter', [['power', 'Flywheel power', 'range', 1, 10, 1], ['acc', 'Accuracy tuning', 'range', 1, 10, 1], ['rate', 'Fire rate', 'range', 1, 10, 1], ['lh', 'Launcher height (in)', 'range', 10, 28, 1], ['hood', 'Hood angle (deg)', 'range', 20, 70, 1], ['flySize', 'Flywheel radius (in)', 'range', 1.8, 3.6, .1], ['barrel', 'Barrel', 'select', ['short', 'std', 'long']], ['dual', 'Dual flywheels', 'toggle'], ['turret', 'Turret (aims without turning)', 'toggle'], ['back', 'Shooter on the back', 'toggle'], ['flyAuto', 'Flywheel matches accent', 'toggle'], ['flyCol', 'Flywheel colour', 'color']]],
-    ['Vision', [['lime', 'Limelight camera + aim assist', 'toggle'], ['cam', 'Show camera on robot', 'toggle'], ['camCol', 'Camera body colour', 'color'], ['ledRing', 'Camera LED ring', 'toggle'], ['sensor', 'Distance sensors (intake reach)', 'toggle'], ['odo', 'Odometry pods (accuracy)', 'toggle']]],
+    ['Frame', [['frame', 'Frame shape', 'select', ['box', 'rounded', 'chamfer', 'hex']], ['frameMat', 'Frame material', 'select', ['aluminum', 'carbon', 'steel', 'polycarbonate']], ['skirts', 'Side skirts', 'toggle'], ['spoiler', 'Rear spoiler', 'toggle'], ['antenna', 'Antenna with flag', 'toggle'], ['flagColor', 'Flag colour', 'color'], ['guards', 'Side guards', 'toggle'], ['roller', 'Intake colour', 'color'], ['barrel', 'Barrel', 'select', ['short', 'std', 'long']], ['flyAuto', 'Flywheel matches accent', 'toggle'], ['flyCol', 'Flywheel colour', 'color'], ['cam', 'Show camera on robot', 'toggle'], ['camCol', 'Camera body colour', 'color'], ['ledRing', 'Camera LED ring', 'toggle']]],
     ['Electronics', [['hubCol', 'Control hub colour', 'color'], ['batCol', 'Battery colour', 'color'], ['wires', 'Show wiring', 'toggle'], ['wireCol', 'Wire colour', 'color']]],
     ['Ball light', [['light', 'Ball-count light', 'toggle'], ['lightMode', 'Mode', 'select', ['count', 'full', 'chase']], ['lightStyle', 'Style', 'select', ['bar', 'ring', 'tower', 'dots']], ['lightPos', 'Position', 'select', ['top', 'rear', 'front']], ['lightOn', 'Lit colour', 'color'], ['lightOff', 'Unlit colour', 'color'], ['lightFull', 'All-balls colour', 'color'], ['lightFlash', 'When full', 'select', ['blink', 'steady', 'off']], ['lightBright', 'Brightness', 'range', 1, 10, 1]]],
     ['Paint', [['name', 'Robot name', 'text'], ['num', 'Team number', 'text'], ['tagText', 'Floating tag shows', 'select', ['number', 'name', 'both']], ['body', 'Body colour', 'color'], ['body2', 'Inner panel colour', 'color'], ['accent', 'Accent colour', 'color'], ['wheel', 'Wheel colour', 'color'], ['pattern', 'Body pattern', 'select', ['none', 'stripes', 'racing', 'checker', 'chevron', 'dots', 'carbon']], ['patColor', 'Pattern colour', 'color'], ['bumperCol', 'Bumper colour', 'select', ['alliance', 'custom']], ['bumperColor', 'Custom bumper colour', 'color'], ['bumperH', 'Bumper height', 'select', ['low', 'std', 'tall']], ['stripes', 'Bumper stripes', 'toggle']]],
@@ -1028,8 +1067,6 @@
   var shop = $('shop'), pv = $('pv'), pctx = pv ? pv.getContext('2d') : null, tab = 0, inputs = {};
   function buildShop() {
     if (!shop) return; shop.innerHTML = '';
-    var pre = document.createElement('div'); pre.className = 'wk-pre'; pre.innerHTML = '<span>Presets</span>' + Object.keys(PRESETS).map(function (n) { return '<button type="button" data-p="' + n + '">' + n + '</button>'; }).join('');
-    shop.appendChild(pre);
     var tabs = document.createElement('div'); tabs.className = 'wk-tabs'; shop.appendChild(tabs);
     var body = document.createElement('div'); body.className = 'wk-body'; shop.appendChild(body);
     SCHEMA.forEach(function (g, gi) {
@@ -1047,9 +1084,7 @@
         inp.addEventListener('input', function () { var v = f[2] === 'toggle' ? inp.checked : f[2] === 'range' ? parseFloat(inp.value) : inp.value; build[id] = v; if (id === 'w') build.iw = Math.min(build.iw, build.w - 1.5); syncShop(); saveBuild(); });
       });
     });
-    var act = document.createElement('div'); act.className = 'wk-act'; act.innerHTML = '<button type="button" id="wk-rand">Randomize looks</button><button type="button" id="wk-reset">Reset to default</button>'; shop.appendChild(act);
-    pre.addEventListener('click', function (e) { var n = e.target.dataset && e.target.dataset.p; if (!n) return; var nm = build.name, nn = build.num; build = mkBuild(n); build.name = nm; build.num = nn; syncShop(); saveBuild(); });
-    $('wk-reset').addEventListener('click', function () { var nm = build.name, nn = build.num; build = mkBuild('Fear Of Bot'); build.name = nm; build.num = nn; syncShop(); saveBuild(); });
+    var act = document.createElement('div'); act.className = 'wk-act'; act.innerHTML = '<button type="button" id="wk-rand">Randomize looks</button>'; shop.appendChild(act);
     $('wk-rand').addEventListener('click', function () { function hex() { var h = '#'; for (var i = 0; i < 3; i++) h += ('0' + Math.floor(rnd(40, 255)).toString(16)).slice(-2); return h; } function pk(a) { return a[Math.floor(rnd(0, a.length))]; }
       build.body = hex(); build.body2 = hex(); build.accent = hex(); build.roller = build.accent; build.patColor = hex(); build.pattern = pk(['none', 'stripes', 'racing', 'checker', 'chevron', 'dots', 'carbon']); build.frame = pk(['box', 'rounded', 'chamfer', 'hex']); build.decal = pk(DECALS); build.decalAuto = true; build.decalPos = pk(['rear', 'centre', 'front']);
       build.glow = pk(['none', 'gold', 'cyan', 'magenta', 'alliance', 'rainbow', 'custom']); build.glowColor = hex(); build.trail = pk(['none', 'sparks', 'pollen', 'glow', 'flames', 'bubbles', 'stars', 'confetti', 'smoke']); build.celebrate = pk(['none', 'sparks', 'confetti', 'flowers', 'bees']);
@@ -1057,14 +1092,10 @@
     syncShop();
   }
   function syncShop() {
-    var s = stats(build);
-    if (s.over) { var fix = s.raw - 42; build.ballast = Math.max(0, build.ballast - fix); s = stats(build); }
-    Object.keys(inputs).forEach(function (id) { var i = inputs[id], v = build[id]; if (i.type === 'toggle') i.el.checked = !!v; else i.el.value = v; if (i.type === 'range') i.out.textContent = id === 'gear' ? v.toFixed(2) + '×' : String(v); });
-    if (inputs.iw) { inputs.iw.el.max = build.w - 1.5; }
-    var bars = [['Top speed', s.speed / 75, Math.round(s.speed) + ' in/s'], ['Acceleration', s.accel / 12, s.accel.toFixed(1)], ['Turning', s.turn / 4.5, (s.turn * 57.3).toFixed(0) + '°/s'], ['Pushing power', s.mass / 42, s.mass.toFixed(1) + ' lb'], ['Shot range', s.range / 140, Math.round(s.range / 12 * 10) / 10 + ' ft'], ['Accuracy', 1 - clamp((s.sig - .25) / 2.2, 0, 1), Math.round(100 * (1 - clamp((s.sig - .25) / 2.2, 0, 1))) + '%'], ['Fire rate', 1 / (s.cd * 4.2), (1 / s.cd).toFixed(1) + '/s'], ['Capacity', build.cap / 4, build.cap + ' of 4']];
-    $('wk-stats').innerHTML = bars.map(function (b) { return '<div class="st"><span>' + b[0] + '</span><div><i style="width:' + clamp(b[1] * 100, 4, 100) + '%"></i></div><em>' + b[2] + '</em></div>'; }).join('') + '<p class="wk-w ' + (s.raw > 40 ? 'warn' : '') + '">Weight ' + s.raw.toFixed(1) + ' / 42 lb limit</p>';
+    Object.keys(inputs).forEach(function (id) { var i = inputs[id], v = build[id]; if (i.type === 'toggle') i.el.checked = !!v; else i.el.value = v; if (i.type === 'range') i.out.textContent = String(v); });
     $('wk-name').textContent = build.name || 'Unnamed robot';
     var tn = $('wk-in-name'), tu = $('wk-in-num'); if (tn && document.activeElement !== tn) tn.value = build.name || ''; if (tu && document.activeElement !== tu) tu.value = build.num || '';
+    if (window.bbMy) bbMy.refresh();
   }
   (function () {
     var tn = $('wk-in-name'), tu = $('wk-in-num'); if (!tn || !tu) return;
@@ -1082,5 +1113,6 @@
   if (shop && pv) { buildShop(); requestAnimationFrame(previewLoop); }
   showView('play'); renderRecords(); newMatch('full'); G.log = []; draw();
   $('g-result').addEventListener('click', function (e) { if (e.target.closest('button')) return; skipReveal(); });
+  window.bbCore = { get build() { return build; }, stats: stats, save: saveBuild, mkBuild: mkBuild, DEF: DEF, paint: function () {}, start: start, toMenu: toMenu, showView: showView, syncLook: syncShop, get G() { return G; }, AIP: AIP, AI_PRE: AI_PRE, PRESETS: PRESETS };
   window.bb = { AIP: AIP, tick: function (s) { for (var i = 0; i < s * 30; i++) update(1 / 30); }, get G() { return G; }, tally: tally, start: start, build: function () { return build; }, stats: stats, get T3() { return T3; } };
 })();

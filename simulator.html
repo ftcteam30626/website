@@ -38,7 +38,7 @@
       <a href="outreach.html" class="nav-link">Outreach</a>
       <a href="gallery.html" class="nav-link">Gallery</a>
       <a href="sponsors.html" class="nav-link">Sponsors</a>
-      <a href="game.html" class="nav-link active">Games</a>
+      <a href="simulator.html" class="nav-link active">Simulator</a>
       <a href="socials.html" class="nav-link">Socials</a>
     </div>
     <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -48,14 +48,14 @@
 
 <section class="sec dsim-sec" style="padding:1.6rem 0 2rem">
   <div class="wrap">
-    <a class="backlink" href="game.html">← All games</a>
-    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Drive your own robot on the official field, with referees, AI opponents and a robot workshop.</p></div>
+    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Build an FTC-legal robot 2K-style, then drive it on the official field. Play practice matches.</p></div>
     <div class="dsim" id="app">
       
       <div class="d-body">
         <nav class="d-nav" aria-label="Simulator menu">
           <button type="button" data-view="play" class="on">Play</button>
           <button type="button" data-view="config">Build robot</button>
+          <button type="button" data-view="controls">Controls</button>
           <button type="button" data-view="records">Records</button>
           <button type="button" data-view="help">Guide</button>
         </nav>
@@ -73,20 +73,23 @@
             <div class="d-set">
               <div><span>Your alliance</span><div class="seg"><button type="button" data-side="red" class="on">Red</button><button type="button" data-side="blue">Blue</button></div></div>
               <div><span>AI difficulty</span><div class="seg"><button type="button" data-diff="easy">Easy</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hard">Hard</button></div></div>
+              <div><span>Controls</span><div class="seg" id="g-dev"><button type="button" data-dev="auto">Auto</button><button type="button" data-dev="keys">Keyboard</button><button type="button" data-dev="pad">Gamepad</button></div><small id="g-devst" class="g-devst"></small></div>
               <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option></select></div>
               <label><input type="checkbox" id="g-assist" checked> Aim assist (Limelight or turret)</label>
               <label><input type="checkbox" id="g-3d" checked> 3D graphics</label>
+              <label><input type="checkbox" id="g-snd" checked> Match sounds</label>
             </div>
-            <p class="d-note">Design your robot under <b>Build robot</b> before you play.</p>
+            <p class="d-note">Build your robot first. It has to pass inspection before it can play.</p>
           </div>
           <div data-pane="config" style="display:none">
-            <h1 class="d-h">Configure</h1>
-            <p class="d-sub">Design your own robot. Every choice changes how it drives and scores, and your build is saved in this browser.</p>
+            <h1 class="d-h">Build your robot</h1>
+            <p class="d-sub">Pick an archetype, spend attribute points and choose hardware, like building a MyPLAYER in a basketball game. The inspector checks every choice against the 2026–27 robot rules.</p>
             <div class="wk">
-              <div class="wk-l"><h3 id="wk-name">Fear Of Bot</h3><div class="wk-id"><label>Robot name<input type="text" id="wk-in-name" maxlength="18" placeholder="Name your robot"></label><label>Number<input type="text" id="wk-in-num" maxlength="5" placeholder="30626"></label></div><canvas id="pv" width="320" height="320" aria-label="Robot preview"></canvas><div id="wk-stats"></div></div>
-              <div id="shop" class="wk-r"></div>
+              <div class="wk-l"><div id="mb-ovr"></div><h3 id="wk-name">Fear Of Bot</h3><div class="wk-id"><label>Robot name<input type="text" id="wk-in-name" maxlength="18" placeholder="Name your robot"></label><label>Number<input type="text" id="wk-in-num" maxlength="5" placeholder="30626"></label></div><canvas id="pv" width="300" height="300" aria-label="Robot preview"></canvas><div id="wk-stats" class="wk-stats"></div><div id="mb-insp"></div></div>
+              <div class="wk-r"><div id="mybot"></div><div id="shop" style="display:none"></div></div>
             </div>
           </div>
+          <div data-pane="controls" style="display:none"><div id="ctl"></div></div>
           <div data-pane="records" style="display:none">
             <h1 class="d-h">Records</h1>
             <p class="d-sub">Your matches are stored in this browser only.</p>
@@ -97,7 +100,7 @@
           <div data-pane="help" style="display:none">
             <h1 class="d-h">Guide</h1>
             <div class="d-guide">
-              <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Hold Space to shoot. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing.</p></div>
+              <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Hold Space to shoot. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing. All keys can be changed in the Controls tab. With a gamepad connected, the left stick drives and strafes, the right stick turns, the right trigger shoots, A cycles the target and Y changes the camera. The flywheel needs a moment to spin up before each shot and the battery sags as the match goes on, so keep an eye on the readouts on the right.</p></div>
               <div><h3>Scoring</h3><p>LEAVE 3, PARK 5 in autonomous and 5 at the end. Tipping the HIVE is worth 20, and each element left in the upward CELL is worth 2. In the last minute, NECTAR can be shot into FLOWERS: the alliance with the most NECTAR owns a flower and earns 2 per element, and the alliance with the least earns 5. Each element in your GARDEN is worth 1.</p></div>
               <div><h3>Match</h3><p>Thirty seconds of autonomous, an eight-second transition and two minutes of TELEOP. The highest total score after penalties wins.</p><p class="muted">The field follows Section 9 of the 2026–27 Competition Manual.</p></div>
               <div><h3>Refereeing</h3><p>Fouls follow the Competition Manual. A MINOR foul credits the opponents 5 points and a MAJOR foul credits them 20. G421: pinning a robot, directly or against a field element, for more than 3 seconds is a MAJOR foul, plus another for every further 3 seconds. G402: during AUTO, columns A to C are the red side and D to F the blue side, and controlling elements or contacting an opposing robot on their side is a MAJOR foul. G410: NECTAR may not go into a FLOWER before the last minute. G408: controlling opponent NECTAR draws a verbal warning. Fouls and warnings show in the log and results.</p></div>
@@ -123,16 +126,20 @@
             <div class="bc-side blue"><div class="bc-score"><small>Blue</small><b id="sb">0</b></div><div class="bc-teams" id="bc-bteams"></div><div class="bc-aux" id="bc-baux"></div><div class="bc-tip" id="bc-btip"></div><div class="bc-rob" id="bc-brob"></div></div>
           </div>
         </div>
+        <div class="g-tele" id="g-tele"></div><div class="g-count" id="g-count"></div><div class="g-pre" id="g-pre"></div>
         <div class="g-ref" id="g-ref"></div><div class="g-pin" id="g-pin"></div>
         <div class="g-bot"><span class="g-chip" id="g-chip">SOLO PRACTICE</span><span class="g-tgt" id="g-tgt">HIVE</span></div>
         <div class="pad" aria-hidden="true"><button data-k="a">Left</button><button data-k="w">Fwd</button><button data-k="s">Back</button><button data-k="d">Right</button><button data-k="q">↺</button><button data-k="e">↻</button><button data-k="c">Target</button><button data-k=" " class="fire">Shoot</button></div>
-        <div class="g-result" id="g-result"><div><h2 id="g-rtitle">Match Complete</h2><div id="g-rbody"></div><div class="g-rbtn"><button type="button" class="d-btn main" id="g-again">Play again</button><button type="button" class="d-btn" id="g-cfg">Configure robot</button><button type="button" class="d-btn" id="g-tomenu">Menu</button></div></div></div>
+        <div class="g-result" id="g-result"><div><h2 id="g-rtitle">Match Complete</h2><div id="g-rbody"></div><div class="g-xp" id="g-xp"></div><div class="g-rbtn"><button type="button" class="d-btn main" id="g-again">Play again</button><button type="button" class="d-btn" id="g-cfg">Configure robot</button><button type="button" class="d-btn" id="g-tomenu">Menu</button></div></div></div>
       </div>
     </div>
   </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="controls.js"></script>
 <script src="game.js"></script>
+<script src="mybot.js"></script>
+
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -150,7 +157,7 @@
       <a href="outreach.html">Outreach</a>
       <a href="gallery.html">Gallery</a>
       <a href="sponsors.html">Sponsors</a>
-      <a href="game.html">Games</a>
+      <a href="simulator.html">Simulator</a>
       <a href="socials.html">Socials</a>
     </div>
     <div><h4>Contact</h4>
