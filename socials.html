@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,76 +16,77 @@
 <link rel="icon" type="image/png" href="FOB_Logo_White_Background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="pt.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('fob-theme')==='light')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="main.css">
 
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
-<div class="progress"></div>
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <img src="logo.png" alt="Fear Of Bot logo">
-      <div><div class="nav-team-name">FEAR OF BOT</div><div class="nav-team-num">team #30626</div></div>
-    </a>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="ftc.html" class="nav-link">What is FTC</a>
-      <a href="events.html" class="nav-link">Season</a>
-      <a href="robot.html" class="nav-link">Robot</a>
-      <a href="team.html" class="nav-link">Team</a>
-      <a href="outreach.html" class="nav-link">Outreach</a>
-      <a href="gallery.html" class="nav-link">Gallery</a>
-      <a href="sponsors.html" class="nav-link">Sponsors</a>
-      <a href="simulator.html" class="nav-link">Simulator</a>
-      <a href="socials.html" class="nav-link active">Socials</a>
-    </div>
-    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<main>
-
-<section class="phead"><div class="wrap"><div class="phead-mark" aria-hidden="true"><i class="pm-a"></i><i class="pm-b"></i><i class="pm-c"></i><img src="FOB_Logo_Transparent_Background.png" alt=""><span class="pm-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(-25 9 6.5)"/><ellipse cx="15" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(25 15 6.5)"/><ellipse cx="12" cy="14" rx="6" ry="5.2" fill="#f3b94a"/><path d="M8.2 11.6h7.6M7.3 14.2h9.4M8 16.6h8" stroke="#4a0000" stroke-width="1.7" fill="none"/><circle cx="12" cy="8.8" r="2" fill="#4a0000"/></svg>BioBuzz 2026–27</span></div><h1>Connect With Us</h1><p class="lead" style="margin-top:.8rem">Follow the team for build photos, match videos and updates from our classes and events, or contact us by email.</p></div></section>
-<section class="sec" style="padding-top:1.5rem">
-  <div class="wrap">
-    <div class="grid-3">
-      <a class="soc" href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener"><div class="ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div><h3>Instagram</h3><div class="handle">@ftcteamfearofbot</div><p>Photos from build days, events and workshops.</p><div class="go">Follow on Instagram</div></a>
-      <a class="soc" href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener"><div class="ic yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></div><h3>YouTube</h3><div class="handle">@TeamFearOfBot-30626</div><p>Robot videos and match footage.</p><div class="go">Visit our channel</div></a>
-      <a class="soc" href="mailto:ftcteam30626@gmail.com"><div class="ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>Email</h3><div class="handle">ftcteam30626@gmail.com</div><p>For sponsors, schools, libraries and anyone with questions about the team.</p><div class="go">Send an email</div></a>
-    </div>
-  </div>
-</section>
-
-</main>
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand"><img src="FOB_Logo_Transparent_Background.png" alt=""><div class="footer-name">FEAR OF BOT</div></div>
-      <div class="footer-note">Built different. Wired to win.</div>
-      <p style="margin-top:.6rem;font-size:.9rem;color:#9a8f80">FTC Team 30626 · Frederick, Maryland</p>
-    </div>
-    <div><h4>Look around</h4>
-      <a href="index.html">Home</a>
-      <a href="ftc.html">What is FTC</a>
-      <a href="events.html">Season</a>
-      <a href="robot.html">Robot</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
       <a href="team.html">Team</a>
+      <a href="robot.html">Robot</a>
+      <a href="events.html">Season</a>
       <a href="outreach.html">Outreach</a>
       <a href="gallery.html">Gallery</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="simulator.html">Simulator</a>
-      <a href="socials.html">Socials</a>
-    </div>
-    <div><h4>Contact</h4>
-      <a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a>
-      <a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a>
-    </div>
+      <a href="ftc.html">What is FTC?</a>
+      <a href="socials.html" aria-current="page">Contact</a>
+    </nav>
   </div>
-  <div class="footer-copy">© 2026 Fear Of Bot · FIRST Tech Challenge team 30626 · BioBuzz season</div>
+</header>
+<main id="main">
+<section class="head"><div class="wrap"><h1>Contact us</h1><p class="lead">Email us with questions, or follow the team for build photos, match videos and updates from our classes and events.</p></div></section>
+
+<section class="sec">
+  <div class="wrap">
+    <ul class="list">
+      <li class="contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><h2 style="font-size:1.25rem">Email</h2><p>For sponsors, schools, libraries and anyone with questions about the team.</p></div><a class="go" href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a></li>
+      <li class="contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><h2 style="font-size:1.25rem">Instagram</h2><p>Photos from build days, events and workshops.</p></div><a class="go" href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">@ftcteamfearofbot</a></li>
+      <li class="contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg><div><h2 style="font-size:1.25rem">YouTube</h2><p>Robot videos and match footage.</p></div><a class="go" href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">@TeamFearOfBot-30626</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+      <p>A student-led FIRST Tech Challenge team from Frederick, Maryland.</p>
+      <p>Built different. Wired to win.</p>
+    </div>
+    <div><h2>The team</h2><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="events.html">Season</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div><h2>Community</h2><ul>
+      <li><a href="outreach.html">Outreach</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="ftc.html">What is FTC?</a></li>
+      <li><a href="simulator.html">Simulator</a></li>
+    </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a></li>
+    </ul></div>
+  </div>
+  <p class="foot-end">© 2026 Fear Of Bot</p>
 </footer>
 <script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

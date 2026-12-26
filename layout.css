@@ -1,0 +1,62 @@
+/* Layout tidy-up: matching photo shapes, even grids and calmer alignment. */
+
+/* photo pairs and grids: one shape, so rows line up */
+.pics figure,.wall figure{margin:0;min-width:0}
+.pics img,.wall img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pics figcaption,.wall figcaption{line-height:1.4}
+.wall{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 1.25rem;align-items:start}
+.wall figure{padding:0}
+.wall:has(>figure:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+/* gallery: the two team photos lead, everything else is even */
+.wall.mosaic{grid-auto-flow:dense}
+.mosaic figure:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;align-self:stretch}
+.mosaic figure:first-child img{aspect-ratio:auto;flex:1 1 0;min-height:0;object-position:50% 28%}
+.mosaic figure:nth-child(2){grid-column:span 2}
+.mosaic figure:nth-child(2) img{aspect-ratio:8/3;object-position:50% 8%}
+
+/* home: the hexagon cluster stays out of the team photo's way */
+.hero-pic .comb{width:150px;left:-75px;bottom:-28px}
+/* sponsors: equal boxes */
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.names li{text-align:center}
+
+/* robot: intro photo and subsystem pictures share a calmer size */
+.portrait{max-width:370px;width:100%;justify-self:center}
+.part img{aspect-ratio:4/3;height:auto;object-fit:contain}
+
+/* season: side-by-side tables start on the same line and keep the same row height */
+.cols.gap{align-items:start}
+
+/* team */
+.team .phead + .sec > .wrap.two{align-items:start;padding-top:0}
+.wall + p,.wall + .btns{margin-top:1.75rem}
+.team .hero-photo{justify-self:center;width:100%;max-width:400px;margin:0}
+.team .pk-art img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 20%}
+.team .collage{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.team .collage .polaroid{margin:0}
+.team .collage img{aspect-ratio:4/5;object-fit:cover}
+.team .sec.tint .sec-h h2{background-image:none}
+.team #pk-rest .grid-2>*>:first-child{min-height:7rem}
+.team #pk-rest .person{min-height:82px;align-items:center}
+
+/* simulator: match setup in tidy columns */
+.dsim [data-pane="play"] .d-set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem 1.5rem;align-items:start}
+.dsim [data-pane="play"] .d-set>div{grid-column:span 2;min-width:0}
+.dsim [data-pane="play"] .d-set>label{grid-column:span 2}
+.dsim [data-pane="play"] .d-set select{width:100%;min-height:42px}
+
+@media (max-width:900px){
+  .wall,.wall:has(>figure:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dsim [data-pane="play"] .d-set>div,.dsim [data-pane="play"] .d-set>label{grid-column:span 3}
+  .team #pk-rest .grid-2>*>:first-child{min-height:0}
+}
+@media (max-width:560px){
+  .dsim [data-pane="play"] .d-set>div,.dsim [data-pane="play"] .d-set>label{grid-column:1/-1}
+  .names{grid-template-columns:1fr 1fr}
+}
+@media (max-width:460px){
+  .wall,.wall:has(>figure:nth-child(3):last-child),.team .collage{grid-template-columns:minmax(0,1fr)}
+  .mosaic figure:first-child,.mosaic figure:nth-child(2){grid-column:auto;grid-row:auto}
+  .mosaic figure:first-child img{flex:none;aspect-ratio:4/5}
+  .mosaic figure:nth-child(2) img{aspect-ratio:4/3}
+}

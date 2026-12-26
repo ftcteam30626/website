@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,91 +16,96 @@
 <link rel="icon" type="image/png" href="FOB_Logo_White_Background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="pt.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('fob-theme')==='light')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="main.css">
 
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
-<div class="progress"></div>
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <img src="logo.png" alt="Fear Of Bot logo">
-      <div><div class="nav-team-name">FEAR OF BOT</div><div class="nav-team-num">team #30626</div></div>
-    </a>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="ftc.html" class="nav-link">What is FTC</a>
-      <a href="events.html" class="nav-link">Season</a>
-      <a href="robot.html" class="nav-link">Robot</a>
-      <a href="team.html" class="nav-link">Team</a>
-      <a href="outreach.html" class="nav-link">Outreach</a>
-      <a href="gallery.html" class="nav-link">Gallery</a>
-      <a href="sponsors.html" class="nav-link active">Sponsors</a>
-      <a href="simulator.html" class="nav-link">Simulator</a>
-      <a href="socials.html" class="nav-link">Socials</a>
-    </div>
-    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="team.html">Team</a>
+      <a href="robot.html">Robot</a>
+      <a href="events.html">Season</a>
+      <a href="outreach.html">Outreach</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="sponsors.html" aria-current="page">Sponsors</a>
+      <a href="simulator.html">Simulator</a>
+      <a href="ftc.html">What is FTC?</a>
+      <a href="socials.html">Contact</a>
+    </nav>
   </div>
-</nav>
-<main>
+</header>
+<main id="main">
+<section class="head c-sky"><div class="wrap"><h1>Our sponsors</h1><p class="lead">We are grateful to the sponsors and donors who help us build, travel and teach.</p></div></section>
 
-<section class="phead"><div class="wrap"><div class="phead-mark" aria-hidden="true"><i class="pm-a"></i><i class="pm-b"></i><i class="pm-c"></i><img src="FOB_Logo_Transparent_Background.png" alt=""><span class="pm-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(-25 9 6.5)"/><ellipse cx="15" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(25 15 6.5)"/><ellipse cx="12" cy="14" rx="6" ry="5.2" fill="#f3b94a"/><path d="M8.2 11.6h7.6M7.3 14.2h9.4M8 16.6h8" stroke="#4a0000" stroke-width="1.7" fill="none"/><circle cx="12" cy="8.8" r="2" fill="#4a0000"/></svg>BioBuzz 2026–27</span></div><h1>Our Sponsors</h1><p class="lead" style="margin-top:.8rem">We are grateful to the sponsors and donors who help us build, travel and teach.</p></div></section>
-<section class="sec" style="padding-top:1.5rem">
-  <div class="wrap">
-    <div class="thanks">
-      <div class="gold">BAE Systems<small>Gold Sponsor</small></div>
-      <div>Elegoo<small>Donor</small></div>
-      <div>Dairy Queen<small>Donor</small></div>
-      <div>State Farm<small>Donor</small></div>
-    </div>
-  </div>
-</section>
-<section class="sec tint">
-  <div class="wrap">
-    <header class="sec-h"><h2>Become a Sponsor</h2><p>Your support helps fund equipment, competition registration and outreach, and places your name in front of our community.</p></header>
-    <div style="overflow-x:auto"><table class="t" style="min-width:560px">
-      <thead><tr><th>Benefit</th><th class="tp">Platinum<br>$1,500+</th><th class="tg">Gold<br>$750+</th><th class="ts">Silver<br>$500+</th><th class="tb">Bronze<br>$100+</th></tr></thead>
-      <tbody><tr><td>Prime robot placement</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr><tr><td>Targeted outreach promotion</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr><tr><td>Custom robot decal</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr><tr><td>Premium shirt logo placement</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td></tr><tr><td>Logo on team competition shirts</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td></tr><tr><td>Logo on pit trifold</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>Name on pit trifold</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td>Team feature on our website</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></tbody></table></div>
-  </div>
-</section>
 <section class="sec">
   <div class="wrap">
-    <header class="sec-h"><h2>Support Our Team</h2><p>Individual donations are welcome. Contributions are made securely through our Hack Club Bank page and go toward parts, competition registration and outreach.</p></header>
-    <div class="btn-row"><a href="https://hcb.hackclub.com/donations/start/fear-of-bot" target="_blank" rel="noopener" class="btn">Donate to Fear Of Bot</a><a href="mailto:ftcteam30626@gmail.com" class="btn ghost">Inquire About Sponsorship</a></div>
-    <p class="muted" style="margin-top:1.2rem;font-size:.9rem">Fear Of Bot is fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.</p>
+    <ul class="names"><li>BAE Systems<span>Gold sponsor</span></li><li>Elegoo<span>Donor</span></li><li>Dairy Queen<span>Donor</span></li><li>State Farm<span>Donor</span></li></ul>
+  </div>
+</section>
+
+<section class="sec band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Become a sponsor</h2><p>Your support helps fund equipment, competition registration and outreach, and places your name in front of our community.</p></div><div class="scroll" tabindex="0" role="region" aria-label="Sponsorship levels"><table class="levels">
+      <thead><tr><th scope="col">Benefit</th><th scope="col">Platinum<span>$1,500+</span></th><th scope="col">Gold<span>$750+</span></th><th scope="col">Silver<span>$500+</span></th><th scope="col">Bronze<span>$100+</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Prime robot placement</th><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><th scope="row">Targeted outreach promotion</th><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><th scope="row">Custom robot decal</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><th scope="row">Premium shirt logo placement</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><th scope="row">Logo on team competition shirts</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td></tr>
+        <tr><th scope="row">Logo on pit trifold</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Name on pit trifold</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Team feature on our website</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      </tbody></table></div><div class="btns"><a class="btn" href="mailto:ftcteam30626@gmail.com">Ask about sponsorship</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h"><h2>Make a donation</h2></div><p>Individual donations are welcome. Contributions are made securely through our Hack Club Bank page and go toward parts, competition registration and outreach.</p><div class="btns"><a class="btn" href="https://hcb.hackclub.com/donations/start/fear-of-bot" target="_blank" rel="noopener">Donate to Fear Of Bot</a></div><p class="soft small" style="margin-top:1.25rem">Fear Of Bot is fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.</p>
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="footer-inner">
+<footer class="foot">
+  <div class="foot-in">
     <div>
-      <div class="footer-brand"><img src="FOB_Logo_Transparent_Background.png" alt=""><div class="footer-name">FEAR OF BOT</div></div>
-      <div class="footer-note">Built different. Wired to win.</div>
-      <p style="margin-top:.6rem;font-size:.9rem;color:#9a8f80">FTC Team 30626 · Frederick, Maryland</p>
+      <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+      <p>A student-led FIRST Tech Challenge team from Frederick, Maryland.</p>
+      <p>Built different. Wired to win.</p>
     </div>
-    <div><h4>Look around</h4>
-      <a href="index.html">Home</a>
-      <a href="ftc.html">What is FTC</a>
-      <a href="events.html">Season</a>
-      <a href="robot.html">Robot</a>
-      <a href="team.html">Team</a>
-      <a href="outreach.html">Outreach</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="simulator.html">Simulator</a>
-      <a href="socials.html">Socials</a>
-    </div>
-    <div><h4>Contact</h4>
-      <a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a>
-      <a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a>
-    </div>
+    <div><h2>The team</h2><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="events.html">Season</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div><h2>Community</h2><ul>
+      <li><a href="outreach.html">Outreach</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="ftc.html">What is FTC?</a></li>
+      <li><a href="simulator.html">Simulator</a></li>
+    </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a></li>
+    </ul></div>
   </div>
-  <div class="footer-copy">© 2026 Fear Of Bot · FIRST Tech Challenge team 30626 · BioBuzz season</div>
+  <p class="foot-end">© 2026 Fear Of Bot</p>
 </footer>
 <script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

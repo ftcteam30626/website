@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,139 +16,154 @@
 <link rel="icon" type="image/png" href="FOB_Logo_White_Background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="pt.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('fob-theme')==='light')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="main.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Fear Of Bot","alternateName":"FTC Team 30626","url":"https://fearofbot.com/","logo":"https://fearofbot.com/logo.png","email":"ftcteam30626@gmail.com","description":"Student-led FIRST Tech Challenge robotics team from Frederick, Maryland.","address":{"@type":"PostalAddress","addressLocality":"Frederick","addressRegion":"MD","addressCountry":"US"},"sameAs":["https://www.instagram.com/ftcteamfearofbot/","https://www.youtube.com/@TeamFearOfBot-30626","https://ftcscout.org/teams/30626"]}</script>
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
-<div class="progress"></div>
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <img src="logo.png" alt="Fear Of Bot logo">
-      <div><div class="nav-team-name">FEAR OF BOT</div><div class="nav-team-num">team #30626</div></div>
-    </a>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="ftc.html" class="nav-link">What is FTC</a>
-      <a href="events.html" class="nav-link">Season</a>
-      <a href="robot.html" class="nav-link">Robot</a>
-      <a href="team.html" class="nav-link">Team</a>
-      <a href="outreach.html" class="nav-link">Outreach</a>
-      <a href="gallery.html" class="nav-link">Gallery</a>
-      <a href="sponsors.html" class="nav-link">Sponsors</a>
-      <a href="simulator.html" class="nav-link">Simulator</a>
-      <a href="socials.html" class="nav-link">Socials</a>
-    </div>
-    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="team.html">Team</a>
+      <a href="robot.html">Robot</a>
+      <a href="events.html">Season</a>
+      <a href="outreach.html">Outreach</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="simulator.html">Simulator</a>
+      <a href="ftc.html">What is FTC?</a>
+      <a href="socials.html">Contact</a>
+    </nav>
   </div>
-</nav>
-<main>
-
+</header>
+<main id="main">
 <div class="ticker" aria-label="Team news"><div class="ticker-track"><ul><li>Control Award winners at Manassas Qualifier II</li><li>5–0 in qualification matches</li><li>Ranked 3rd of 36 teams</li><li>Captain of Alliance 3</li><li>More than 85 students taught in our classes</li><li>Next event: Union Bridge Qualifier II on January 10, 2027</li><li>Follow Fear Of Bot on Instagram and YouTube</li><li>Try our new BioBuzz Simulator</li></ul><ul><li>Control Award winners at Manassas Qualifier II</li><li>5–0 in qualification matches</li><li>Ranked 3rd of 36 teams</li><li>Captain of Alliance 3</li><li>More than 85 students taught in our classes</li><li>Next event: Union Bridge Qualifier II on January 10, 2027</li><li>Follow Fear Of Bot on Instagram and YouTube</li><li>Try our new BioBuzz Simulator</li></ul></div></div>
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
+  <div class="hero-in">
+    <div class="hero-text">
       <h1>Fear Of Bot</h1>
-      <p class="hero-sub">FIRST Tech Challenge Team 30626 · Frederick, Maryland</p>
-      <p class="lead">Fear Of Bot is a student-led robotics team of seven students in grades 8 through 11. We design, build and program competition robots, and we teach STEM classes in our community.</p>
-      <div class="btn-row"><a href="events.html" class="btn">Our Season</a><a href="team.html" class="btn ghost">Meet the Team</a></div>
+      <p class="at">FTC Team 30626 from Frederick, Maryland</p>
+      <p class="lead">We are seven students in grades 8 through 11. We design, build and program competition robots, and we teach STEM classes in our community.</p>
+      <div class="btns"><a class="btn" href="team.html">Meet the team</a><a class="btn line" href="sponsors.html">Become a sponsor</a></div>
     </div>
-    <div class="hero-photo"><svg class="comb" viewBox="-175 -175 350 350" aria-hidden="true"><polygon class="c-m" style="--i:0" transform="translate(0.0 0.0)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-g" style="--i:1" transform="translate(70.3 40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-h" style="--i:2" transform="translate(0.0 81.2)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-g" style="--i:3" transform="translate(-70.3 40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-h" style="--i:4" transform="translate(-70.3 -40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-g" style="--i:5" transform="translate(-0.0 -81.2)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-h" style="--i:6" transform="translate(70.3 -40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-t" style="--i:7" transform="translate(140.7 81.2)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/></svg><figure class="frame"><img src="img/team-photo.jpg" alt="The Fear Of Bot team standing with the BioBuzz robot" loading="lazy"><figcaption>Team Fear Of Bot with the 2026–27 robot</figcaption></figure></div>
+    <div class="hero-pic"><svg class="comb" viewBox="-175 -175 350 350" aria-hidden="true"><g><polygon class="c-m" style="--i:0" transform="translate(0.0 0.0)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-g" style="--i:1" transform="translate(70.3 40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-h" style="--i:2" transform="translate(0.0 81.2)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-g" style="--i:3" transform="translate(-70.3 40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-h" style="--i:4" transform="translate(-70.3 -40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-g" style="--i:5" transform="translate(-0.0 -81.2)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-h" style="--i:6" transform="translate(70.3 -40.6)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/><polygon class="c-t" style="--i:7" transform="translate(140.7 81.2)" points="0.0,-44.0 -38.1,-22.0 -38.1,22.0 -0.0,44.0 38.1,22.0 38.1,-22.0"/></g></svg><img src="img/team-photo.jpg" width="794" height="1109" alt="The Fear Of Bot team with the 2026–27 BioBuzz robot"></div>
   </div>
 </section>
 
-<section class="sec tint" style="padding:2.2rem 0">
-  <div class="wrap"><div class="keyrow"><div><b>5–0</b><span>Qualification record at Manassas</span></div><div><b>3rd of 36</b><span>Qualification ranking</span></div><div><b>Control Award</b><span>Manassas Qualifier II</span></div><div><b>85+</b><span>Students taught in our classes</span></div></div></div>
+<section class="run" aria-label="Qualification results at Manassas Qualifier II">
+  <div class="wrap">
+    <div><h2>Undefeated in qualifying</h2><p class="soft small">Manassas Qualifier II</p></div>
+    <div class="game"><b>52–37</b><span>Match 9</span></div>
+    <div class="game"><b>121–14</b><span>Match 17</span></div>
+    <div class="game"><b>88–45</b><span>Match 23</span></div>
+    <div class="game"><b>61–46</b><span>Match 31</span></div>
+    <div class="game"><b>42–27</b><span>Match 37</span></div>
+  </div>
 </section>
 
 <section class="sec">
-  <div class="wrap two">
-    <div>
-      <header class="sec-h"><h2>Control Award Winners at Manassas</h2><p>Manassas Qualifier II · December 13, 2026</p></header>
-      <p>At our first BioBuzz qualifier, the team won all five qualification matches and finished third among 36 teams. We then served as captain of Alliance 3 in the playoffs and received the Control Award.</p>
-      <div class="btn-row" style="margin-top:1.4rem"><a href="events.html" class="btn">View Full Results</a></div>
-    </div>
-    <div class="scorecard">
-      <div class="big">5–0</div>
-      <div class="chips"><span class="chip red">Control Award</span><span class="chip">Alliance 3 captain</span></div>
-      <div class="facts">
-        <div><b>121</b><span>High qualification score</span></div>
-        <div><b>68.8</b><span>Average match score</span></div>
-        <div><b>4.00</b><span>Ranking points</span></div>
-        <div><b>2–2</b><span>Playoff record</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tint">
-  <div class="wrap two flip">
-    <div class="collage"><figure class="polaroid land"><img src="img/preseason-build.jpg" alt="Preseason build session" loading="lazy"><figcaption>Preseason build session</figcaption></figure><figure class="polaroid land"><img src="img/prototyping.jpg" alt="Drivetrain prototyping" loading="lazy"><figcaption>Drivetrain prototyping</figcaption></figure></div>
-    <div>
-      <header class="sec-h"><h2>About the Team</h2></header>
-      <p>Before the season was revealed, we tested claws, shooters and intakes, so when BioBuzz was announced we already had working prototypes. The team meets for at least eight hours each week, and every part of the robot is designed in CAD, 3D printed and tested before it is finalized.</p>
-      <div class="btn-row" style="margin-top:1.4rem"><a href="robot.html" class="btn ghost">View Our Robot</a></div>
+  <div class="wrap">
+    <div class="split">
+    <div><div class="sec-h"><h2>Control Award winners at Manassas</h2></div><p>At our first BioBuzz qualifier, on December 13, 2026, we won all five qualification matches and finished third among 36 teams. We then served as captain of Alliance 3 in the playoffs and received the Control Award.</p><div class="btns"><a class="btn" href="events.html">View full results</a></div></div>
+    <dl class="figs two-up"><div><dt>Qualification ranking</dt><dd>3rd of 36</dd></div><div><dt>High qualification score</dt><dd>121</dd></div><div><dt>Average match score</dt><dd>68.8</dd></div><div><dt>Playoff record</dt><dd>2–2</dd></div></dl>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <header class="sec-h"><h2>Meet the Team</h2><p>The seven students of Fear Of Bot.</p></header>
-    <div class="crew"><a class="face" href="team.html#ayush-tyagi"><img src="Aaryan.png" alt="Ayush Tyagi, Team Captain of Fear Of Bot">Ayush<span>Team Captain</span></a><a class="face" href="team.html#aaryan-sharma"><img src="Ayush.png" alt="Aaryan Sharma, Co-Captain of Fear Of Bot">Aaryan<span>Co-Captain</span></a><a class="face" href="team.html#aahil-zubair"><img src="img/aahil.jpg" alt="Aahil Zubair, Mechanical Lead of Fear Of Bot">Aahil<span>Mechanical Lead</span></a><a class="face" href="team.html#yajat-ratra"><img src="img/yajat.jpg" alt="Yajat Ratra, Software Lead of Fear Of Bot">Yajat<span>Software Lead</span></a><a class="face" href="team.html#nameya-sojan"><img src="img/nameya.jpg" alt="Nameya Sojan, Outreach Lead of Fear Of Bot">Nameya<span>Outreach Lead</span></a><a class="face" href="team.html#akshara-prasenna"><img src="Akshara.png" alt="Akshara Prasenna, Mechanical Team of Fear Of Bot">Akshara<span>Mechanical Team</span></a><a class="face" href="team.html#abir-singh"><img src="img/abir.jpg" alt="Abir Singh, Mechanical Team of Fear Of Bot">Abir<span>Mechanical Team</span></a></div>
-    <div class="btn-row" style="margin-top:2rem"><a href="team.html" class="btn ghost">View Full Roster</a></div>
+    <div class="sec-h"><h2>Upcoming events</h2></div><ul class="list">
+      <li class="row"><div class="when">January 10, 2027</div><div><h3>Union Bridge Qualifier II</h3><p>Francis Scott Key High School, Union Bridge, Maryland</p></div><div class="end" data-until="2027-01-10"></div></li>
+      <li class="row"><div class="when">January 23, 2027</div><div><h3>Lynchburg Qualifier I</h3><p>Heritage High School, Lynchburg, Virginia</p></div><div class="end" data-until="2027-01-23"></div></li>
+    </ul>
   </div>
 </section>
 
-<section class="sec tint">
-  <div class="wrap two">
-    <div>
-      <header class="sec-h"><h2>Teaching STEM in Our Community</h2><p>More than 85 students have learned to code and design in our classes.</p></header>
-      <p>This summer we wrote our own Scratch and Tinkercad curriculum and taught it at the Urbana Regional Library. We also mentor an FLL team every Monday.</p>
-      <div class="btn-row" style="margin-top:1.4rem"><a href="outreach.html" class="btn ghost">Learn About Our Outreach</a></div>
+<section class="sec band">
+  <div class="wrap">
+    <div class="split">
+    <div><div class="sec-h"><h2>Designed, printed and tested by students</h2></div><p>Before the season was revealed, we tested claws, shooters and intakes, so when BioBuzz was announced we already had working prototypes. The team meets for at least eight hours each week, and every part of the robot is designed in CAD, 3D printed and tested before it is finalized.</p><div class="btns"><a class="btn" href="robot.html">View our robot</a></div></div>
+    <div class="pics">
+      <figure><img src="img/preseason-build.jpg" width="1000" height="750" alt="Preseason build session" loading="lazy"><figcaption>Preseason build session</figcaption></figure>
+      <figure><img src="img/robot-intake.jpg" width="1189" height="916" alt="The BioBuzz robot intake" loading="lazy"><figcaption>The BioBuzz robot intake</figcaption></figure>
     </div>
-    <div class="collage"><figure class="polaroid land"><img src="img/ws-certificates.jpg" alt="Certificate presentation after the Tinkercad class" loading="lazy"><figcaption>Certificate presentation after the Tinkercad class</figcaption></figure><figure class="polaroid land"><img src="img/fll-1.jpg" alt="FLL mentoring session" loading="lazy"><figcaption>FLL mentoring session</figcaption></figure></div>
+    </div>
   </div>
 </section>
 
 <section class="sec">
-  <div class="wrap" style="text-align:center">
-    <header class="sec-h" style="margin-inline:auto"><h2>Our Next Event</h2><p>Union Bridge Qualifier II · Francis Scott Key High School · January 10, 2027</p></header>
-    <div class="cd" data-countdown="2027-01-10T08:00:00"><div><b data-u="d">00</b><span>Days</span></div><div><b data-u="h">00</b><span>Hours</span></div><div><b data-u="m">00</b><span>Minutes</span></div><div><b data-u="s">00</b><span>Seconds</span></div></div>
-    <p class="muted" style="margin-top:1rem">Our following event is Lynchburg Qualifier I on January 23, 2027.</p>
+  <div class="wrap">
+    <div class="sec-h"><h2>Meet the team</h2></div><ul class="people seven">
+      <li><a href="team.html#ayush-tyagi"><img src="Aaryan.png" width="202" height="241" alt="Ayush Tyagi" loading="lazy"><b>Ayush</b><span>Team Captain</span></a></li>
+      <li><a href="team.html#aaryan-sharma"><img src="Ayush.png" width="181" height="232" alt="Aaryan Sharma" loading="lazy"><b>Aaryan</b><span>Co-Captain</span></a></li>
+      <li><a href="team.html#aahil-zubair"><img src="img/aahil.jpg" width="170" height="225" alt="Aahil Zubair" loading="lazy"><b>Aahil</b><span>Mechanical Lead</span></a></li>
+      <li><a href="team.html#yajat-ratra"><img src="img/yajat.jpg" width="170" height="225" alt="Yajat Ratra" loading="lazy"><b>Yajat</b><span>Software Lead</span></a></li>
+      <li><a href="team.html#nameya-sojan"><img src="img/nameya.jpg" width="170" height="225" alt="Nameya Sojan" loading="lazy"><b>Nameya</b><span>Outreach Lead</span></a></li>
+      <li><a href="team.html#akshara-prasenna"><img src="Akshara.png" width="345" height="476" alt="Akshara Prasenna" loading="lazy"><b>Akshara</b><span>Mechanical Team</span></a></li>
+      <li><a href="team.html#abir-singh"><img src="img/abir.jpg" width="272" height="360" alt="Abir Singh" loading="lazy"><b>Abir</b><span>Mechanical Team</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec band">
+  <div class="wrap">
+    <div class="split">
+    <div><div class="sec-h"><h2>Teaching STEM in our community</h2></div><p>More than 85 students have learned to code and design in our classes. This summer we wrote our own Scratch and Tinkercad curriculum and taught it at the Urbana Regional Library. We also mentor an FLL team every Monday.</p><div class="btns"><a class="btn" href="outreach.html">See our outreach</a></div></div>
+    <div class="pics">
+      <figure><img src="img/ws-certificates.jpg" width="1024" height="697" alt="Certificate presentation after the Tinkercad class" loading="lazy"><figcaption>Certificate presentation after the Tinkercad class</figcaption></figure>
+      <figure><img src="img/fll-1.jpg" width="576" height="429" alt="FLL mentoring session" loading="lazy"><figcaption>FLL mentoring session</figcaption></figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split top-align">
+    <div><div class="sec-h"><h2>Our sponsors</h2></div><ul class="names"><li>BAE Systems<span>Gold sponsor</span></li><li>Elegoo<span>Donor</span></li><li>Dairy Queen<span>Donor</span></li><li>State Farm<span>Donor</span></li></ul><div class="btns"><a class="btn" href="sponsors.html">Support the team</a></div></div>
+    <div><div class="sec-h"><h2>Drive the BioBuzz field</h2></div><p>We built a 3D simulator of this season’s game. Configure your own robot and play a match in your browser.</p><div class="btns"><a class="btn line" href="simulator.html">Open the simulator</a></div></div>
+    </div>
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="footer-inner">
+<footer class="foot">
+  <div class="foot-in">
     <div>
-      <div class="footer-brand"><img src="FOB_Logo_Transparent_Background.png" alt=""><div class="footer-name">FEAR OF BOT</div></div>
-      <div class="footer-note">Built different. Wired to win.</div>
-      <p style="margin-top:.6rem;font-size:.9rem;color:#9a8f80">FTC Team 30626 · Frederick, Maryland</p>
+      <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+      <p>A student-led FIRST Tech Challenge team from Frederick, Maryland.</p>
+      <p>Built different. Wired to win.</p>
     </div>
-    <div><h4>Look around</h4>
-      <a href="index.html">Home</a>
-      <a href="ftc.html">What is FTC</a>
-      <a href="events.html">Season</a>
-      <a href="robot.html">Robot</a>
-      <a href="team.html">Team</a>
-      <a href="outreach.html">Outreach</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="simulator.html">Simulator</a>
-      <a href="socials.html">Socials</a>
-    </div>
-    <div><h4>Contact</h4>
-      <a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a>
-      <a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a>
-    </div>
+    <div><h2>The team</h2><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="events.html">Season</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div><h2>Community</h2><ul>
+      <li><a href="outreach.html">Outreach</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="ftc.html">What is FTC?</a></li>
+      <li><a href="simulator.html">Simulator</a></li>
+    </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a></li>
+    </ul></div>
   </div>
-  <div class="footer-copy">© 2026 Fear Of Bot · FIRST Tech Challenge team 30626 · BioBuzz season</div>
+  <p class="foot-end">© 2026 Fear Of Bot</p>
 </footer>
 <script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,88 +16,90 @@
 <link rel="icon" type="image/png" href="FOB_Logo_White_Background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="pt.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('fob-theme')==='light')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="main.css">
 
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
-<div class="progress"></div>
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <img src="logo.png" alt="Fear Of Bot logo">
-      <div><div class="nav-team-name">FEAR OF BOT</div><div class="nav-team-num">team #30626</div></div>
-    </a>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="ftc.html" class="nav-link">What is FTC</a>
-      <a href="events.html" class="nav-link">Season</a>
-      <a href="robot.html" class="nav-link">Robot</a>
-      <a href="team.html" class="nav-link">Team</a>
-      <a href="outreach.html" class="nav-link">Outreach</a>
-      <a href="gallery.html" class="nav-link active">Gallery</a>
-      <a href="sponsors.html" class="nav-link">Sponsors</a>
-      <a href="simulator.html" class="nav-link">Simulator</a>
-      <a href="socials.html" class="nav-link">Socials</a>
-    </div>
-    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="team.html">Team</a>
+      <a href="robot.html">Robot</a>
+      <a href="events.html">Season</a>
+      <a href="outreach.html">Outreach</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="simulator.html">Simulator</a>
+      <a href="ftc.html">What is FTC?</a>
+      <a href="socials.html">Contact</a>
+    </nav>
   </div>
-</nav>
-<main>
+</header>
+<main id="main">
+<section class="head c-plum"><div class="wrap"><h1>Photo gallery</h1><p class="lead">Photos from our competitions, workshops, outreach events and build days.</p></div></section>
 
-<section class="phead"><div class="wrap"><div class="phead-mark" aria-hidden="true"><i class="pm-a"></i><i class="pm-b"></i><i class="pm-c"></i><img src="FOB_Logo_Transparent_Background.png" alt=""><span class="pm-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(-25 9 6.5)"/><ellipse cx="15" cy="6.5" rx="4.2" ry="2.6" fill="#fff" opacity=".85" transform="rotate(25 15 6.5)"/><ellipse cx="12" cy="14" rx="6" ry="5.2" fill="#f3b94a"/><path d="M8.2 11.6h7.6M7.3 14.2h9.4M8 16.6h8" stroke="#4a0000" stroke-width="1.7" fill="none"/><circle cx="12" cy="8.8" r="2" fill="#4a0000"/></svg>BioBuzz 2026–27</span></div><h1>Photo Gallery</h1><p class="lead" style="margin-top:.8rem">Photos from our competitions, workshops, outreach events and build days.</p></div></section>
-<section class="sec" style="padding-top:1.5rem">
+<section class="sec">
   <div class="wrap">
-    <div class="wall">
-      <figure class="polaroid "><img src="img/team-photo.jpg" alt="Team Fear Of Bot, 2026–27" loading="lazy"><figcaption>Team Fear Of Bot, 2026–27</figcaption></figure>
-      <figure class="polaroid "><img src="team.JPG" alt="Team Fear Of Bot, 2025–26" loading="lazy"><figcaption>Team Fear Of Bot, 2025–26</figcaption></figure>
-      <figure class="polaroid "><img src="Latino festival.png" alt="Villages of Urbana Latino Festival" loading="lazy"><figcaption>Villages of Urbana Latino Festival</figcaption></figure>
-      <figure class="polaroid "><img src="robot.jpg" alt="The 2025–26 DECODE robot" loading="lazy"><figcaption>The 2025–26 DECODE robot</figcaption></figure>
-      <figure class="polaroid "><img src="Fall Festival.png" alt="Urbana Fall Festival" loading="lazy"><figcaption>Urbana Fall Festival</figcaption></figure>
-      <figure class="polaroid "><img src="International Community Church Day Camp.png" alt="International Community Church Day Camp" loading="lazy"><figcaption>International Community Church Day Camp</figcaption></figure>
-      <figure class="polaroid "><img src="alexandria.png" alt="Alexandria qualifier, January 2026" loading="lazy"><figcaption>Alexandria qualifier, January 2026</figcaption></figure>
-      <figure class="polaroid "><img src="Fall decorated robot.png" alt="The robot in its fall decorations" loading="lazy"><figcaption>The robot in its fall decorations</figcaption></figure>
-      <figure class="polaroid "><img src="Latino festival robot.png" alt="Robot demonstration at the Latino Festival" loading="lazy"><figcaption>Robot demonstration at the Latino Festival</figcaption></figure>
-      <figure class="polaroid "><img src="fall festival 2.png" alt="Urbana Fall Festival" loading="lazy"><figcaption>Urbana Fall Festival</figcaption></figure>
-      <figure class="polaroid "><img src="img/ws-certificates.jpg" alt="Tinkercad certificate presentation" loading="lazy"><figcaption>Tinkercad certificate presentation</figcaption></figure>
-      <figure class="polaroid "><img src="img/ws-library.jpg" alt="Scratch class at the library" loading="lazy"><figcaption>Scratch class at the library</figcaption></figure>
-      <figure class="polaroid "><img src="img/fll-1.jpg" alt="FLL mentoring session" loading="lazy"><figcaption>FLL mentoring session</figcaption></figure>
-      <figure class="polaroid "><img src="img/volunteers-dc.jpg" alt="Volunteers at the DC Qualifier" loading="lazy"><figcaption>Volunteers at the DC Qualifier</figcaption></figure>
-      <figure class="polaroid "><img src="img/robot-intake.jpg" alt="The BioBuzz robot intake" loading="lazy"><figcaption>The BioBuzz robot intake</figcaption></figure>
-      <figure class="polaroid "><img src="img/preseason-build.jpg" alt="Preseason build session" loading="lazy"><figcaption>Preseason build session</figcaption></figure>
+    <div class="wall mosaic">
+      <figure><img src="img/team-photo.jpg" width="794" height="1109" alt="Team Fear Of Bot, 2026–27" loading="lazy"><figcaption>Team Fear Of Bot, 2026–27</figcaption></figure>
+      <figure><img src="team.JPG" width="4192" height="2734" alt="Team Fear Of Bot, 2025–26" loading="lazy"><figcaption>Team Fear Of Bot, 2025–26</figcaption></figure>
+      <figure><img src="Latino festival.png" width="704" height="637" alt="Villages of Urbana Latino Festival" loading="lazy"><figcaption>Villages of Urbana Latino Festival</figcaption></figure>
+      <figure><img src="robot.jpg" width="5120" height="3840" alt="The 2025–26 DECODE robot" loading="lazy"><figcaption>The 2025–26 DECODE robot</figcaption></figure>
+      <figure><img src="Fall Festival.png" width="931" height="639" alt="Urbana Fall Festival" loading="lazy"><figcaption>Urbana Fall Festival</figcaption></figure>
+      <figure><img src="International Community Church Day Camp.png" width="1037" height="637" alt="International Community Church Day Camp" loading="lazy"><figcaption>International Community Church Day Camp</figcaption></figure>
+      <figure><img src="alexandria.png" width="1600" height="1200" alt="Alexandria qualifier, January 2026" loading="lazy"><figcaption>Alexandria qualifier, January 2026</figcaption></figure>
+      <figure><img src="Fall decorated robot.png" width="696" height="652" alt="The robot in its fall decorations" loading="lazy"><figcaption>The robot in its fall decorations</figcaption></figure>
+      <figure><img src="Latino festival robot.png" width="671" height="637" alt="Robot demonstration at the Latino Festival" loading="lazy"><figcaption>Robot demonstration at the Latino Festival</figcaption></figure>
+      <figure><img src="fall festival 2.png" width="674" height="630" alt="Urbana Fall Festival" loading="lazy"><figcaption>Urbana Fall Festival</figcaption></figure>
+      <figure><img src="img/ws-certificates.jpg" width="1024" height="697" alt="Tinkercad certificate presentation" loading="lazy"><figcaption>Tinkercad certificate presentation</figcaption></figure>
+      <figure><img src="img/ws-library.jpg" width="1024" height="741" alt="Scratch class at the library" loading="lazy"><figcaption>Scratch class at the library</figcaption></figure>
+      <figure><img src="img/fll-1.jpg" width="576" height="429" alt="FLL mentoring session" loading="lazy"><figcaption>FLL mentoring session</figcaption></figure>
+      <figure><img src="img/volunteers-dc.jpg" width="910" height="393" alt="Volunteers at the DC Qualifier" loading="lazy"><figcaption>Volunteers at the DC Qualifier</figcaption></figure>
+      <figure><img src="img/robot-intake.jpg" width="1189" height="916" alt="The BioBuzz robot intake" loading="lazy"><figcaption>The BioBuzz robot intake</figcaption></figure>
+      <figure><img src="img/preseason-build.jpg" width="1000" height="750" alt="Preseason build session" loading="lazy"><figcaption>Preseason build session</figcaption></figure>
     </div>
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="footer-inner">
+<footer class="foot">
+  <div class="foot-in">
     <div>
-      <div class="footer-brand"><img src="FOB_Logo_Transparent_Background.png" alt=""><div class="footer-name">FEAR OF BOT</div></div>
-      <div class="footer-note">Built different. Wired to win.</div>
-      <p style="margin-top:.6rem;font-size:.9rem;color:#9a8f80">FTC Team 30626 · Frederick, Maryland</p>
+      <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+      <p>A student-led FIRST Tech Challenge team from Frederick, Maryland.</p>
+      <p>Built different. Wired to win.</p>
     </div>
-    <div><h4>Look around</h4>
-      <a href="index.html">Home</a>
-      <a href="ftc.html">What is FTC</a>
-      <a href="events.html">Season</a>
-      <a href="robot.html">Robot</a>
-      <a href="team.html">Team</a>
-      <a href="outreach.html">Outreach</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="simulator.html">Simulator</a>
-      <a href="socials.html">Socials</a>
-    </div>
-    <div><h4>Contact</h4>
-      <a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a>
-      <a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a>
-    </div>
+    <div><h2>The team</h2><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="events.html">Season</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div><h2>Community</h2><ul>
+      <li><a href="outreach.html">Outreach</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="ftc.html">What is FTC?</a></li>
+      <li><a href="simulator.html">Simulator</a></li>
+    </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a></li>
+    </ul></div>
   </div>
-  <div class="footer-copy">© 2026 Fear Of Bot · FIRST Tech Challenge team 30626 · BioBuzz season</div>
+  <p class="foot-end">© 2026 Fear Of Bot</p>
 </footer>
 <script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

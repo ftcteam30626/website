@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-theme="dark" lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BioBuzz Simulator — Fear Of Bot FTC 30626</title>
 <meta name="description" content="Play a 3D BioBuzz match simulator on the official field layout, build your own robot and track your scores. Made by Fear Of Bot FTC 30626.">
 <link rel="canonical" href="https://fearofbot.com/simulator.html">
@@ -16,39 +16,39 @@
 <link rel="icon" type="image/png" href="FOB_Logo_White_Background.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=Outfit:wght@300;400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('fob-theme')==='light')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
-<script src="pt.js"></script>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="sim-plus.css">
 
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="layout.css">
 </head>
 <body>
-<div class="progress"></div>
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-brand">
-      <img src="logo.png" alt="Fear Of Bot logo">
-      <div><div class="nav-team-name">FEAR OF BOT</div><div class="nav-team-num">team #30626</div></div>
-    </a>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="ftc.html" class="nav-link">What is FTC</a>
-      <a href="events.html" class="nav-link">Season</a>
-      <a href="robot.html" class="nav-link">Robot</a>
-      <a href="team.html" class="nav-link">Team</a>
-      <a href="outreach.html" class="nav-link">Outreach</a>
-      <a href="gallery.html" class="nav-link">Gallery</a>
-      <a href="sponsors.html" class="nav-link">Sponsors</a>
-      <a href="simulator.html" class="nav-link active">Simulator</a>
-      <a href="socials.html" class="nav-link">Socials</a>
-    </div>
-    <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="team.html">Team</a>
+      <a href="robot.html">Robot</a>
+      <a href="events.html">Season</a>
+      <a href="outreach.html">Outreach</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="simulator.html" aria-current="page">Simulator</a>
+      <a href="ftc.html">What is FTC?</a>
+      <a href="socials.html">Contact</a>
+    </nav>
   </div>
-</nav>
-<main>
+</header>
+<main id="main">
 
 <section class="sec dsim-sec" style="padding:1.6rem 0 2rem">
   <div class="wrap">
-    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Build an FTC-legal robot 2K-style, then drive it on the official field. Play practice matches.</p></div>
+    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Build an FTC-legal robot from real parts and settings, then drive it on the official field. Everything runs on a rigid-body physics engine.</p></div>
     <div class="dsim" id="app">
       
       <div class="d-body">
@@ -63,27 +63,32 @@
           <div data-pane="play">
             <h3 class="d-h">Pick a mode</h3>
             <p class="d-sub">A top-down and 3D recreation of the 2026–27 FIRST Tech Challenge game on the official field layout.</p>
-            <div class="d-lab">Practice · offline</div>
+            <div class="d-lab">Practice</div>
             <div class="d-cards">
               <button type="button" class="d-card main" data-start="full"><b>Solo practice</b><span>Full 2:38 match with an AI partner against two opponents</span></button>
               <button type="button" class="d-card" data-start="quick"><b>Quick match</b><span>A shorter 1:18 match</span></button>
               <button type="button" class="d-card" data-start="free"><b>Free drive</b><span>No clock, no opponents. Learn the robot and the field.</span></button>
+              <button type="button" class="d-card" data-act="watch"><b>Watch bots play</b><span>Sit back and study a full match, then scrub through its replay</span></button>
             </div>
             <div class="d-lab">Match setup</div>
             <div class="d-set">
               <div><span>Your alliance</span><div class="seg"><button type="button" data-side="red" class="on">Red</button><button type="button" data-side="blue">Blue</button></div></div>
               <div><span>AI difficulty</span><div class="seg"><button type="button" data-diff="easy">Easy</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hard">Hard</button></div></div>
               <div><span>Controls</span><div class="seg" id="g-dev"><button type="button" data-dev="auto">Auto</button><button type="button" data-dev="keys">Keyboard</button><button type="button" data-dev="pad">Gamepad</button></div><small id="g-devst" class="g-devst"></small></div>
-              <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option></select></div>
+              <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option><option value="free">Free, drag to look around</option></select></div>
+              <div><span>Opponents in practice</span><div class="seg" id="g-opp"><button type="button" data-opp="0">None</button><button type="button" data-opp="1">One</button><button type="button" data-opp="2" class="on">Two</button></div></div>
+              <div><span>Practice speed</span><div class="seg" id="g-spd"><button type="button" data-spd="0.6">Slow</button><button type="button" data-spd="0.8">Relaxed</button><button type="button" data-spd="1" class="on">Full</button></div></div>
+              <label><input type="checkbox" id="g-mate" checked> AI partner in practice</label>
               <label><input type="checkbox" id="g-assist" checked> Aim assist (Limelight or turret)</label>
               <label><input type="checkbox" id="g-3d" checked> 3D graphics</label>
               <label><input type="checkbox" id="g-snd" checked> Match sounds</label>
+              <label><input type="checkbox" id="g-ghost" checked> Race the ghost of your best run</label>
             </div>
             <p class="d-note">Build your robot first. It has to pass inspection before it can play.</p>
           </div>
           <div data-pane="config" style="display:none">
             <h1 class="d-h">Build your robot</h1>
-            <p class="d-sub">Pick an archetype, spend attribute points and choose hardware, like building a MyPLAYER in a basketball game. The inspector checks every choice against the 2026–27 robot rules.</p>
+            <p class="d-sub">Choose a drivetrain, motors, wheels, intake and launcher in real units. A virtual test drive on the match physics shows what your choices add up to, and the inspector checks them against the 2026–27 robot rules.</p>
             <div class="wk">
               <div class="wk-l"><div id="mb-ovr"></div><h3 id="wk-name">Fear Of Bot</h3><div class="wk-id"><label>Robot name<input type="text" id="wk-in-name" maxlength="18" placeholder="Name your robot"></label><label>Number<input type="text" id="wk-in-num" maxlength="5" placeholder="30626"></label></div><canvas id="pv" width="300" height="300" aria-label="Robot preview"></canvas><div id="wk-stats" class="wk-stats"></div><div id="mb-insp"></div></div>
               <div class="wk-r"><div id="mybot"></div><div id="shop" style="display:none"></div></div>
@@ -93,6 +98,11 @@
           <div data-pane="records" style="display:none">
             <h1 class="d-h">Records</h1>
             <p class="d-sub">Your matches are stored in this browser only.</p>
+            <div id="pg"></div>
+            <h3>Replays</h3>
+            <div id="rp-list" class="rp-list"></div>
+            <p class="rp-open"><label class="d-btn" for="rp-file">Open a replay file</label><input type="file" id="rp-file" accept=".json,application/json"><span id="rp-err" role="alert"></span></p>
+            <h3>Match history</h3>
             <div class="rec-sum" id="rec-sum"></div>
             <div style="overflow-x:auto"><table class="bk rec"><thead><tr><th>Date</th><th>Mode</th><th>Robot</th><th>AI</th><th>Red</th><th>Blue</th><th>Result</th></tr></thead><tbody id="rec-body"></tbody></table></div>
             <button type="button" class="d-btn" id="rec-clear">Clear records</button>
@@ -100,7 +110,10 @@
           <div data-pane="help" style="display:none">
             <h1 class="d-h">Guide</h1>
             <div class="d-guide">
-              <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Hold Space to shoot. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing. All keys can be changed in the Controls tab. With a gamepad connected, the left stick drives and strafes, the right stick turns, the right trigger shoots, A cycles the target and Y changes the camera. The flywheel needs a moment to spin up before each shot and the battery sags as the match goes on, so keep an eye on the readouts on the right.</p></div>
+              <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Space fires every element you are holding, one after another in a quick burst. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing. All keys can be changed in the Controls tab. With a gamepad connected, the left stick drives and strafes, the right stick turns, the right trigger shoots, A cycles the target and Y changes the camera. The flywheel needs a moment to spin up before each shot and the battery sags as the match goes on, so keep an eye on the readouts on the right.</p></div>
+              <div><h3>Replays</h3><p>Every finished match is recorded. Drag the graph to scrub, use the up and down arrows to jump between tips and fouls, and drag the field to fly the camera. Space plays, comma and period step one frame, and H plays highlights only. Download a replay from Records to send it to a teammate, who can open the file here.</p></div>
+              <div><h3>Analysis</h3><p>After a match, open the Analysis tab to see how your chance to win moved, what cost you points and where you drove. The chance to win compares the projected margin with the time left. A HIVE tip is shared between the robots that filled the CELL.</p></div>
+              <div><h3>Ghost</h3><p>Your best run comes back as a ghost to race.</p></div>
               <div><h3>Scoring</h3><p>LEAVE 3, PARK 5 in autonomous and 5 at the end. Tipping the HIVE is worth 20, and each element left in the upward CELL is worth 2. In the last minute, NECTAR can be shot into FLOWERS: the alliance with the most NECTAR owns a flower and earns 2 per element, and the alliance with the least earns 5. Each element in your GARDEN is worth 1.</p></div>
               <div><h3>Match</h3><p>Thirty seconds of autonomous, an eight-second transition and two minutes of TELEOP. The highest total score after penalties wins.</p><p class="muted">The field follows Section 9 of the 2026–27 Competition Manual.</p></div>
               <div><h3>Refereeing</h3><p>Fouls follow the Competition Manual. A MINOR foul credits the opponents 5 points and a MAJOR foul credits them 20. G421: pinning a robot, directly or against a field element, for more than 3 seconds is a MAJOR foul, plus another for every further 3 seconds. G402: during AUTO, columns A to C are the red side and D to F the blue side, and controlling elements or contacting an opposing robot on their side is a MAJOR foul. G410: NECTAR may not go into a FLOWER before the last minute. G408: controlling opponent NECTAR draws a verbal warning. Fouls and warnings show in the log and results.</p></div>
@@ -112,63 +125,78 @@
         <div id="view3d"></div>
         <div id="minimap"><canvas id="game" width="860" height="860" aria-label="Top-down field map"></canvas></div>
         <div id="g-pops"></div>
-        <div class="g-top"><button type="button" id="g-menu" class="d-btn">◄ MENU</button><button type="button" id="g-reset" class="d-btn">⟲ RESET</button>
-          
-          <div class="g-slotbox"><div id="g-slots" class="slots"></div><div class="wtbar"><i id="g-wt"></i></div><small id="g-wtl">HIVE</small></div>
-        </div>
-        <div class="g-cams"><button type="button" class="d-btn" data-cam="overview">Overview</button><button type="button" class="d-btn" data-cam="follow">Follow</button><button type="button" class="d-btn" data-cam="top">Top</button></div>
+        <div class="g-top"><button type="button" id="g-menu" class="d-btn ib wide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><button type="button" id="g-pz" class="d-btn ib" data-act="pause" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button type="button" id="g-reset" class="d-btn ib" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="g-fill" class="d-btn ib" data-act="fill" aria-label="Full window" title="Full window"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <label class="g-camw"><span class="vh">Camera</span><select id="g-camsel"><option value="overview">Overview camera</option><option value="follow">Follow camera</option><option value="top">Top camera</option><option value="free">Free camera</option></select></label>
+        <div class="rbx"><div class="rp-who" id="rp-who"></div><b id="rb-name"></b><div class="rb-row"><div id="g-slots" class="slots"></div><span id="rb-sp"></span></div><div class="g-tele" id="g-tele"></div><i id="g-wt" hidden></i><small id="g-wtl" hidden></small></div>
         <ol class="glog" id="g-log"></ol>
         <div class="bcast" id="bcast">
-          <div class="bc-top"><span class="bc-wm">FEAR OF BOT</span><span>BioBuzz Simulator</span><span id="bc-match">Practice match</span><span class="bc-game">BIOBUZZ</span></div>
-          <div class="bc-main">
-            <div class="bc-side red"><div class="bc-rob" id="bc-rrob"></div><div class="bc-tip" id="bc-rtip"></div><div class="bc-aux" id="bc-raux"></div><div class="bc-teams" id="bc-rteams"></div><div class="bc-score"><small>Red</small><b id="sr">0</b></div></div>
-            <div class="bc-mid"><span class="bc-mode" id="ph">READY</span><b id="clk">2:38</b></div>
-            <div class="bc-side blue"><div class="bc-score"><small>Blue</small><b id="sb">0</b></div><div class="bc-teams" id="bc-bteams"></div><div class="bc-aux" id="bc-baux"></div><div class="bc-tip" id="bc-btip"></div><div class="bc-rob" id="bc-brob"></div></div>
-          </div>
+          <div class="bc-old" hidden><span id="bc-match"></span><i id="bc-rrob"></i><i id="bc-rtip"></i><i id="bc-raux"></i><i id="bc-rteams"></i><i id="bc-brob"></i><i id="bc-btip"></i><i id="bc-baux"></i><i id="bc-bteams"></i></div>
+          <div class="sb2"><div class="sb-s red"><div><b id="hl-r"></b><span id="hn-r"></span></div><strong id="sr">0</strong></div><div class="sb-c"><b id="clk">2:38</b><span id="ph">Ready</span></div><div class="sb-s blue"><strong id="sb">0</strong><div><b id="hl-b"></b><span id="hn-b"></span></div></div></div>
+          <div class="hv2"><div class="hv" id="hv-r"></div><div class="hv" id="hv-b"></div></div>
         </div>
-        <div class="g-tele" id="g-tele"></div><div class="g-count" id="g-count"></div><div class="g-pre" id="g-pre"></div>
+        <div class="g-count" id="g-count"></div><div class="g-pre" id="g-pre"></div><div class="g-delta" id="g-delta"></div>
         <div class="g-ref" id="g-ref"></div><div class="g-pin" id="g-pin"></div>
         <div class="g-bot"><span class="g-chip" id="g-chip">SOLO PRACTICE</span><span class="g-tgt" id="g-tgt">HIVE</span></div>
-        <div class="pad" aria-hidden="true"><button data-k="a">Left</button><button data-k="w">Fwd</button><button data-k="s">Back</button><button data-k="d">Right</button><button data-k="q">↺</button><button data-k="e">↻</button><button data-k="c">Target</button><button data-k=" " class="fire">Shoot</button></div>
-        <div class="g-result" id="g-result"><div><h2 id="g-rtitle">Match Complete</h2><div id="g-rbody"></div><div class="g-xp" id="g-xp"></div><div class="g-rbtn"><button type="button" class="d-btn main" id="g-again">Play again</button><button type="button" class="d-btn" id="g-cfg">Configure robot</button><button type="button" class="d-btn" id="g-tomenu">Menu</button></div></div></div>
+        <div class="tc" aria-hidden="true"><div class="stick" data-s="l"><i></i></div><div class="tc-r"><button type="button" id="t-tgt">Target</button><button type="button" id="t-fire">Shoot</button><div class="stick" data-s="r"><i></i></div></div></div>
+        <div class="rp" id="rp">
+          <div class="rp-bar">
+            <div class="rp-btns"><button type="button" class="ib2" data-rp="prev" aria-label="Previous event" title="Previous event"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z" fill="currentColor"/></svg></button><button type="button" class="ib2" data-rp="back" aria-label="Back 5 seconds" title="Back 5 seconds"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="hexb" data-rp="play" id="rp-play" aria-label="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-pa" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/><path class="i-pl" d="M8 4.5v15L20 12z" fill="currentColor"/></svg></button><button type="button" class="ib2" data-rp="fwd" aria-label="Forward 5 seconds" title="Forward 5 seconds"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ib2" data-rp="next" aria-label="Next event" title="Next event"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z" fill="currentColor"/></svg></button><select id="rp-speed" aria-label="Playback speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1">1x</option><option value="2">2x</option><option value="4">4x</option></select><span id="rp-cap" aria-live="polite"></span><span id="rp-wp"></span><span id="rp-time"></span><button type="button" class="ib2" data-rp="hl" aria-label="Play highlights only" title="Play highlights only" id="rp-hl"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z" fill="currentColor"/></svg></button><button type="button" class="d-btn" data-rp="close">Close</button></div>
+            <canvas id="rp-chart" aria-label="Match timeline and chance to win. Drag to scrub."></canvas>
+          </div>
+        </div>
+        <div class="g-over" id="g-pause" role="dialog" aria-label="Paused"><div><h2>Paused</h2><div class="g-rbtn"><button type="button" class="d-btn main" data-act="resume" id="pz-go">Resume</button><button type="button" class="d-btn" data-act="restart">Restart</button><button type="button" class="d-btn" data-act="menu">Leave match</button></div></div></div>
+        <div class="g-result" id="g-result"><div><h2 id="g-rtitle">Match Complete</h2><div class="g-rbtn an-tabs"><button type="button" class="d-btn" data-res="card">Report card</button><button type="button" class="d-btn" data-res="score">Score</button><button type="button" class="d-btn" data-res="an">Analysis</button><button type="button" class="d-btn" data-act="replay">Watch replay</button></div><div id="g-card"></div><div id="g-rbody"></div><div class="g-xp" id="g-xp"></div><div id="g-an" style="display:none"></div><div class="g-rbtn"><button type="button" class="d-btn main" id="g-again">Play again</button><button type="button" class="d-btn" id="g-cfg">Configure robot</button><button type="button" class="d-btn" id="g-tomenu">Menu</button></div></div></div>
       </div>
     </div>
   </div>
 </section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="controls.js"></script>
+<script src="physics.js"></script>
 <script src="game.js"></script>
 <script src="mybot.js"></script>
+<script src="sim-plus.js"></script>
+<script src="report.js"></script>
+<script src="sim-extras.js"></script>
 
 </main>
-<footer class="site-footer">
-  <div class="footer-inner">
+<footer class="foot">
+  <div class="foot-in">
     <div>
-      <div class="footer-brand"><img src="FOB_Logo_Transparent_Background.png" alt=""><div class="footer-name">FEAR OF BOT</div></div>
-      <div class="footer-note">Built different. Wired to win.</div>
-      <p style="margin-top:.6rem;font-size:.9rem;color:#9a8f80">FTC Team 30626 · Frederick, Maryland</p>
+      <a href="index.html" class="mark"><img src="FOB_Logo_White_Background.png" alt=""><span><b>Fear Of Bot</b><span>FTC Team 30626</span></span></a>
+      <p>A student-led FIRST Tech Challenge team from Frederick, Maryland.</p>
+      <p>Built different. Wired to win.</p>
     </div>
-    <div><h4>Look around</h4>
-      <a href="index.html">Home</a>
-      <a href="ftc.html">What is FTC</a>
-      <a href="events.html">Season</a>
-      <a href="robot.html">Robot</a>
-      <a href="team.html">Team</a>
-      <a href="outreach.html">Outreach</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="sponsors.html">Sponsors</a>
-      <a href="simulator.html">Simulator</a>
-      <a href="socials.html">Socials</a>
-    </div>
-    <div><h4>Contact</h4>
-      <a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a>
-      <a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a>
-    </div>
+    <div><h2>The team</h2><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="robot.html">Robot</a></li>
+      <li><a href="events.html">Season</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul></div>
+    <div><h2>Community</h2><ul>
+      <li><a href="outreach.html">Outreach</a></li>
+      <li><a href="sponsors.html">Sponsors</a></li>
+      <li><a href="ftc.html">What is FTC?</a></li>
+      <li><a href="simulator.html">Simulator</a></li>
+    </ul></div>
+    <div><h2>Contact</h2><ul>
+      <li><a href="mailto:ftcteam30626@gmail.com">ftcteam30626@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/ftcteamfearofbot/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@TeamFearOfBot-30626" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://ftcscout.org/teams/30626" target="_blank" rel="noopener">FTCScout</a></li>
+    </ul></div>
   </div>
-  <div class="footer-copy">© 2026 Fear Of Bot · FIRST Tech Challenge team 30626 · BioBuzz season</div>
+  <p class="foot-end">© 2026 Fear Of Bot</p>
 </footer>
 <script src="site.js"></script>
+<script src="fx.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

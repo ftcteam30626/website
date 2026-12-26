@@ -6,10 +6,10 @@
     ['fwd', 'Drive forward', 'move'], ['back', 'Drive backward', 'move'], ['left', 'Strafe left', 'move'], ['right', 'Strafe right', 'move'],
     ['rotL', 'Rotate left', 'move'], ['rotR', 'Rotate right', 'move'], ['fire', 'Shoot (hold)', 'act'], ['slow', 'Precision mode (hold)', 'act'],
     ['target', 'Cycle target', 'act'], ['t1', 'Target the HIVE', 'act'], ['t2', 'Target a FLOWER', 'act'], ['t3', 'Target the GARDEN', 'act'],
-    ['cam', 'Change camera', 'act'], ['reset', 'Restart match', 'act']
+    ['cam', 'Change camera', 'act'], ['reset', 'Restart match', 'act'], ['pause', 'Pause', 'act']
   ];
-  var DEF_KEYS = { fwd: ['w', 'ArrowUp'], back: ['s', 'ArrowDown'], left: ['a'], right: ['d'], rotL: ['q', 'ArrowLeft'], rotR: ['e', 'ArrowRight'], fire: [' '], slow: ['Shift'], target: ['c'], t1: ['1'], t2: ['2', 'f'], t3: ['3'], cam: ['v'], reset: ['r'] };
-  var DEF_PAD = { fire: [7, 5], slow: [6], target: [0], t1: [12], t2: [15], t3: [13], cam: [3], reset: [8] };
+  var DEF_KEYS = { fwd: ['w', 'ArrowUp'], back: ['s', 'ArrowDown'], left: ['a'], right: ['d'], rotL: ['q', 'ArrowLeft'], rotR: ['e', 'ArrowRight'], fire: [' '], slow: ['Shift'], target: ['c'], t1: ['1'], t2: ['2', 'f'], t3: ['3'], cam: ['v'], reset: ['r'], pause: ['p', 'Escape'] };
+  var DEF_PAD = { fire: [7, 5], slow: [6], target: [0], t1: [12], t2: [15], t3: [13], cam: [3], reset: [8], pause: [9] };
   var DEF_SET = { layout: 'standard', dead: .14, curve: 'smooth', invertY: false, fieldCentric: false, rumble: true, device: 'auto' };
   var PAD_NAMES = ['A / Cross', 'B / Circle', 'X / Square', 'Y / Triangle', 'Left bumper', 'Right bumper', 'Left trigger', 'Right trigger', 'Back / Share', 'Start / Options', 'Left stick press', 'Right stick press', 'D-pad up', 'D-pad down', 'D-pad left', 'D-pad right', 'Home'];
 
@@ -27,7 +27,11 @@
     if (k === ' ') return 'Space'; var m = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Shift: 'Shift', Control: 'Ctrl', Alt: 'Alt', Enter: 'Enter', Tab: 'Tab' };
     return m[k] || (k.length === 1 ? k.toUpperCase() : k);
   }
-  function emit(name) { listeners.forEach(function (fn) { fn(name); }); }
+  function emit(name, slot) { listeners.forEach(function (fn) { fn(name, slot || 0); }); }
+  /* Local multiplayer: seats[i] is 'keys', 'keys2' or 'pad0'..'pad3'. null means one player using everything. */
+  var seats = null, padPrev = {}, axes = null;
+  var KEYS2 = { fwd: 'ArrowUp', back: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', rotL: ',', rotR: '.', fire: 'Enter', target: '/' };
+  function pads() { return [].filter.call(navigator.getGamepads ? navigator.getGamepads() : [], function (p) { return p && p.connected; }); }
   function editing(t) { var tag = ((t && t.tagName) || '').toLowerCase(); return tag === 'input' || tag === 'select' || tag === 'textarea'; }
 
   /* ---------- keyboard ---------- */
@@ -39,7 +43,14 @@
       assignKey(listening.action, listening.slot, k); endListen(); return;
     }
     if (editing(e.target)) return;
-    var k2 = norm(e); if (down[k2]) return; if (cfg.set.device === 'pad') return; down[k2] = true; down.Shift = e.shiftKey;
+    var k2 = norm(e); if (down[k2]) return; if (cfg.set.device === 'pad' && !seats && k2 !== 'Escape') return; down[k2] = true; down.Shift = e.shiftKey;
+    if (seats) {
+      if (k2 === 'p' || k2 === 'Escape') { emit('pause'); return; }
+      var s2 = seats.indexOf('keys2'), s1 = seats.indexOf('keys');
+      if (s2 > -1 && k2 === KEYS2.target) { emit('target', s2); return; }
+      if (s1 > -1) ['target', 't1', 't2', 't3'].forEach(function (n) { if ((cfg.keys[n] || []).indexOf(k2) > -1) emit(n, s1); });
+      return;
+    }
     ACTIONS.forEach(function (a) { if (a[2] === 'act' && cfg.keys[a[0]] && cfg.keys[a[0]].indexOf(k2) > -1 && a[0] !== 'fire' && a[0] !== 'slow') emit(a[0]); });
   }, true);
   addEventListener('keyup', function (e) { var k = norm(e); down[k] = false; if (k === 'Shift') down.Shift = false; });
@@ -69,7 +80,22 @@
   }
 
   /* ---------- reading the controls each frame ---------- */
-  function read() {
+  function readSeat(slot) {
+    var d = seats[slot], o = { fw: 0, st: 0, rt: 0, fire: false, slow: false, fieldCentric: cfg.set.fieldCentric };
+    if (d === 'keys' || d === 'keys2') {
+      var H = function (a) { return d === 'keys2' ? !!down[KEYS2[a]] : !!down[(cfg.keys[a] || [])[0]]; };
+      o.fw = H('fwd') - H('back'); o.st = H('right') - H('left'); o.rt = H('rotR') - H('rotL'); o.fire = H('fire'); o.slow = d === 'keys' && H('slow');
+    } else {
+      var p = pads()[+String(d).slice(3)]; if (!p) return o;
+      var B = function (a) { return (cfg.pad[a] || []).some(function (i) { var b = p.buttons[i]; return b && (b.pressed || b.value > .5); }); };
+      o.fw = -dz(p.axes[1] || 0) * (cfg.set.invertY ? -1 : 1); o.st = dz(p.axes[0] || 0); o.rt = dz(p.axes[2] || 0); if (cfg.set.layout === 'arcade') { var q = o.st; o.st = o.rt; o.rt = q; }
+      o.fire = B('fire'); o.slow = B('slow'); var pv = padPrev[slot] = padPrev[slot] || {};
+      ['target', 't1', 't2', 't3', 'pause'].forEach(function (n) { var h = B(n); if (h && !pv[n]) emit(n, slot); pv[n] = h; });
+    }
+    return o;
+  }
+  function read(slot) {
+    if (seats) return readSeat(slot || 0);
     pollPad();
     var fw = (keyHeld('fwd') ? 1 : 0) - (keyHeld('back') ? 1 : 0), st = (keyHeld('right') ? 1 : 0) - (keyHeld('left') ? 1 : 0), rt = (keyHeld('rotR') ? 1 : 0) - (keyHeld('rotL') ? 1 : 0);
     var fire = keyHeld('fire') || padHeld('fire'), slow = keyHeld('slow') || padHeld('slow'), usedPad = false;
@@ -80,11 +106,12 @@
       var lt = pad.buttons[6] ? pad.buttons[6].value : 0; if (lt > .3 && !cfg.pad.slow) slow = true;
       if (Math.abs(pf) > Math.abs(fw)) { fw = pf; usedPad = true; } if (Math.abs(ps) > Math.abs(st)) { st = ps; usedPad = true; } if (Math.abs(pr) > Math.abs(rt)) { rt = pr; usedPad = true; }
     }
+    if (axes) { if (Math.abs(axes.fw) > Math.abs(fw)) fw = axes.fw; if (Math.abs(axes.st) > Math.abs(st)) st = axes.st; if (Math.abs(axes.rt) > Math.abs(rt)) rt = axes.rt; }
     lastRead = { fw: fw, st: st, rt: rt, fire: !!fire, slow: !!slow, pad: usedPad, fieldCentric: cfg.set.fieldCentric };
     return lastRead;
   }
-  function rumble(strength, ms) {
-    if (!cfg.set.rumble) return; var p = getPad(); if (!p || !p.vibrationActuator || !p.vibrationActuator.playEffect) return;
+  function rumble(strength, ms, slot) {
+    if (!cfg.set.rumble) return; var p = seats ? pads()[+String(seats[slot || 0]).slice(3)] : getPad(); if (!p || !p.vibrationActuator || !p.vibrationActuator.playEffect) return;
     try { p.vibrationActuator.playEffect('dual-rumble', { duration: ms || 120, strongMagnitude: Math.min(1, strength), weakMagnitude: Math.min(1, strength * .7) }); } catch (e) {}
   }
 
@@ -154,6 +181,7 @@
   if (root) render();
 
   window.bbInput = {
+    seats: function (l) { seats = l; padPrev = {}; down = {}; }, pads: pads, axes: function (a) { axes = a; }, poll: function () { if (seats) seats.forEach(function (d, i) { if (d.indexOf('pad') === 0) readSeat(i); }); else pollPad(); },
     read: read, on: function (fn) { listeners.push(fn); }, rumble: rumble, virtual: function (a, v) { virt[a] = v; }, fire: emit,
     get settings() { return cfg.set; }, get connected() { return !!getPad(); }, label: function (a) { var k = (cfg.keys[a] || [])[0]; return k ? nice(k) : '—'; },
     setDevice: function (d) { cfg.set.device = d; save(); render(); }, get device() { return cfg.set.device || 'auto'; },
