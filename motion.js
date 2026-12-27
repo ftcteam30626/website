@@ -63,16 +63,16 @@
 
   /* ---------- cards: gold spotlight, and a tilt on the compact ones ---------- */
   if (fine) {
-    var TILT = '.figs>div,.names>li,.cols>div,.run .game,.d-card,.sec figure';
+    var TILT = '.figs>div,.names>li,.run .game,.d-card';
     document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest(TILT + ',.list>li,.row,.time>li,.panel,.garage li'); if (!c || playing()) return;
+      var c = e.target.closest && e.target.closest(TILT + ',.cols>div,.list>li,.row,.time>li,.panel,.garage li'); if (!c || playing()) return;
       if (!c.classList.contains('lit')) {
         c.classList.add('lit'); if (getComputedStyle(c).position === 'static') c.style.position = 'relative'; c.appendChild(el('i', 'glow'));
         c.addEventListener('pointerleave', function () { c.style.transform = ''; });
       }
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-      if (c.matches(TILT)) c.style.transform = 'perspective(900px) rotateX(' + (.5 - y) * 7 + 'deg) rotateY(' + (x - .5) * 9 + 'deg) translateY(-6px)';
+      if (c.matches(TILT)) c.style.transform = 'perspective(900px) rotateX(' + (.5 - y) * 3 + 'deg) rotateY(' + (x - .5) * 4 + 'deg) translateY(-3px)';
     }, { passive: true });
   }
 

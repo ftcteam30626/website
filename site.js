@@ -7,9 +7,17 @@
     var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
     var paint = function () { var d = root.getAttribute('data-theme') === 'dark', l = d ? 'Switch to light mode' : 'Switch to dark mode'; tb.innerHTML = d ? SUN : MOON; tb.setAttribute('aria-label', l); tb.title = l; };
     tb.type = 'button'; tb.className = 'theme-btn'; paint();
-    tb.addEventListener('click', function () {
+    var flip = function () {
       var d = root.getAttribute('data-theme') !== 'dark'; if (d) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
       try { localStorage.setItem('fob-theme', d ? 'dark' : 'light'); } catch (e) {} paint();
+    };
+    tb.addEventListener('click', function () {
+      if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+      var r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('theme-wipe');
+      var t = document.startViewTransition(flip), done = function () { root.classList.remove('theme-wipe'); };
+      t.ready.then(function () { root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }); }, function () {});
+      t.finished.then(done, done);
     });
     bar.appendChild(tb);
   }

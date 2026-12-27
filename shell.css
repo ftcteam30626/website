@@ -69,28 +69,24 @@ body{animation:none}
 .dsim-sec .sec-h h2::before,.dsim-sec .sec-h h2::after{content:none}
 
 /* ---------- motion ---------- */
-.top{border-image:linear-gradient(90deg,#7a1620,#f5b92e,#7a1620) 1;animation:ribbon 8s linear infinite}
-@keyframes ribbon{0%,100%{filter:none}50%{filter:saturate(1.15)}}
-.hero,.head{position:relative;overflow:hidden;animation:drift 14s linear infinite}
-.sec.dsim-sec{position:relative;overflow:hidden;animation:drift 14s linear infinite}
-@keyframes drift{to{background-position:56px 97px}}
+.hero,.head,.sec.dsim-sec{position:relative;overflow:hidden}
 .hero-in,.head>.wrap,.dsim-sec>.wrap{position:relative;z-index:1}
 .bee{position:absolute;left:0;top:0;width:54px;z-index:2;pointer-events:none;animation:fly 17s linear infinite}.bee>span{display:block;animation:bob .9s ease-in-out infinite alternate}.bee svg{display:block;width:100%;height:auto;transform:scaleX(-1)}.bee .wing{fill:#fff;stroke:#33201c;stroke-width:1.5;opacity:.85;transform-origin:34px 22px;animation:flap .12s linear infinite alternate}
-.bee.b0{top:12%}.bee.b1{top:68%;width:38px;animation-duration:23s;animation-delay:-9s}.bee.b2{top:42%;width:30px;animation-duration:29s;animation-delay:-19s}
-@keyframes fly{0%{left:-8%;margin-top:0}25%{margin-top:34px}50%{margin-top:-18px}75%{margin-top:26px}100%{left:104%;margin-top:0}}
+.bee.b0{top:12%}.bee.b1{top:68%;width:38px;animation-duration:23s;animation-delay:-9s}
+@keyframes fly{0%{transform:translate(-8vw,0)}25%{transform:translate(20vw,34px)}50%{transform:translate(48vw,-18px)}75%{transform:translate(76vw,26px)}100%{transform:translate(108vw,0)}}
 @keyframes bob{to{transform:translateY(-9px) rotate(-7deg)}}@keyframes flap{to{transform:scaleY(.55)}}
-.hero-text>*{animation:popIn .7s cubic-bezier(.34,1.5,.64,1) both}.hero-text>*:nth-child(2){animation-delay:.1s}.hero-text>*:nth-child(3){animation-delay:.2s}.hero-text>*:nth-child(4){animation-delay:.3s}
-.head h1,.head .lead{animation:popIn .7s cubic-bezier(.34,1.5,.64,1) both}.head .lead{animation-delay:.12s}
-.pop-in{animation:popIn .65s cubic-bezier(.34,1.5,.64,1) both}
-@keyframes popIn{from{opacity:0;transform:translateY(34px) scale(.93)}}
-.btn:hover,.theme-btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn,.theme-btn,.figs div,.list>li,.people img,.wall img,.pics img,.part img,.d-card{transition:transform .25s cubic-bezier(.34,1.6,.64,1),box-shadow .25s}
-.figs div:hover{transform:translateY(-8px) rotate(-1.5deg)}.list>li:hover{transform:translateX(10px)}.people img:hover{transform:translateY(-8px) rotate(2deg)}.wall img:hover,.pics img:hover{transform:scale(1.04) rotate(-1deg)}
-.mark img:hover{animation:wiggle .6s}@keyframes wiggle{25%{transform:rotate(-18deg)}60%{transform:rotate(14deg)}}
+.hero-text>*{animation:popIn .6s cubic-bezier(.2,.8,.2,1) both}.hero-text>*:nth-child(2){animation-delay:.1s}.hero-text>*:nth-child(3){animation-delay:.2s}.hero-text>*:nth-child(4){animation-delay:.3s}
+.head h1,.head .lead{animation:popIn .6s cubic-bezier(.2,.8,.2,1) both}.head .lead{animation-delay:.12s}
+.pop-in{animation:popIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popIn{from{opacity:0;transform:translateY(18px)}}
+.btn:hover,.theme-btn:hover{transform:translateY(-2px)}.btn,.theme-btn,.figs div,.list>li,.wall img,.pics img,.part img,.d-card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.figs div:hover{transform:translateY(-4px)}.list>li:hover{transform:translateX(4px)}.wall img:hover,.pics img:hover{transform:scale(1.02)}
+@keyframes wiggle{25%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
 .vs{display:flex;align-items:flex-end;gap:5px;height:54px;margin-bottom:.3rem}.vs i{width:18px;border-radius:6px 6px 0 0;background:var(--maroon);transform-origin:bottom;animation:vsUp 1s var(--d) cubic-bezier(.34,1.5,.64,1) both}.vs i+i{background:var(--rule)}@keyframes vsUp{from{transform:scaleY(0)}}
 :root[data-theme="dark"] .vs i{background:var(--honey)}:root[data-theme="dark"] .vs i+i{background:var(--rule)}
 @media (max-width:560px){.vs{display:none}}
 .dsim .d-card{position:relative}.d-ic{display:block;width:52px;height:52px;margin:0 0 .5rem;padding:9px;border-radius:16px;background:var(--surface);color:var(--accent)!important}.d-ic svg{display:block;width:100%;height:100%;overflow:visible}
-.dsim .d-card:hover{transform:translateY(-8px) rotate(-1deg)}.d-card:hover .d-ic{animation:wiggle .6s}
+.dsim .d-card:hover{transform:translateY(-4px)}.d-card:hover .d-ic{animation:wiggle .6s}
 .ic-spin{transform-origin:24px 24px;animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.ic-zap{animation:zap 1.6s ease-in-out infinite}@keyframes zap{50%{fill:var(--honey)}}.ic-eye{animation:look 3s ease-in-out infinite}@keyframes look{30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}.ic-rock{transform-origin:24px 24px;animation:rock 2.4s ease-in-out infinite}@keyframes rock{50%{transform:rotate(30deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bee{display:none}}
 /* no bees over a match or its results, and full-window mode stays above the header */
@@ -104,4 +100,3 @@ body{animation:none}
 html.fobc-on .fobc{opacity:1}html.fobc-on,html.fobc-on *{cursor:none!important}
 html.fobc-on.fobc-native .fobc{opacity:0}html.fobc-on.fobc-native,html.fobc-on.fobc-native *{cursor:auto!important}
 .progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#7a1620,#f5b92e);z-index:201;pointer-events:none}
-.btn{position:relative;overflow:hidden}.btn::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}.btn:hover::after{left:130%}

@@ -29,7 +29,7 @@
   icons();
 
   document.querySelectorAll('.hero,.head,.dsim-sec').forEach(function (host) {
-    for (var i = 0; i < (host.classList.contains('hero') ? 3 : 2); i++) {
+    for (var i = 0; i < (host.classList.contains('hero') ? 2 : 1); i++) {
       var b = document.createElement('span'); b.className = 'bee b' + i; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<span>' + BEE + '</span>'; host.appendChild(b);
     }
   });
@@ -63,7 +63,7 @@
       el.querySelectorAll('dd,b').forEach(count);
     });
   }, { threshold: .15 });
-  document.querySelectorAll('.figs>div,.list>li,.people>li,.time>li,.sec figure,.sec-h,.names>li,.run .game,.cols>div,.scroll').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('.figs>div,.list>li,.time>li,.names>li,.run .game,.cols>div,.scroll').forEach(function (el) { io.observe(el); });
 
   /* plain numbers count up; anything else is left alone */
   function count(el) {
