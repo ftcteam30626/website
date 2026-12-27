@@ -1,0 +1,135 @@
+/* Readability, team colours, soft edges, coloured shadows and the newer effects. */
+/* slashed zeros: only the "0" comes from Atkinson Hyperlegible, every other letter stays as it was */
+:root{--font:'Atkinson Hyperlegible','Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--display:'Atkinson Hyperlegible','Bricolage Grotesque','Figtree',system-ui,sans-serif;font-variant-numeric:slashed-zero}
+:root{--shade:0 8px 24px -10px rgba(122,22,32,.45)}
+:root[data-theme="dark"]{--soft:#cdbfb4;--shade:0 10px 28px -12px rgba(190,40,55,.55)}
+html{overflow-x:clip}body{overflow-x:clip;font-weight:500}
+p,li,td,figcaption,label,small{font-weight:500}
+.team .pk-foot,.team .pk-foot span{font-size:.78rem}
+
+/* one line per button */
+.btn,.d-btn,.d-card>b,.seg button,.theme-btn,.menu a{white-space:nowrap}
+
+/* coloured shadows */
+.figs div,.list>li,.names li,.panel,.dsim,.pics img,.wall img,.people img,.scroll,.timeline li{box-shadow:var(--shade)}
+.lit:hover{box-shadow:0 18px 34px -10px rgba(190,40,55,.6),0 0 0 1px rgba(245,185,46,.5)}
+.btn:hover{box-shadow:0 10px 24px -8px rgba(245,185,46,.6)}
+
+/* soft gradients in place of hard stripes */
+.top{border:0;border-image:none;box-shadow:0 10px 26px -14px rgba(245,185,46,.55);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.hero,.head{border-bottom:0;box-shadow:inset 0 -46px 46px -30px rgba(245,185,46,.3)}
+.ticker{border-bottom:0;box-shadow:0 8px 20px -10px rgba(245,185,46,.45)}
+.foot{border-top:0;background:linear-gradient(180deg,rgba(245,185,46,.22),rgba(245,185,46,0) 150px),#5c101a}
+
+/* keyboard outline stays visible */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f5b92e;outline-offset:3px}
+
+/* film grain */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:99990;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .35 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html:has(#app.playing) .grain{display:none}
+
+/* photos open through a growing circle */
+.mo .wipe img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1),scale 1.6s cubic-bezier(.2,1,.3,1),transform .3s}
+.mo .wipe.seen img{clip-path:circle(75% at 50% 50%)}
+
+/* lines rise one by one */
+p.wait{opacity:0}
+.lw{display:inline-block;animation:lineUp .7s cubic-bezier(.2,1,.3,1) both}
+@keyframes lineUp{from{opacity:0;transform:translateY(.9em)}}
+
+/* curved line above the footer */
+.arc{display:block;width:100%;height:auto;margin:0 0 -.5rem}
+.arc text{font:800 clamp(17px,2.2vw,28px) var(--display);fill:#ffd06a;letter-spacing:.04em}
+
+/* link preview */
+.peek{position:fixed;z-index:99980;width:300px;aspect-ratio:1200/630;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;translate:0 6px;background:#160a0c;border:1px solid rgba(245,185,46,.6);box-shadow:0 18px 40px -12px rgba(190,40,55,.7);transition:opacity .22s,translate .22s,visibility .22s}
+.peek.on{opacity:1;visibility:visible;translate:0 0}.peek img{width:100%;height:100%;display:block}
+
+/* header tucks away, logo becomes the menu */
+.top.tucked{transform:translateY(-110%);box-shadow:none}
+.orb{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:150;width:58px;height:58px;border-radius:50%;border:2px solid #f5b92e;background:#5c101a;padding:0;cursor:pointer;box-shadow:0 10px 26px -6px rgba(190,40,55,.75);opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .25s,transform .25s cubic-bezier(.3,1.5,.5,1),visibility .25s}
+.orb.show{opacity:1;visibility:visible;transform:none}
+.orb img{position:absolute;inset:8px;width:38px;height:38px;transition:opacity .25s,transform .35s}
+.orb i{position:absolute;left:16px;top:26px;width:22px;height:3px;border-radius:2px;background:#ffd06a;opacity:0;transition:opacity .25s,transform .35s}
+.orb.open img{opacity:0;transform:rotate(180deg) scale(.4)}.orb.open i{opacity:1;transform:rotate(45deg)}.orb.open i+i{transform:rotate(-45deg)}
+.orb-menu{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px);z-index:150;display:grid;grid-template-columns:1fr 1fr;gap:.2rem;width:min(300px,calc(100vw - 32px));max-height:70vh;overflow:auto;padding:.7rem;border-radius:18px;background:var(--surface);border:1px solid rgba(245,185,46,.5);box-shadow:0 20px 44px -12px rgba(190,40,55,.7);opacity:0;visibility:hidden;translate:0 10px;transition:opacity .22s,translate .22s,visibility .22s}
+.orb-menu.open{opacity:1;visibility:visible;translate:0 0}
+.orb-menu a{padding:.65rem .7rem;border-radius:10px;color:var(--text);text-decoration:none;font-weight:700;white-space:nowrap}
+.orb-menu a:hover,.orb-menu a[aria-current]{background:var(--inset);color:var(--accent)}
+html:has(#app.playing) .orb,html:has(#app.playing) .orb-menu{display:none}
+
+/* section titles that stick */
+.sec-h.stick{position:sticky;top:-.1px;z-index:20;padding-top:.75rem;margin-top:-.75rem}
+.sec-h.stick h2{padding-top:.2rem;transition:box-shadow .25s,background-color .25s}
+.sec-h.stick p{transition:opacity .25s}
+.sec-h.stick.stuck h2{background-color:var(--stick-bg);box-shadow:0 0 0 100vmax var(--stick-bg);clip-path:inset(-14px -100vmax -12px -100vmax)}
+.sec-h.stick.stuck{background:linear-gradient(var(--stick-bg),var(--stick-bg)) top/100% .8rem no-repeat}
+.sec-h.stick.stuck{pointer-events:none}.sec-h.stick.stuck p{opacity:0;visibility:hidden}
+@media (max-height:560px){.sec-h.stick{position:static}}
+
+/* scroll video */
+.scrub{height:320vh;height:320svh;position:relative}
+.scrub-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;width:min(var(--page),100% - 2*var(--gutter));margin:0 auto}
+.scrub h2{margin:0}.scrub p{margin:.3rem 0 0;color:var(--soft)}
+.scrub canvas{display:block;width:min(100%,121svh);height:auto;aspect-ratio:16/9;align-self:center;border-radius:18px;background:#160a0c;box-shadow:0 26px 60px -24px rgba(190,40,55,.8)}
+.scrub-bar{height:5px;border-radius:3px;background:var(--rule);overflow:hidden}.scrub-bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#7a1620,#f5b92e)}
+.scrub.still{height:auto;padding:3rem 0}.scrub.still .scrub-pin{position:static;height:auto}.scrub.still .scrub-bar{display:none}
+
+/* no sideways scrolling: tables shrink to fit a phone */
+@media (max-width:640px){
+  .scroll{overflow:visible}.scroll table{min-width:0;width:100%;table-layout:auto;font-size:.82rem}
+  .scroll th,.scroll td{padding:.45rem .2rem;overflow-wrap:break-word}
+}
+@media (prefers-reduced-motion:reduce){.top,.orb,.orb-menu,.peek{transition:none}p.wait{opacity:1}}
+/* simulator tabs wrap instead of scrolling */
+.dsim .d-nav{flex-wrap:wrap;overflow:visible}
+.dsim .d-nav button{white-space:nowrap}
+/* room under the footer so the floating logo never covers the last line */
+.foot{padding-bottom:64px}
+/* "passed" and "in range" in team gold instead of green */
+.mb-in.ok,.ct-pad.on,.cp-res.win{border-color:#f5b92e;background:rgba(245,185,46,.12)}
+.mb-in li b,.mb-ac i,.cp-insp li b,.cp-stamp{color:#ffd06a}.cp-stamp,.cp-tl li.done{border-color:#f5b92e}
+.mb-g i,.cp-packs b,.g-tele .tl i b,.g-tele .tl i b.rdy{background:#f5b92e}
+.d-game .g-tgt.good{border-color:#f5b92e}
+.dsim svg [fill="#6bd48a"]{fill:#ffd06a}.dsim svg [stroke="#6bd48a"]{stroke:#ffd06a}
+
+/* home team: one stack of faces that opens out on hover or keyboard focus */
+.avs{--d:clamp(76px,9vw,112px);list-style:none;margin:0;padding:12px 0 4.2rem;display:flex;width:max-content;max-width:100%}
+.avs li{position:relative;width:var(--d);flex:0 0 var(--d);transition:margin .45s cubic-bezier(.3,1.25,.4,1)}
+.avs li+li{margin-left:calc(var(--d) * -.38)}
+.avs a{display:block;color:var(--text);text-decoration:none;border-radius:50%}
+.avs img{display:block;width:var(--d);height:var(--d);border-radius:50%;object-fit:cover;object-position:50% 12%;background:var(--surface);border:3px solid var(--honey);box-shadow:0 0 0 3px var(--bg),var(--shade);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.avs b,.avs span{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.avs b{top:calc(var(--d) + .6rem);font-size:1rem}.avs span{top:calc(var(--d) + 2rem);font-size:.78rem;color:var(--soft)}
+.avs:hover li+li,.avs:focus-within li+li{margin-left:clamp(8px,2.4vw,34px)}
+.avs:hover b,.avs:hover span,.avs:focus-within b,.avs:focus-within span{opacity:1}
+.avs li:hover,.avs li:focus-within{z-index:2}
+.avs li:hover img,.avs a:focus-visible img{transform:translateY(-8px) scale(1.08)}
+/* phones and touch screens have no hover, so everyone is already spread out */
+@media (hover:none),(max-width:860px){
+  .avs{--d:72px;width:100%;flex-wrap:wrap;justify-content:center;gap:4.4rem 1.6rem}
+  .avs li,.avs li+li,.avs:hover li+li,.avs:focus-within li+li{margin-left:0}
+  .avs b,.avs span{opacity:1}
+  .avs b{font-size:.95rem}.avs span{font-size:.7rem;white-space:normal;width:calc(var(--d) + 1.4rem);text-align:center;line-height:1.3}
+}
+@media (prefers-reduced-motion:reduce){.avs li,.avs img{transition:none}}
+
+/* ---------- page, theme and menu transitions ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* moving between pages: the header stays put and the rest fades over */
+  @view-transition{navigation:auto}
+  .top{view-transition-name:site-top}
+  ::view-transition-old(root){animation:vt-out .18s ease both}
+  ::view-transition-new(root){animation:vt-in .34s cubic-bezier(.2,.8,.2,1) .06s both}
+  .orb-menu.open a,.menu.open a{animation:link-in .32s cubic-bezier(.2,.8,.2,1) both}
+  .orb-menu a:nth-child(2),.menu a:nth-child(2){animation-delay:.02s}.orb-menu a:nth-child(3),.menu a:nth-child(3){animation-delay:.04s}
+  .orb-menu a:nth-child(4),.menu a:nth-child(4){animation-delay:.06s}.orb-menu a:nth-child(5),.menu a:nth-child(5){animation-delay:.08s}
+  .orb-menu a:nth-child(6),.menu a:nth-child(6){animation-delay:.1s}.orb-menu a:nth-child(7),.menu a:nth-child(7){animation-delay:.12s}
+  .orb-menu a:nth-child(n+8),.menu a:nth-child(n+8){animation-delay:.14s}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;translate:0 10px}}
+@keyframes link-in{from{opacity:0;translate:0 8px}}
+/* light and dark: the new colours open in a circle from the button */
+.theme-wipe .top{view-transition-name:none}
+.theme-wipe::view-transition-old(root),.theme-wipe::view-transition-new(root){animation:none;mix-blend-mode:normal}
