@@ -159,6 +159,7 @@
     var c = cv.getContext('2d'), S = cv.width / 144, mx = Math.max.apply(null, A.heat) || 1, i; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#2a2a2e'; c.fillRect(0, 0, cv.width, cv.height); c.scale(S, S);
     for (i = 0; i < 144; i++) if (A.heat[i]) { c.fillStyle = 'rgba(227,172,69,' + (.08 + .72 * Math.sqrt(A.heat[i] / mx)).toFixed(2) + ')'; c.fillRect((i % 12) * 12, Math.floor(i / 12) * 12, 12, 12); }
     c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(47, 51, 2, 40); c.fillRect(71, 51, 2, 40); c.fillRect(95, 51, 2, 40); TEAMS.forEach(function (t) { var z = X.LZ[t]; c.strokeStyle = X.COL[t]; c.lineWidth = 1.4; c.strokeRect(z.x, z.y, z.w, z.h); }); X.FL.forEach(function (f) { c.fillStyle = '#c77ba0'; c.beginPath(); c.arc(f.x, f.y, 4, 0, 7); c.fill(); });
+    r.ev.forEach(function (e) { if (e.k !== 'foul' || e.id !== A.id || !e.sx) return; c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(e.sx, e.sy - 4); c.lineTo(e.sx + 4, e.sy + 3); c.lineTo(e.sx - 4, e.sy + 3); c.fill(); });
     A.hits.forEach(function (e) { c.fillStyle = '#fff'; c.beginPath(); c.arc(e.sx, e.sy, 2, 0, 7); c.fill(); }); c.strokeStyle = '#ff6b62'; c.lineWidth = 1.3; A.miss.forEach(function (e) { c.beginPath(); c.moveTo(e.sx - 2, e.sy - 2); c.lineTo(e.sx + 2, e.sy + 2); c.moveTo(e.sx + 2, e.sy - 2); c.lineTo(e.sx - 2, e.sy + 2); c.stroke(); });
   }
   function renderAnalysis(r, id) {
@@ -170,7 +171,7 @@
     h += '<h3>Chance to win</h3><canvas class="an-chart" id="an-chart" tabindex="0" aria-label="Chance to win over the match. Select a point to watch it."></canvas><p class="an-cap">Hexagons are HIVE tips and triangles are fouls. Click the graph to watch that moment.</p>';
     var sw = swings(r, side); if (sw.length) h += '<ul class="an-list">' + sw.map(function (s) { return '<li><b class="' + (s.d > 0 ? 'up' : 'dn') + '">' + (s.d > 0 ? '+' : '−') + Math.abs(Math.round(s.d * 100)) + '%</b><span>' + esc(s.h) + '</span>' + jump(s.t) + '</li>'; }).join('') + '</ul>';
     h += '<h3>What cost points</h3>' + (A.costs.length ? '<ul class="an-list">' + A.costs.slice(0, 4).map(function (c) { return '<li><b class="dn">−' + Math.max(1, Math.round(c.p)) + '</b><span>' + esc(c.h) + '<small>' + c.a + '</small></span>' + (c.t != null ? jump(c.t) : '') + '</li>'; }).join('') + '</ul><p class="an-cap">Missed shots and time are estimates. Fouls and parking are exact.</p>' : '<p class="an-cap">Nothing. A clean match.</p>');
-    h += '<div class="an-two"><div><h3>Driving</h3><dl class="an-st">' + [['Points created', wh(A.pts), cmp(A.pts, 'pts', 1, wh)], ['Shooting', A.shots ? A.made + ' of ' + A.shots + ' (' + pc(A.acc) + ')' : 'No shots', A.shots ? cmp(A.acc, 'acc', 1, pc) : ''], ['Pick up to shot', A.cyc == null ? 'No cycles' : sec(A.cyc), cmp(A.cyc, 'cyc', 0, sec)], ['HIVE tips finished', A.tips, ''], ['Standing still', Math.round(A.idle) + ' s', cmp(A.idle, 'idle', 0, function (v) { return Math.round(v) + ' s'; })], ['Distance driven', Math.round(A.dist / 12) + ' ft', '']].map(function (q) { return '<div><dt>' + q[0] + '</dt><dd>' + q[1] + q[2] + '</dd></div>'; }).join('') + '</dl></div><div><h3>Where you drove</h3><canvas id="an-heat" width="288" height="288" aria-label="Map of time spent on the field with shots marked"></canvas><p class="an-cap">Brighter means more time. Dots scored, crosses missed.</p></div></div>';
+    h += '<div class="an-two"><div><h3>Driving</h3><dl class="an-st">' + [['Points created', wh(A.pts), cmp(A.pts, 'pts', 1, wh)], ['Shooting', A.shots ? A.made + ' of ' + A.shots + ' (' + pc(A.acc) + ')' : 'No shots', A.shots ? cmp(A.acc, 'acc', 1, pc) : ''], ['Pick up to shot', A.cyc == null ? 'No cycles' : sec(A.cyc), cmp(A.cyc, 'cyc', 0, sec)], ['HIVE tips finished', A.tips, ''], ['Standing still', Math.round(A.idle) + ' s', cmp(A.idle, 'idle', 0, function (v) { return Math.round(v) + ' s'; })], ['Distance driven', Math.round(A.dist / 12) + ' ft', '']].map(function (q) { return '<div><dt>' + q[0] + '</dt><dd>' + q[1] + q[2] + '</dd></div>'; }).join('') + '</dl></div><div><h3>Where you drove</h3><canvas id="an-heat" width="288" height="288" aria-label="Map of time spent on the field with shots marked"></canvas><p class="an-cap">Brighter means more time. Dots scored, crosses missed, triangles fouls.</p></div></div>';
     box.innerHTML = h; heatmap($('an-heat'), r, A); var cv = $('an-chart'); requestAnimationFrame(function () { chart(cv, r, side); }); cv.onclick = function (e) { var q = cv.getBoundingClientRect(); openReplay(r, (e.clientX - q.left) / q.width * dur(r)); }; return A;
   }
   function jump(t) { return '<button type="button" class="d-btn" data-jump="' + Math.max(0, t - 3).toFixed(1) + '">Watch</button>'; }
@@ -267,16 +268,16 @@
   };
   H.new = function (G) {
     var c = X.cfg; if (!X.playing) return; rec = null;
-    if (G.mode !== 'free') newRec(G);
+    if (G.mode !== 'free' && !(c && c.online)) newRec(G);
     if (!(c && c.watch) && G.mode !== 'free') { track = { n: 0, d: [], sc: [] }; ghost(ghosts[gKey(G)]); }
   };
-  H.event = function (e) { if (e.k === 'shot' && X.G.robots[e.id].human) X.snd('shot'); if (e.k === 'score' && X.G.robots[e.id] && X.G.robots[e.id].human) X.snd('score'); };
+  H.event = function (e) { if (X.G.resim) return; if (e.k === 'shot' && X.G.robots[e.id].human) X.snd('shot'); if (e.k === 'score' && X.G.robots[e.id] && X.G.robots[e.id].human) X.snd('score'); };
   H.step = function () { var G = X.G; if (rec) while (G.t >= nextT) { sample(G); nextT += 1 / HZ; } trackStep(G); };
   H.last = function () { if (rec) sample(X.G); };
   H.finish = function (o) {
     if (!rec) return; rec.meta.red = o.red.total; rec.meta.blue = o.blue.total; rec.wp[rec.wp.length - 1] = o.res === 'red' ? 1 : o.res === 'blue' ? 0 : .5; lastRec = pack(rec); rec = null; dbSave(lastRec); var c = X.cfg || {}, note = '';
     var mine = o.side === 'red' ? o.red.total : o.blue.total, theirs = o.side === 'red' ? o.blue.total : o.red.total;
-    if (!c.watch) { var A = analyse(lastRec, 0), hs = store('bb-hist') || []; hs.push({ t: lastRec.meta.date, pts: Math.round(A.pts), acc: A.shots ? +A.acc.toFixed(2) : null, cyc: A.cyc, idle: Math.round(A.idle) }); store('bb-hist', hs.slice(-30)); if (keepGhost(gKey(X.G), mine, function (a, b) { return a > b; })) note = 'New best score. It is now your ghost.'; }
+    if (!c.watch && !c.lab) { var A = analyse(lastRec, 0), hs = store('bb-hist') || []; hs.push({ t: lastRec.meta.date, pts: Math.round(A.pts), acc: A.shots ? +A.acc.toFixed(2) : null, cyc: A.cyc, idle: Math.round(A.idle) }); store('bb-hist', hs.slice(-30)); if (keepGhost(gKey(X.G), mine, function (a, b) { return a > b; })) note = 'New best score. It is now your ghost.'; }
     $('g-xp').textContent = note; track = null; ghost(null); X.draw3d && X.T3 && X.opts.view3d && X.draw3d(.016);
   };
   H.menu = function () { closeReplay(true); rec = null; track = null; ghost(null); $('g-pause').classList.remove('show'); fill(false); };
@@ -301,12 +302,25 @@
   $('g-camsel').addEventListener('change', function () { X.cam = this.value; this.blur(); });
   H.hud = function (rt, bt) {
     var G = X.G, c = $('g-chip'); hud2(G, rt, bt);
+    keys(G);
     if (gh && gh.sc && !G.over) { var s = gh.sc[Math.min(gh.sc.length - 1, Math.floor(G.t))], d = X.tally(X.side).total - s; $('g-delta').textContent = d === 0 ? 'Level with your best' : Math.abs(d) + (d > 0 ? ' ahead of' : ' behind') + ' your best'; $('g-delta').className = 'g-delta show ' + (d < 0 ? 'dn' : 'up'); return; }
     $('g-delta').className = 'g-delta';
   };
+  /* ---------- how to drive, shown while a match gets going ---------- */
+  var keysHtml = null;
+  function keys(G) {
+    var el = $('g-keys'), show = !G.over && !G.replay && G.me.human && G.t < 8;
+    el.classList.toggle('show', show); if (!show) return;
+    var k = function (a) { return '<kbd>' + esc(I.label(a).split(' / ')[0]) + '</kbd>'; }, tank = G.me.b.dt === 'tank';
+    var h = I.connected ? 'Left stick drives, right stick turns, right trigger shoots'
+      : touch ? 'Left stick drives, right stick turns'
+      : k('fwd') + k('left') + k('back') + k('right') + ' drive ' + k('rotL') + k('rotR') + ' turn ' + k('fire') + ' shoot';
+    if (tank && !I.connected && !touch) h = k('fwd') + k('back') + ' drive ' + k('left') + k('right') + ' turn ' + k('fire') + ' shoot';
+    if (h !== keysHtml) el.innerHTML = keysHtml = h;
+  }
   /* ---------- pause ---------- */
   var pollI = 0;
-  function pause(on) { var G = X.G; if (!X.playing || !G || G.over || RP) return; G.paused = on === undefined ? !G.paused : on; $('g-pause').classList.toggle('show', G.paused); clearInterval(pollI); if (G.paused) { pollI = setInterval(I.poll, 60); $('pz-go').focus(); } }
+  function pause(on) { var G = X.G; if (!X.playing || !G || G.over || RP || (X.cfg && X.cfg.online)) return; G.paused = on === undefined ? !G.paused : on; $('g-pause').classList.toggle('show', G.paused); clearInterval(pollI); if (G.paused) { pollI = setInterval(I.poll, 60); $('pz-go').focus(); } }
   H.pause = function () { pause(); };
   document.addEventListener('visibilitychange', function () { if (document.hidden && X.G && X.G.mode !== 'free') pause(true); });
 

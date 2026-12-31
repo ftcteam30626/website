@@ -1,0 +1,89 @@
+{
+ "source": "FTCScout REST API, https://api.ftcscout.org, 2026 season",
+ "fetched": "2026-12-30",
+ "firstMatchDay": "2026-10-22",
+ "lastMatchDay": "2026-12-29",
+ "events": 252,
+ "matches": 6382,
+ "alliances": 12596,
+ "note": "Sample of official qualifiers, league meets, league tournaments and championships. Matches with a no-show or disqualification are left out. Totals exclude penalty points. easy is the typical alliance (40th to 60th percentile by score); normal is a good one (85th to 95th percentile); hard is the 90th percentile at championship events, measure by measure.",
+ "percentiles": {
+  "at": [
+   10,
+   25,
+   50,
+   75,
+   90
+  ],
+  "total": [
+   24,
+   37,
+   53,
+   81,
+   120
+  ],
+  "auto": [
+   5,
+   8,
+   16,
+   31,
+   36
+  ],
+  "teleTips": [
+   0,
+   0,
+   1,
+   2,
+   4
+  ]
+ },
+ "levels": {
+  "easy": {
+   "range": [
+    47,
+    62
+   ],
+   "total": 53.68,
+   "auto": 17.7,
+   "autoTips": 0.34,
+   "teleTips": 0.99,
+   "cell": 3.01,
+   "garden": 1.47,
+   "flower": 0.14,
+   "leave": 1.5,
+   "autoPark": 1.28,
+   "endPark": 1.71,
+   "minors": 0.02,
+   "majors": 0.08
+  },
+  "normal": {
+   "range": [
+    102,
+    147
+   ],
+   "total": 121.44,
+   "auto": 34.5,
+   "autoTips": 1.11,
+   "teleTips": 3.6,
+   "cell": 2.35,
+   "garden": 1.29,
+   "flower": 0.23,
+   "leave": 1.65,
+   "autoPark": 1.46,
+   "endPark": 1.74,
+   "minors": 0.02,
+   "majors": 0.14
+  },
+  "hard": {
+   "total": 187,
+   "auto": 56,
+   "autoTips": 2,
+   "teleTips": 7,
+   "leave": 2,
+   "autoPark": 2,
+   "endPark": 2,
+   "minors": 0,
+   "majors": 0.1
+  }
+ }
+}

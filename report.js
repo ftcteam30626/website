@@ -117,7 +117,7 @@
   var finish = H.finish;
   H.finish = function (o) {
     finish(o); var r = P.rec; if (!r) return; var c = X.cfg || {}, id = Math.max(0, r.bots.findIndex(function (b) { return b.human && !b.slot; }));
-    var own = !c.watch && !c.players; last = { o: { red: o.red, blue: o.blue, ranked: !!c.ranked }, id: id, own: own, diff: X.diff };
+    var own = !c.watch && !c.players && !c.lab; last = { o: { red: o.red, blue: o.blue, ranked: !!c.ranked }, id: id, own: own, diff: X.diff };
     if (own) {
       var g = grade(r, id); grades.push({ t: r.meta.date, p: g.pct, m: r.meta.label, pts: Math.round(g.A.pts) }); grades = grades.slice(-40); store('bb-grades', grades);
     }

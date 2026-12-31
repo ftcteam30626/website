@@ -21,11 +21,14 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="sim-plus.css">
+<link rel="stylesheet" href="lab.css">
 
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="layout.css">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&text=0&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="wow.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +39,7 @@
     <nav class="menu" id="menu" aria-label="Main">
       <a href="team.html">Team</a>
       <a href="robot.html">Robot</a>
+      <a href="software.html">Software</a>
       <a href="events.html">Season</a>
       <a href="outreach.html">Outreach</a>
       <a href="gallery.html">Gallery</a>
@@ -50,34 +54,121 @@
 
 <section class="sec dsim-sec" style="padding:1.6rem 0 2rem">
   <div class="wrap">
-    <div class="sec-h"><h2>BioBuzz Simulator</h2><p>Build an FTC-legal robot from real parts and settings, then drive it on the official field. Everything runs on a rigid-body physics engine.</p></div>
     <div class="dsim" id="app">
-      
+      <div class="app-bar">
+        <button type="button" id="side-toggle" aria-label="Collapse the menu" aria-expanded="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <h1>BioBuzz Simulator</h1><span class="app-season">2026–27 season</span>
+        <button type="button" data-view="config" class="app-robot" title="Open the robot builder">Active robot: <b id="app-robot"></b></button>
+      </div>
       <div class="d-body">
-        <nav class="d-nav" aria-label="Simulator menu">
-          <button type="button" data-view="play" class="on">Play</button>
-          <button type="button" data-view="config">Build robot</button>
-          <button type="button" data-view="controls">Controls</button>
-          <button type="button" data-view="records">Records</button>
-          <button type="button" data-view="help">Guide</button>
+        <nav class="app-side" aria-label="Simulator menu">
+          <p>Workspace</p>
+            <button type="button" data-view="dashboard" class="on" title="Dashboard"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg><span>Dashboard</span></button>
+            <button type="button" data-view="config" title="Robot builder"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20l-4-4 8.500-8.5zM14.5 6.5A4 4 0 0 1 19 4l-2.500 3 1 2 2 .5 1.500-2"/></svg><span>Robot builder</span></button>
+            <button type="button" data-view="library" title="Robot library"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Robot library</span></button>
+          <p>Simulation</p>
+            <button type="button" data-view="play" title="Play a match"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Play a match</span></button>
+            <button type="button" data-view="lab" data-sub="path" title="Autonomous lab"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><span>Autonomous lab</span></button>
+            <button type="button" data-view="lab" data-sub="drills" title="Drills"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Drills</span></button>
+            <button type="button" data-view="lab" data-sub="online" title="Online"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/></svg><span>Online</span></button>
+          <p>Analysis</p>
+            <button type="button" data-view="matchlab" title="Match Lab"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12 16V7M16 16v-7"/></svg><span>Match Lab</span></button>
+            <button type="button" data-view="records" title="Records and replays"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Records and replays</span></button>
+          <button type="button" data-view="calibrate" title="Calibration"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Calibration</span></button>
+          <p>Resources</p>
+          <button type="button" data-view="field" title="Field reference"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg><span>Field reference</span></button>
+            <button type="button" data-view="help" title="Guide and rules"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span>Guide and rules</span></button>
+            <button type="button" data-view="controls" title="Controls"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l-1 5a2 2 0 0 1-3 0l-2-2H9l-2 2a2 2 0 0 1-3 0l-1-5a4 4 0 0 1 4-4zM8 11v3M6.500 12.500h3M15.500 12h.1M17.500 14h.1"/></svg><span>Controls</span></button>
         </nav>
         <div class="d-main">
-          <div data-pane="play">
-            <h3 class="d-h">Pick a mode</h3>
-            <p class="d-sub">A top-down and 3D recreation of the 2026–27 FIRST Tech Challenge game on the official field layout.</p>
-            <div class="d-lab">Practice</div>
-            <div class="d-cards">
-              <button type="button" class="d-card main" data-start="full"><b>Solo practice</b><span>Full 2:38 match with an AI partner against two opponents</span></button>
-              <button type="button" class="d-card" data-start="quick"><b>Quick match</b><span>A shorter 1:18 match</span></button>
-              <button type="button" class="d-card" data-start="free"><b>Free drive</b><span>No clock, no opponents. Learn the robot and the field.</span></button>
-              <button type="button" class="d-card" data-act="watch"><b>Watch bots play</b><span>Sit back and study a full match, then scrub through its replay</span></button>
+          <div data-pane="dashboard">
+            <h2 class="d-h">Dashboard</h2>
+            <p class="d-sub">Build a robot, drive it on the BioBuzz field and test your ideas. No download or sign-up.</p>
+            <div class="dash">
+              <div class="dash-main">
+                <section class="box" id="db-robot" aria-label="Active robot"></section>
+                <section class="box"><h3>Quick actions</h3><div class="lab-row">
+                  <button type="button" class="d-btn main" data-start="full">Play a match, 2:38</button>
+                  <button type="button" class="d-btn" data-jump="config">Build robot</button>
+                  <button type="button" class="d-btn" data-start="free">Free drive</button>
+                  <button type="button" class="d-btn" data-jump="lab:path">Autonomous lab</button>
+                  <button type="button" class="d-btn" data-jump="matchlab">Match Lab</button>
+                </div></section>
+                <section class="box"><h3>Your performance</h3><div id="db-perf"></div></section>
+              </div>
+              <div class="dash-side">
+                <section class="box"><h3>Recent matches</h3><ul class="db-list" id="db-matches"></ul></section>
+                <section class="box"><h3>Saved robots</h3><ul class="db-list" id="db-robots"></ul></section>
+                <section class="box"><h3>Recent experiments</h3><ul class="db-list" id="db-exp"></ul></section>
+              </div>
             </div>
-            <div class="d-lab">Match setup</div>
+          </div>
+          <div data-pane="library" style="display:none">
+            <h2 class="d-h">Robot library</h2>
+            <p class="d-sub">Keep several versions of your robot and compare them in the Match Lab. Saved in this browser only.</p>
+            <div class="lab-row"><label class="ml-field">Name for the active robot<input type="text" id="lib-name" maxlength="28"></label><button type="button" class="d-btn main" id="lib-save">Save a copy</button></div>
+            <p id="lib-msg" role="status"></p>
+            <ul class="lib-list" id="lib-list"></ul>
+          </div>
+          <div data-pane="matchlab" style="display:none">
+            <h2 class="d-h">Match Lab</h2>
+            <p class="d-sub">Play many matches with nothing drawn and compare two set-ups. Both face the same random seeds, so the same settings give the same numbers again.</p>
+            <div class="ml">
+              <form class="box ml-cfg" onsubmit="return false">
+                <label class="ml-field">Robot (A)<select id="ml-a"></select></label>
+                <label class="ml-field">Autonomous<select id="ml-auto"><option value="ai">AI routine</option><option value="path">My planned path, then shoot</option><option value="still">None</option></select></label>
+                <label class="ml-field">Compare with<select id="ml-cmp"><option value="none">Nothing</option><option value="change">The same robot with one change</option><option value="robot">A saved robot</option><option value="sweep">Every value of one setting</option><option value="library">All saved robots (up to five)</option><option value="auto">Another autonomous</option></select></label>
+                <label class="ml-field" id="ml-rob">Robot B<select id="ml-b"></select></label>
+                <div id="ml-one"><label class="ml-field">Change<select id="ml-key"></select></label><label class="ml-field">To<select id="ml-v"></select></label></div>
+                <label class="ml-field" id="ml-auto-b-w">Autonomous B<select id="ml-auto-b"><option value="path">My planned path, then shoot</option><option value="ai">AI routine</option><option value="still">None</option></select></label>
+                <label class="ml-field">Partner and opponents<select id="ml-field"></select></label>
+                <label class="ml-field">AI difficulty<select id="ml-diff"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
+                <label class="ml-field">Your alliance<select id="ml-side"><option value="red">Red</option><option value="blue">Blue</option></select></label>
+                <label class="ml-field">Match length<select id="ml-mode"><option value="full">Full, 2:38</option></select></label>
+                <label class="ml-field">Matches per set-up<select id="ml-n"><option value="20" selected>20</option><option value="100">100</option><option value="500">500</option><option value="1000">1000</option></select></label>
+                <label class="ml-field">Random seed<input type="number" id="ml-seed" value="30626" min="1" step="1"></label>
+                <div class="lab-row"><button type="button" class="d-btn main" id="ml-run">Run matches</button><button type="button" class="d-btn" id="ml-stop" hidden>Stop</button></div>
+                <progress id="ml-prog" value="0" max="1" hidden></progress>
+                <p id="ml-msg" role="status"></p>
+                <p class="d-note">A full match takes about a second of one processor core. Matches are shared across your cores.</p>
+              </form>
+              <div class="ml-res"><div id="ml-out"><p class="muted">Results appear here after a run.</p></div><h3>Saved experiments</h3><ul class="db-list ml-hist" id="ml-hist"></ul></div>
+            </div>
+          </div>
+          <div data-pane="calibrate" style="display:none">
+            <h2 class="d-h">Calibration</h2>
+            <p class="d-sub">Measure your real robot, type the numbers in, and compare them with the virtual one, <b id="cal-who"></b>. Set the same parts in the robot builder first.</p>
+            <div class="ml-scroll"><table class="ml-table cal"><thead><tr><th scope="col">Measurement</th><th scope="col">Real robot</th><th scope="col">Simulator</th><th scope="col">Difference</th></tr></thead><tbody id="cal-body"></tbody></table></div>
+            <div class="lab-row"><button type="button" class="d-btn main" id="cal-fit">Adjust the simulator to match</button><button type="button" class="d-btn" id="cal-reset">Remove adjustments</button><button type="button" class="d-btn" id="cal-csv">Download CSV</button></div>
+            <p id="cal-msg" role="status"></p><p class="muted" id="cal-adj"></p>
+            <p class="d-note">Stopping distance is compared but not adjusted on its own. Shot consistency, intake efficiency and localisation error are not compared yet.</p>
+          </div>
+          <div data-pane="play" style="display:none">
+            <div class="launch">
+              <div class="launch-txt">
+                <h2 class="d-h">Drive the BioBuzz field</h2>
+                <p class="d-sub">A 3D recreation of the 2026–27 game on the official field layout, with AI partners and opponents.</p>
+                <div class="launch-go">
+                  <button type="button" class="d-btn main" data-start="full">Play now<small>2:38 match</small></button>
+                  <button type="button" class="d-btn" data-start="free">Free drive<small>No clock</small></button>
+                </div>
+                <p class="launch-keys for-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive <kbd>Q</kbd><kbd>E</kbd> turn <kbd>Space</kbd> shoot. Gamepads work too.</p>
+                <p class="launch-keys for-touch">Two on-screen sticks drive and turn. Tap Shoot to fire.</p>
+              </div>
+              <img class="launch-pic" src="img/sim-hero.jpg" width="1200" height="675" alt="Red and blue robots on the 3D BioBuzz field in our simulator">
+            </div>
+            <div class="d-lab">More ways to play</div>
+            <div class="d-cards">
+              <button type="button" class="d-card" data-act="watch"><b>Watch bots play</b><span>Study a full match, then scrub through its replay</span></button>
+              <button type="button" class="d-card" data-go="config"><b>Build your robot</b><span>Choose real parts and test them on the match physics</span></button>
+            </div>
+            <details class="d-more"><summary>Match options<span>Alliance, difficulty, camera, assists</span></summary>
             <div class="d-set">
               <div><span>Your alliance</span><div class="seg"><button type="button" data-side="red" class="on">Red</button><button type="button" data-side="blue">Blue</button></div></div>
-              <div><span>AI difficulty</span><div class="seg"><button type="button" data-diff="easy">Easy</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hard">Hard</button></div></div>
+              <div><span>AI difficulty</span><div class="seg"><button type="button" data-diff="easy">Easy</button><button type="button" data-diff="normal" class="on">Normal</button><button type="button" data-diff="hard">Hard</button></div><small class="ai-src">Set from real matches. Alliance score: Easy about 54 (typical), Normal 121 (strong), Hard about 175 (championship level).</small></div>
               <div><span>Controls</span><div class="seg" id="g-dev"><button type="button" data-dev="auto">Auto</button><button type="button" data-dev="keys">Keyboard</button><button type="button" data-dev="pad">Gamepad</button></div><small id="g-devst" class="g-devst"></small></div>
-              <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option><option value="free">Free, drag to look around</option></select></div>
+              <div><span>AI style</span><select id="g-arch" aria-label="AI style"><option value="classic">Standard</option><option value="mixed">Mixed: each bot plays a role</option><option value="cycler">Fast cyclers</option><option value="defender">Aggressive defence</option><option value="auto">Autonomous specialists</option></select></div>
+              <div><span>Camera</span><select id="g-cam"><option value="overview">Overview</option><option value="follow">Follow robot</option><option value="top">Top-down</option><option value="broadcast">Broadcast, with highlights</option><option value="free">Free, drag to look around</option></select></div>
               <div><span>Opponents in practice</span><div class="seg" id="g-opp"><button type="button" data-opp="0">None</button><button type="button" data-opp="1">One</button><button type="button" data-opp="2" class="on">Two</button></div></div>
               <div><span>Practice speed</span><div class="seg" id="g-spd"><button type="button" data-spd="0.6">Slow</button><button type="button" data-spd="0.8">Relaxed</button><button type="button" data-spd="1" class="on">Full</button></div></div>
               <label><input type="checkbox" id="g-mate" checked> AI partner in practice</label>
@@ -86,33 +177,117 @@
               <label><input type="checkbox" id="g-snd" checked> Match sounds</label>
               <label><input type="checkbox" id="g-ghost" checked> Race the ghost of your best run</label>
             </div>
-            <p class="d-note">Build your robot first. It has to pass inspection before it can play.</p>
+            </details>
+            <p class="d-note">Your robot is ready to play. If you change its parts, it has to pass inspection before the next match.</p>
           </div>
           <div data-pane="config" style="display:none">
-            <h1 class="d-h">Build your robot</h1>
+            <h2 class="d-h">Build your robot</h2>
             <p class="d-sub">Choose a drivetrain, motors, wheels, intake and launcher in real units. A virtual test drive on the match physics shows what your choices add up to, and the inspector checks them against the 2026–27 robot rules.</p>
             <div class="wk">
               <div class="wk-l"><div id="mb-ovr"></div><h3 id="wk-name">Fear Of Bot</h3><div class="wk-id"><label>Robot name<input type="text" id="wk-in-name" maxlength="18" placeholder="Name your robot"></label><label>Number<input type="text" id="wk-in-num" maxlength="5" placeholder="30626"></label></div><canvas id="pv" width="300" height="300" aria-label="Robot preview"></canvas><div id="wk-stats" class="wk-stats"></div><div id="mb-insp"></div></div>
               <div class="wk-r"><div id="mybot"></div><div id="shop" style="display:none"></div></div>
             </div>
+            <details class="d-more mdl"><summary>Model and weight<span>Import an STL or GLB outline, place the weight</span></summary>
+              <div class="mdl-grid">
+                <div>
+                  <p><label class="d-btn" for="mdl-file">Import model</label><input type="file" id="mdl-file" class="vh" accept=".stl,.glb,.gltf"> <button type="button" class="d-btn" id="mdl-turn">Turn 90°</button> <button type="button" class="d-btn" id="mdl-clear" hidden>Remove outline</button></p>
+                  <div class="lab-opts"><label>File units<select id="mdl-scale"><option value="auto">Guess</option><option value="1">Inches</option><option value="0.0393701">Millimetres</option><option value="39.3701">Metres</option></select></label><label>Up axis<select id="mdl-up"><option value="z">Z (most CAD)</option><option value="y">Y (GLB)</option></select></label></div>
+                  <p id="mdl-state"></p><p id="mdl-err" class="bad" role="alert"></p>
+                  <p class="d-note">The outline is one convex shape used for contact. The file is read on this device only.</p>
+                  <div id="mdl-sl" class="mdl-sl"></div>
+                </div>
+                <canvas id="mdl-cv" width="260" height="260" aria-label="Top view of the outline and centre of mass"></canvas>
+              </div>
+            </details>
+          </div>
+          <div data-pane="lab" style="display:none">
+            <h2 class="d-h">Lab</h2>
+            <p class="d-sub">Plan an autonomous path, run your own OpMode, practise a skill or play a teammate online.</p>
+            <div class="lab-tabs" role="tablist"><button type="button" role="tab" data-lab="path" class="on" aria-selected="true">Path planner</button><button type="button" role="tab" data-lab="code" aria-selected="false">Code</button><button type="button" role="tab" data-lab="drills" aria-selected="false">Drills</button><button type="button" role="tab" data-lab="online" aria-selected="false">Online</button><button type="button" role="tab" data-lab="replay" aria-selected="false">Replay links</button></div>
+
+            <div data-labp="path" id="pl">
+              <p>Drag the dots to shape the path: green is the start, yellow are segment ends, blue bend the curve. Then drive it, or copy the code.</p>
+              <div class="pl-grid">
+                <canvas id="pl-cv" width="576" height="576" aria-label="Top-down field for drawing the path"></canvas>
+                <div>
+                  <div class="lab-row"><button type="button" class="d-btn main" data-p="run">Drive it</button><button type="button" class="d-btn" data-p="add">Add segment</button><button type="button" class="d-btn" data-p="del">Remove last</button><button type="button" class="d-btn" data-p="reset">Reset</button></div>
+                  <div id="pl-list"></div>
+                  <div class="lab-row"><button type="button" class="d-btn" data-p="pedro">Copy Pedro Pathing</button><button type="button" class="d-btn" data-p="rr">Copy Road Runner</button><button type="button" class="d-btn" data-p="code">Open in Code tab</button></div>
+                  <textarea id="pl-out" class="lab-code" rows="10" readonly hidden aria-label="Exported code"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div data-labp="code" hidden>
+              <p>Write an OpMode in JavaScript or simple Java and drive the simulated robot with it. It covers the common calls, not the whole FTC SDK, and camera tags sit on the HIVE cells and FLOWERS rather than at official tag positions.</p>
+              <div class="lab-row"><select id="cd-sample" aria-label="Load an example"><option value="">Load an example…</option><option value="teleop">TeleOp: mecanum drive</option><option value="auto">Autonomous: encoders and IMU</option><option value="tag">TeleOp: turn to an AprilTag</option></select><button type="button" class="d-btn main" id="cd-run">Run on the field</button></div>
+              <textarea id="cd-src" class="lab-code" rows="22" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="OpMode source"></textarea>
+              <p id="cd-msg" role="status"></p>
+              <details class="lab-help"><summary>Hardware names and calls</summary><p><code>leftFront rightFront leftBack rightBack shooter</code> (DcMotorEx), <code>intake feeder</code> (CRServo), <code>imu</code>, <code>color</code>, <code>webcam</code> (AprilTagProcessor). Also <code>gamepad1</code>, <code>telemetry</code>, <code>sleep</code>, <code>ElapsedTime</code>, and <code>robot.setPose(x, y, heading)</code>.</p></details>
+            </div>
+
+            <div data-labp="drills" hidden><div id="dr-list" class="dr-list"></div><p class="d-note">Scores are kept in this browser only.</p></div>
+
+            <div data-labp="online" hidden>
+              <p>Play up to four drivers, plus watchers, straight between your computers. There is no server: the host makes one invite code per player, sends it by any chat app, and pastes back the reply.</p>
+              <p class="d-note">Your robot, team number and inputs go directly to the other players, who can also see your network address. Only swap codes with people you know.</p>
+              <div class="lab-opts"><label>Your team number<input type="text" id="on-num" maxlength="5"></label><label>Format<select id="on-fmt"><option value="2v2">Alliances (2v2, or 2 on one side)</option><option value="1v1">1v1</option></select></label><label>Length<select id="on-len"><option value="full">2:38</option></select></label></div>
+              <label class="lab-check"><input type="checkbox" id="on-watch"> Join as coach or spectator</label>
+              <label class="lab-check"><input type="checkbox" id="on-stun"> Allow play across different networks (asks Google’s public STUN server for your internet address; no match data goes to it)</label>
+              <div class="lab-row"><button type="button" class="d-btn main" id="on-host">Invite a player (host)</button><button type="button" class="d-btn" id="on-leave">Leave</button></div>
+              <textarea id="on-out" class="lab-code" rows="3" readonly hidden aria-label="Code to send" onclick="this.select()"></textarea>
+              <textarea id="on-in" class="lab-code" rows="3" placeholder="Paste an invite code to join, or a reply code if you are hosting" aria-label="Code you received"></textarea>
+              <div class="lab-row"><button type="button" class="d-btn" id="on-connect">Connect</button><button type="button" class="d-btn main" id="on-start" hidden>Start match</button></div>
+              <p id="on-msg" role="status"></p><ul id="on-list"></ul><p id="on-elo" class="d-note"></p>
+            </div>
+
+            <div data-labp="replay" hidden>
+              <p>After a match, choose <b>Copy share link</b> on the results screen. The link holds your inputs and the match seed, so nothing is uploaded. Paste one here to watch it. A link made in a different kind of browser can drift slightly.</p>
+              <textarea id="lab-link" class="lab-code" rows="3" aria-label="Replay link"></textarea>
+              <div class="lab-row"><button type="button" class="d-btn main" id="lab-open">Watch</button></div>
+              <p id="lab-link-err" class="bad" role="alert"></p>
+            </div>
           </div>
           <div data-pane="controls" style="display:none"><div id="ctl"></div></div>
           <div data-pane="records" style="display:none">
-            <h1 class="d-h">Records</h1>
+            <h2 class="d-h">Records</h2>
             <p class="d-sub">Your matches are stored in this browser only.</p>
             <div id="pg"></div>
             <h3>Replays</h3>
             <div id="rp-list" class="rp-list"></div>
             <p class="rp-open"><label class="d-btn" for="rp-file">Open a replay file</label><input type="file" id="rp-file" accept=".json,application/json"><span id="rp-err" role="alert"></span></p>
+            <h3>Compare two replays</h3>
+            <p class="d-sub">Both matches play on one timeline, with your robot's path traced.</p>
+            <div class="cmp">
+              <div><label class="ml-field">First<select id="cmp-a"></select></label><canvas id="cmp-ca" width="432" height="432" aria-label="First replay, top-down"></canvas><p id="cmp-ta" class="muted"></p></div>
+              <div><label class="ml-field">Second<select id="cmp-b"></select></label><canvas id="cmp-cb" width="432" height="432" aria-label="Second replay, top-down"></canvas><p id="cmp-tb" class="muted"></p></div>
+            </div>
+            <div class="lab-row"><button type="button" class="d-btn" id="cmp-play">Play</button><input type="range" id="cmp-t" min="0" max="1" step="0.05" value="0" aria-label="Time"><span id="cmp-clock"></span></div>
             <h3>Match history</h3>
             <div class="rec-sum" id="rec-sum"></div>
             <div style="overflow-x:auto"><table class="bk rec"><thead><tr><th>Date</th><th>Mode</th><th>Robot</th><th>AI</th><th>Red</th><th>Blue</th><th>Result</th></tr></thead><tbody id="rec-body"></tbody></table></div>
             <button type="button" class="d-btn" id="rec-clear">Clear records</button>
           </div>
+          <div data-pane="field" style="display:none">
+            <h2 class="d-h">Field reference</h2>
+            <p class="d-sub">The field as this simulator models it, in inches from the top-left corner, the same coordinates the path planner uses. Check anything critical against the official field drawings.</p>
+            <div class="fr">
+              <div><canvas id="fr-cv" width="720" height="720" aria-label="Top view of the field with loading zones, gardens, flowers and the HIVE frame"></canvas><p class="muted" id="fr-at">Point at the field to read a position.</p></div>
+              <div class="ml-scroll"><table class="ml-table"><thead><tr><th scope="col">Object</th><th scope="col">x, y</th><th scope="col">Size</th></tr></thead><tbody id="fr-rows"></tbody></table></div>
+            </div>
+          </div>
           <div data-pane="help" style="display:none">
-            <h1 class="d-h">Guide</h1>
+            <h2 class="d-h">Guide</h2>
             <div class="d-guide">
               <div><h3>Controls</h3><p>W, A, S, D move the robot. Q and E, or the left and right arrows, rotate it. Hold Shift for fine control. The intake collects POLLEN automatically. Space fires every element you are holding, one after another in a quick burst. To shoot into a FLOWER, press F (or 2): a ring and line mark the target and the label shows IN RANGE when you are lined up, then hold Space. In the last minute NECTAR scores there; before that only POLLEN fits. C or 1, 2 and 3 switch between the HIVE, FLOWER and GARDEN. V changes the camera and R restarts. A tank drivetrain turns with A and D instead of strafing. All keys can be changed in the Controls tab. With a gamepad connected, the left stick drives and strafes, the right stick turns, the right trigger shoots, A cycles the target and Y changes the camera. The flywheel needs a moment to spin up before each shot and the battery sags as the match goes on, so keep an eye on the readouts on the right.</p></div>
+              <div id="ai-real"><h3>How the AI was built</h3><p>The three AI levels are tuned against score sheets from 6,382 real BioBuzz matches at 252 events, played between 22 October and 29 December 2026. The source is <a href="https://ftcscout.org" rel="noopener" target="_blank">FTCScout</a>.</p>
+                <div class="ml-scroll"><table class="ml-table"><thead><tr><th scope="col">Per alliance: real / our AI</th><th scope="col">Easy</th><th scope="col">Normal</th><th scope="col">Hard</th></tr></thead><tbody>
+                  <tr><th scope="row">Score without penalties</th><td>54 / 52</td><td>121 / 119</td><td>187 / 176</td></tr>
+                  <tr><th scope="row">Autonomous points</th><td>18 / 12</td><td>35 / 28</td><td>56 / 38</td></tr>
+                  <tr><th scope="row">HIVE tips in TeleOp</th><td>1.0 / 1.2</td><td>3.6 / 3.7</td><td>7.0 / 6.0</td></tr>
+                  <tr><th scope="row">Robots parked at the end</th><td>1.7 / 1.8</td><td>1.7 / 1.7</td><td>2.0 / 2.0</td></tr>
+                </tbody></table></div>
+                <p class="muted">Easy is matched to a typical alliance (40th to 60th percentile by score), Normal to a strong one (85th to 95th) and Hard to the best 10% at championship events. Our AI still scores less in autonomous than real teams do, most of all on Hard. AI figures come from 160 test matches per level. Score sheets show what was scored, not how robots drove, so driving style is our own design.</p></div>
               <div><h3>Replays</h3><p>Every finished match is recorded. Drag the graph to scrub, use the up and down arrows to jump between tips and fouls, and drag the field to fly the camera. Space plays, comma and period step one frame, and H plays highlights only. Download a replay from Records to send it to a teammate, who can open the file here.</p></div>
               <div><h3>Analysis</h3><p>After a match, open the Analysis tab to see how your chance to win moved, what cost you points and where you drove. The chance to win compares the projected margin with the time left. A HIVE tip is shared between the robots that filled the CELL.</p></div>
               <div><h3>Ghost</h3><p>Your best run comes back as a ghost to race.</p></div>
@@ -128,7 +303,7 @@
         <div id="minimap"><canvas id="game" width="860" height="860" aria-label="Top-down field map"></canvas></div>
         <div id="g-pops"></div>
         <div class="g-top"><button type="button" id="g-menu" class="d-btn ib wide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><button type="button" id="g-pz" class="d-btn ib" data-act="pause" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button type="button" id="g-reset" class="d-btn ib" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="g-fill" class="d-btn ib" data-act="fill" aria-label="Full window" title="Full window"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-        <label class="g-camw"><span class="vh">Camera</span><select id="g-camsel"><option value="overview">Overview camera</option><option value="follow">Follow camera</option><option value="top">Top camera</option><option value="free">Free camera</option></select></label>
+        <label class="g-camw"><span class="vh">Camera</span><select id="g-camsel"><option value="overview">Overview camera</option><option value="follow">Follow camera</option><option value="top">Top camera</option><option value="broadcast">Broadcast camera</option><option value="free">Free camera</option></select></label>
         <div class="rbx"><div class="rp-who" id="rp-who"></div><b id="rb-name"></b><div class="rb-row"><div id="g-slots" class="slots"></div><span id="rb-sp"></span></div><div class="g-tele" id="g-tele"></div><i id="g-wt" hidden></i><small id="g-wtl" hidden></small></div>
         <ol class="glog" id="g-log"></ol>
         <div class="bcast" id="bcast">
@@ -136,6 +311,8 @@
           <div class="sb2"><div class="sb-s red"><div><b id="hl-r"></b><span id="hn-r"></span></div><strong id="sr">0</strong></div><div class="sb-c"><b id="clk">2:38</b><span id="ph">Ready</span></div><div class="sb-s blue"><strong id="sb">0</strong><div><b id="hl-b"></b><span id="hn-b"></span></div></div></div>
           <div class="hv2"><div class="hv" id="hv-r"></div><div class="hv" id="hv-b"></div></div>
         </div>
+        <div class="g-keys" id="g-keys" aria-live="polite"></div>
+        <div id="lab-bar" hidden></div><div id="g-graphs" hidden><div class="lab-g"><p><span>Battery</span><b></b></p><canvas id="tg-v" width="240" height="44"></canvas></div><div class="lab-g"><p><span>Motor current</span><b></b></p><canvas id="tg-a" width="240" height="44"></canvas></div><div class="lab-g"><p><span>Odometry error</span><b></b></p><canvas id="tg-e" width="240" height="44"></canvas></div><small id="tg-s"></small><small id="tg-c"></small></div><div id="g-chat" aria-live="polite"></div><div id="g-cut" hidden></div>
         <div class="g-count" id="g-count"></div><div class="g-pre" id="g-pre"></div><div class="g-delta" id="g-delta"></div>
         <div class="g-ref" id="g-ref"></div><div class="g-pin" id="g-pin"></div>
         <div class="g-bot"><span class="g-chip" id="g-chip">SOLO PRACTICE</span><span class="g-tgt" id="g-tgt">HIVE</span></div>
@@ -161,11 +338,34 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="controls.js"></script>
 <script src="physics.js"></script>
+<script src="ai-route.js"></script>
 <script src="game.js"></script>
 <script src="mybot.js"></script>
 <script src="sim-plus.js"></script>
 <script src="report.js"></script>
 <script src="sim-extras.js"></script>
+<script src="lab.js"></script>
+<script src="lab-follow.js"></script>
+<script src="lab-path.js"></script>
+<script src="lab-code.js"></script>
+<script src="lab-tele.js"></script>
+<script src="lab-ai.js"></script>
+<script src="lab-drills.js"></script>
+<script src="lab-net.js"></script>
+<script src="lab-model.js"></script>
+<script src="lab-cam.js"></script>
+<script src="lab-stats.js"></script>
+<script src="engine-match.js"></script>
+<script src="lab-match.js"></script>
+<script src="calibrate.js"></script>
+<script src="replay-compare.js"></script>
+<script src="builder.js"></script>
+<script src="match-bar.js"></script>
+<script src="fieldref.js"></script>
+<script src="judge.js"></script>
+<script src="review.js"></script>
+<script src="similar.js"></script>
+<script src="shell.js"></script>
 
 </main>
 <footer class="foot">
@@ -179,6 +379,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="team.html">Team</a></li>
       <li><a href="robot.html">Robot</a></li>
+      <li><a href="software.html">Software</a></li>
       <li><a href="events.html">Season</a></li>
       <li><a href="gallery.html">Gallery</a></li>
     </ul></div>

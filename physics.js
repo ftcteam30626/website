@@ -17,7 +17,7 @@
   /* ---------- drivetrain ---------- */
   /* local frame: x forward, y to the robot's right, positive spin turns x toward y (clockwise on screen) */
   function wheelLayout(r) {
-    var hl = r.hl * .78, hw = r.hw * .9;
+    var t = r.ph.turn || 1, hl = r.hl * .78 / t, hw = r.hw * .9 / t;   // a calibrated turn rate moves the effective wheel positions
     if (r.ph.kind === 'mecanum') return [{ x: hl, y: -hw, s: 1, m: [1, 1, 1] }, { x: hl, y: hw, s: -1, m: [1, -1, -1] }, { x: -hl, y: -hw, s: -1, m: [1, -1, 1] }, { x: -hl, y: hw, s: 1, m: [1, 1, -1] }];
     if (r.ph.kind === 'tank') return [{ x: hl, y: -hw, side: -1 }, { x: hl, y: hw, side: 1 }, { x: -hl, y: -hw, side: -1 }, { x: -hl, y: hw, side: 1 }, { x: 0, y: -hw, side: -1 }, { x: 0, y: hw, side: 1 }];
     return [{ x: hl, y: -hw }, { x: hl, y: hw }, { x: -hl, y: -hw }, { x: -hl, y: hw }];
@@ -39,6 +39,10 @@
     var Vs = clamp(volt / 12, .25, 1.1), N = r.m * G_ACC / r.wheels.length * (ph.nShare || 1), muN = ph.mu * N;
     var Fx = 0, Fy = 0, T = 0, amps = 0, i, wh, n = r.wheels.length, cm, fa, fl, vcx, vcy, cap, mag;
     var Vf = ph.vfree, Fs = ph.fstall * ph.eta;
+    /* weight transfer: each wheel carries more or less than a quarter as the robot accelerates, brakes or turns, and as the centre of mass moves */
+    var cx = r.comX || 0, cy = r.comY || 0, hgt = r.comH || 6;
+    function load(w) { var hx = Math.max(4, r.hl * .78), hy = Math.max(4, r.hw * .9); return clamp(1 + (w.x / hx) * (cx / hx - (r.ax || 0) * hgt / (G_ACC * hx)) + (w.y / hy) * (cy / hy - (r.ay || 0) * hgt / (G_ACC * hy)), .15, 1.85); }
+    if (!r.enc) { r.enc = [0, 0, 0, 0]; r.encPos = [0, 0, 0, 0]; }
     if (ph.kind === 'mecanum') {
       st *= (ph.strafeEff || 1); var raw = [fw + st + rt, fw - st - rt, fw - st + rt, fw + st - rt], mx = Math.max(1, Math.abs(raw[0]), Math.abs(raw[1]), Math.abs(raw[2]), Math.abs(raw[3]));
       for (i = 0; i < 4; i++) {
@@ -46,9 +50,10 @@
         vcx = vlx - r.w * wh.y; vcy = vly + r.w * wh.x;
         var ux = 1 / SQ2, uy = wh.s / SQ2, vax = vcx * ux + vcy * uy, wr = SQ2 * vax;            // rim speed implied by the robot's motion
         var err = cm * Vs - wr / Vf, fd = Fs * err;                                                // force along the wheel, from the motor line
-        var f = SQ2 * fd; cap = muN; if (Math.abs(f) > cap) { r.slip = Math.max(r.slip, Math.abs(f) / cap - 1); f = f > 0 ? cap : -cap; }
+        var f = SQ2 * fd; cap = muN * load(wh); if (Math.abs(f) > cap) { r.slip = Math.max(r.slip, Math.abs(f) / cap - 1); f = (f > 0 ? cap : -cap) * .9; }   // a sliding wheel grips less than a gripping one
+        r.enc[i] = wr + (fd - f / SQ2) / Fs * Vf; r.encPos[i] += r.enc[i] * dt;   // the encoder reads wheel spin, including slip
         amps += clamp(Math.abs(err), 0, 1.2) * ph.istall;
-        var gx = f * ux, gy = f * uy; Fx += gx; Fy += gy; T += wh.x * gy - wh.y * gx;
+        var gx = f * ux, gy = f * uy; Fx += gx; Fy += gy; T += (wh.x - cx) * gy - (wh.y - cy) * gx;
         r.wheelV[i] = wr;
         /* rollers are not frictionless: a little drag across the roller axle */
         var ox = -uy, oy = ux, vo = vcx * ox + vcy * oy, fo = -clamp(vo * ph.rollerDrag * N, -muN * .12, muN * .12);
@@ -61,7 +66,7 @@
         wh = r.wheels[i]; cm = wh.side < 0 ? L : Rr;
         vcx = vlx - r.w * wh.y; vcy = vly + r.w * wh.x;
         var errT = cm * Vs - vcx / Vf, fdT = Fs * errT * (4 / n);                                   // six small wheels share the same motors
-        cap = muN; var fT = clamp(fdT, -cap, cap);
+        cap = muN * load(wh); var fT = clamp(fdT, -cap, cap); if (i < 4) { r.enc[i] = vcx + (fdT - fT) / Fs * Vf; r.encPos[i] += r.enc[i] * dt; }
         var latMax = Math.sqrt(Math.max(0, cap * cap - fT * fT)), fL = -clamp(vcy * muN * .5, -latMax, latMax);
         amps += clamp(Math.abs(errT), 0, 1.2) * ph.istall * 2 / n;
         if (Math.abs(fdT) > cap) r.slip = Math.max(r.slip, Math.abs(fdT) / cap - 1);
@@ -87,12 +92,14 @@
     T -= clamp(r.w, -9, 9) * ph.scrub * r.I;
     /* local force -> world */
     var wx = Fx * c - Fy * s, wy = Fx * s + Fy * c;
+    r.ax = (r.ax || 0) * .9 + Fx / r.m * .1; r.ay = (r.ay || 0) * .9 + Fy / r.m * .1;
     r.vx += wx / r.m * dt; r.vy += wy / r.m * dt; r.w += T / r.I * dt; r.amps = amps;
   }
 
   /* ---------- geometry ---------- */
   function verts(r) {
     var c = Math.cos(r.a), s = Math.sin(r.a), hl = r.hl, hw = r.hw;
+    if (r.shape) return r.shape.map(function (p) { return [r.x + c * p[0] - s * p[1], r.y + s * p[0] + c * p[1]]; });
     return [[r.x + c * hl - s * -hw, r.y + s * hl + c * -hw], [r.x + c * hl - s * hw, r.y + s * hl + c * hw], [r.x + c * -hl - s * hw, r.y + s * -hl + c * hw], [r.x + c * -hl - s * -hw, r.y + s * -hl + c * -hw]];
   }
   function polyBody(pts, kind) { var cx = 0, cy = 0, bb = [1e9, 1e9, -1e9, -1e9]; pts.forEach(function (p) { cx += p[0]; cy += p[1]; bb[0] = Math.min(bb[0], p[0]); bb[1] = Math.min(bb[1], p[1]); bb[2] = Math.max(bb[2], p[0]); bb[3] = Math.max(bb[3], p[1]); }); return { st: true, poly: pts, x: cx / pts.length, y: cy / pts.length, vx: 0, vy: 0, w: 0, m: 0, I: 0, kind: kind || 'wall', bb: bb, pts: pts }; }

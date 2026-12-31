@@ -1,0 +1,15 @@
+/* The crown and the metallic gold lettering, shared by the Software and Robot pages. */
+.rig{position:relative;width:min(100%,34rem)}
+.crown{position:absolute;width:min(104px,32%);left:50%;bottom:calc(100% - 6px);transform:translateX(-50%);z-index:2;pointer-events:none}
+.crown text{font-family:var(--font)}
+/* it settles into place once, when you reach it */
+.wait .crown{opacity:0}
+.run .crown{animation:swSettle .8s ease-out both}
+@keyframes swSettle{from{opacity:0;transform:translate(-50%,-10px)}}
+/* a quiet metallic gold, still */
+.gold{display:block;background:linear-gradient(100deg,#b8892f,#e9cf85 45%,#b8892f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:800}
+:root:not([data-theme="dark"]) .gold{background-image:linear-gradient(100deg,#6f4f0c,#9c7420 45%,#6f4f0c)}
+figure.crowned{margin-top:2.5rem;justify-self:center;width:min(100%,23rem);max-width:none}
+figure.crowned .rig>img{display:block;width:100%;height:auto;margin:0}
+figure.crowned figcaption{margin-top:.9rem;text-align:center}
+figure.crowned figcaption .gold{font-size:1.1rem;line-height:1.35;margin-bottom:.25rem;text-decoration:none}

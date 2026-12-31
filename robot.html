@@ -25,6 +25,9 @@
 <link rel="stylesheet" href="layout.css">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&text=0&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="wow.css">
+<link rel="stylesheet" href="crown.css">
+<link rel="stylesheet" href="bot.css">
+<link rel="stylesheet" href="robot.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +38,7 @@
     <nav class="menu" id="menu" aria-label="Main">
       <a href="team.html">Team</a>
       <a href="robot.html" aria-current="page">Robot</a>
+      <a href="software.html">Software</a>
       <a href="events.html">Season</a>
       <a href="outreach.html">Outreach</a>
       <a href="gallery.html">Gallery</a>
@@ -46,18 +50,57 @@
   </div>
 </header>
 <main id="main">
+<div class="ticker" aria-label="Robot news"><div class="ticker-track"><ul><li>Control Award winners at Manassas Qualifier II</li><li>Mecanum drivetrain</li><li>Silicone wheels cast by the team</li><li>Holds four pollen</li><li>Flywheel shooter aimed by a camera</li><li>105+ 3D-printed parts</li></ul><ul aria-hidden="true"><li>Control Award winners at Manassas Qualifier II</li><li>Mecanum drivetrain</li><li>Silicone wheels cast by the team</li><li>Holds four pollen</li><li>Flywheel shooter aimed by a camera</li><li>105+ 3D-printed parts</li></ul></div></div>
 <section class="head c-leaf"><div class="wrap"><h1>Our robot</h1><p class="lead">The 2026–27 BioBuzz robot, designed from scratch and built by the team.</p></div></section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="split">
-    <div><p class="lead">Our robot has a mecanum drivetrain, an intake with silicone wheels cast by the team, a transfer ramp that holds four pollen, and a flywheel shooter aimed by a camera.</p><p>Every subsystem was modeled in Onshape, 3D printed and refined through multiple versions before reaching its final design. Most parts are printed in-house, which allows the team to repair and improve the robot quickly.</p><div class="gap"><dl class="figs two-up"><div><dt>Drivetrain versions</dt><dd>24</dd></div><div><dt>Silicone wheels tested</dt><dd>20+</dd></div><div><dt>3D-printed parts</dt><dd>105+</dd></div><div><dt>Hours of printing</dt><dd>130+</dd></div></dl></div></div>
-    <figure class="portrait"><img src="img/team-photo.jpg" width="794" height="1109" alt="The team with the BioBuzz robot"><figcaption>The team with the BioBuzz robot</figcaption></figure>
+    <div class="split intro">
+    <div><p class="lead">Our robot has a mecanum drivetrain, an intake with silicone wheels cast by the team, a transfer ramp that holds four pollen, and a flywheel shooter aimed by a camera.</p><p>Every subsystem was modeled in Onshape, 3D printed and refined through multiple versions before reaching its final design. Most parts are printed in-house, which allows the team to repair and improve the robot quickly.</p></div>
+    <figure class="portrait crowned">
+      <div class="rig">
+        <img src="img/team-photo.jpg" width="794" height="1109" alt="The team with the BioBuzz robot">
+        <svg class="crown" viewBox="0 0 300 130" aria-hidden="true">
+          <path fill="#f2bc3d" d="M30 116C24 90 17 62 12 36c22 10 46 26 66 37 22-20 46-44 71-62 24 20 48 41 70 61 22-13 47-27 70-34-7 27-13 53-19 80-80-9-160-6-240-2z"/>
+          <path fill="#ffdb7a" d="M149 11c-25 18-49 42-71 62-9-5-19-11-29-18 6 20 11 40 14 57 24-1 49-3 72-3z"/>
+          <path fill="none" stroke="#3a1b12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M30 116C24 90 17 62 12 36c22 10 46 26 66 37 22-20 46-44 71-62 24 20 48 41 70 61 22-13 47-27 70-34-7 27-13 53-19 80"/>
+          <path fill="none" stroke="#3a1b12" stroke-width="1.6" stroke-linecap="round" d="M35 110C29 88 24 66 19 47M84 76c20-19 40-38 63-56M224 77c19-12 38-21 57-28M238 78l-7 9m16-11-10 14"/>
+          <path fill="#a3242f" stroke="#3a1b12" stroke-width="4" d="M150 56c9-1 15 7 13 15-2 9-13 14-21 9-8-6-6-23 8-24z"/>
+          <path fill="#3987e5" stroke="#3a1b12" stroke-width="3.5" d="M84 87c7-2 12 4 10 10-2 7-13 8-15 1-2-4 0-10 5-11z"/>
+          <g><path fill="#4aa564" stroke="#3a1b12" stroke-width="3.5" d="M214 86c7-1 11 5 9 11-3 7-14 6-15-1-1-5 2-9 6-10z"/></g>
+        </svg>
+      </div>
+      <figcaption><a href="events.html" class="gold">Control Award Winning</a>The team with the BioBuzz robot</figcaption>
+    </figure>
     </div>
   </div>
 </section>
 
-<section class="sec band">
+<section class="stats"><div class="wrap"><dl class="figs"><div><dt>Drivetrain versions</dt><dd>24</dd></div><div><dt>Silicone wheels tested</dt><dd>20+</dd></div><div><dt>3D-printed parts</dt><dd>105+</dd></div><div><dt>Hours of printing</dt><dd>130+</dd></div></dl></div></section>
+
+<section class="sec explore band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Explore the robot</h2><p>Pick a part to light it up and see the real one.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Robot parts"></div>
+    <div class="pair">
+      <div class="stage"><svg class="blueprint" id="blueprint" viewBox="-40 -40 80 80" role="img" aria-label="Our robot seen from above, with tappable parts"><g id="print-bot"></g></svg></div>
+      <div class="card" id="card" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec drive-it">
+  <div class="wrap">
+    <div class="sec-h"><h2>Drive it</h2><p>Tap the field to drive there, pick up to four pollen, then launch them at the hive. The full match is in the <a href="simulator.html">simulator</a>.</p></div>
+    <div class="arena">
+      <p class="score" aria-live="polite"><span>Holding<b id="held">0</b></span><span>Scored<b id="scored">0</b></span></p>
+      <svg class="field" id="play" viewBox="0 0 300 300" tabindex="0" role="application" aria-label="Practice field. Tap to drive, or use the arrow keys and space to launch."><path class="tile" d="M50 0v300M100 0v300M150 0v300M200 0v300M250 0v300M0 50h300M0 100h300M0 150h300M0 200h300M0 250h300"/><circle class="hive" cx="264" cy="36" r="24"/><text class="hive-t" x="264" y="40" text-anchor="middle">HIVE</text><g id="play-bot"></g></svg>
+      <div class="drive"><button type="button" class="btn line" id="left">Turn left</button><button type="button" class="btn line" id="fwd">Forward</button><button type="button" class="btn line" id="right">Turn right</button><button type="button" class="btn" id="shoot">Launch</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="subsystems">
   <div class="wrap">
     <div class="sec-h"><h2>Subsystems</h2><p>Each one is designed, built, tested and revised repeatedly.</p></div><ul class="list">
       <li class="part"><img src="img/robot-drivetrain.jpg" width="543" height="454" alt="Drivetrain" loading="lazy"><div><h3>Drivetrain</h3><p>goBILDA motors drive 96 mm mecanum wheels, allowing the robot to strafe directly into position. The frame is printed in interlocking sections so that a damaged piece can be reprinted rather than the entire plate.</p></div></li>
@@ -93,6 +136,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="team.html">Team</a></li>
       <li><a href="robot.html">Robot</a></li>
+      <li><a href="software.html">Software</a></li>
       <li><a href="events.html">Season</a></li>
       <li><a href="gallery.html">Gallery</a></li>
     </ul></div>
@@ -115,5 +159,8 @@
 <script src="fx.js"></script>
 <script src="motion.js"></script>
 <script src="wow.js"></script>
+<script src="crown.js"></script>
+<script src="bot.js"></script>
+<script src="robot.js"></script>
 </body>
 </html>

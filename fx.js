@@ -18,11 +18,12 @@
     full: P('<path d="M15 8h18v10a9 9 0 0 1-18 0zM15 12H7q0 10 9 11M33 12h8q0 10-9 11M24 27v8M16 40h16l-3-5H19z"/>'),
     quick: P('<path class="ic-zap" d="M27 4L11 27h10l-2 17 18-25H26z"/>'),
     free: P('<circle cx="24" cy="24" r="18"/><g class="ic-spin"><circle cx="24" cy="24" r="4"/><path d="M24 6v14M9 33l11-7M39 33l-11-7"/></g>'),
+    config: P('<path d="M31 8a10 10 0 0 0-12 13L8 32a4.2 4.2 0 0 0 6 6l11-11a10 10 0 0 0 13-12l-7 7-6-6z"/>'),
     watch: P('<path d="M4 24q20-24 40 0-20 24-40 0z"/><circle class="ic-eye" cx="24" cy="24" r="6"/>')
   };
   function icons() {
     document.querySelectorAll('.d-card').forEach(function (c) {
-      var k = c.dataset.start || (c.dataset.act === 'watch' && 'watch'); if (!ICON[k] || c.querySelector('.d-ic')) return;
+      var k = c.dataset.start || c.dataset.go || (c.dataset.act === 'watch' && 'watch'); if (!ICON[k] || c.querySelector('.d-ic')) return;
       var s = document.createElement('span'); s.className = 'd-ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICON[k]; c.insertBefore(s, c.firstChild);
     });
   }

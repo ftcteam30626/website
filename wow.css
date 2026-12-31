@@ -133,3 +133,6 @@ html:has(#app.playing) .orb,html:has(#app.playing) .orb-menu{display:none}
 /* light and dark: the new colours open in a circle from the button */
 .theme-wipe .top{view-transition-name:none}
 .theme-wipe::view-transition-old(root),.theme-wipe::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+.scrub-head{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;align-items:flex-end;justify-content:space-between}
+.sim-shot{display:block;margin-bottom:1rem}.sim-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}

@@ -141,3 +141,38 @@
 .party{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:20}.party i{position:absolute;top:-24px;aspect-ratio:1;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);animation:fall 2.6s ease-in both}@keyframes fall{to{transform:translate(var(--dx),900px) rotate(var(--r))}}
 /* ---- robot garage ---- */
 .garage{margin-top:2rem}.garage ul{list-style:none;padding:0;display:grid;gap:.6rem}.garage li{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:var(--inset);border-radius:14px;padding:.7rem 1rem}.garage li div{flex:1 1 200px}.garage li b{display:block}.garage li span{color:var(--soft);font-size:.9rem}
+
+/* ---- launcher: a picture of the game and one button to start it ---- */
+.launch{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.6rem;align-items:center}
+.launch .d-h{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1}
+.launch-pic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
+.launch-go{display:flex;flex-wrap:wrap;gap:.6rem}
+.dsim .launch-go .d-btn{display:grid;gap:.1rem;justify-items:center;padding:.7rem 1.5rem;font:800 1.1rem var(--head)}
+.launch-go small{font:600 .76rem var(--body);opacity:.8}
+.dsim .launch-go .d-btn.main{background:var(--honey);color:#2a1a05;min-width:11rem}
+.dsim .launch-keys{margin:1rem 0 0;font-size:.88rem;line-height:2}
+.launch kbd,.g-keys kbd{display:inline-block;min-width:1.7em;margin-right:3px;padding:0 .4em;border:1px solid currentColor;border-bottom-width:3px;border-radius:5px;font:700 .85em/1.7 var(--body);text-align:center}
+.for-touch{display:none}
+@media (hover:none) and (pointer:coarse){.for-keys{display:none}.for-touch{display:block}}
+.d-more{margin-top:1.4rem;border-top:1px solid var(--line)}
+.d-more summary{padding:.9rem 0;cursor:pointer;font:800 1.15rem var(--head)}
+.d-more summary span{margin-left:.7rem;font:500 .85rem var(--body);color:var(--soft)}
+.d-more .d-set{margin-top:.2rem}
+@media (max-width:860px){
+  .launch{grid-template-columns:minmax(0,1fr);gap:1rem}.launch-pic{order:-1}
+  .launch-txt{display:flex;flex-direction:column}.launch-txt .d-sub{order:1;margin:.9rem 0 0}.launch-keys{order:2}.dsim .launch .d-h{margin-bottom:.7rem}
+  .dsim .d-nav{gap:.15rem;padding:.5rem}.dsim .d-nav button{padding:.4rem .65rem;font-size:.9rem}.dsim .d-main{padding-top:1rem}
+  .launch-go .d-btn{flex:1 1 8.5rem}.dsim .launch-go .d-btn.main{min-width:0}.d-more summary span{display:block;margin:0}
+}
+/* ---- in a match: the field fills the window under the site header, with nothing floating over it ---- */
+.dsim-sec:has(#app.playing){padding:.5rem 0!important}
+.dsim-sec:has(#app.playing) .sec-h{display:none}
+.dsim.playing .d-game{height:calc(100svh - 92px);min-height:440px;max-height:960px;scroll-margin-top:82px}
+.dsim.playing.fill .d-game{height:100dvh;min-height:0;max-height:none}
+html:has(#app.playing) .fobc{display:none}
+html.fobc-on:has(#app.playing) *{cursor:auto!important}
+html.fobc-on:has(#app.playing) :is(button,select,label){cursor:pointer!important}
+.g-keys{display:none;position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;width:max-content;max-width:92%;padding:.45rem .9rem;border-radius:6px;background:var(--glass);color:#fff;font:600 .9rem/1.9 var(--body);text-align:center;pointer-events:none}
+.g-keys.show{display:block}
+.touch .g-keys{bottom:270px;font-size:.82rem}
+@media (max-height:480px){.d-game .g-keys{bottom:64px}.dsim.playing .d-game{min-height:0}}
